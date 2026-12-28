@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#71bada">
-<title>ממלכת העננים · V22 – מנעולי ממלכת העננים</title>
+<title>ממלכת העננים · V24 – מנעולי ממלכת העננים</title>
 <!-- V15: original verified V12 artwork, sky projection, terrain appearance, lighting and cinematic framing; current gameplay and smoothed animation retained. -->
 <style>
 :root{font-family:CloudGeometry,CloudMath,Arial,sans-serif;color:#163857;--glass:rgba(247,253,255,.76);--border:rgba(255,255,255,.75)}
@@ -403,14 +403,14 @@ function setSize(){
  // Separate the high-resolution artwork from the 3D rendering budget on slower devices.
  cssSky=false;
  sky.visible=!cssSky;$('panorama').style.visibility=cssSky?'visible':'hidden';
- ISLANDS.forEach(c=>{if(c.surface)c.surface.uniforms.lite.value=(quality==='light'||(quality==='auto'&&renderScale<.88))?1:0});
+ ISLANDS.forEach(c=>{if(c.surface)c.surface.uniforms.lite.value=(quality==='light')?1:0});
  artW=aspect<.85?Math.max(width*2.18,height*1.13):Math.max(width*1.34,height*1.58);artH=height*1.49;
  $('panoramaArt').style.width=artW+'px';$('panoramaArt').style.height=artH+'px';
  }
 }
 // Positions and dimensions are actual scene units; the two golden sockets are exactly 5 metres apart.
-const ISLANDS=[{x:0,z:0,y:0,r:12.5,tint:0},{x:0,z:-27.35,y:1.15,r:11.3,tint:.8},{x:20.4,z:-47.75,y:3.65,r:11.5,tint:1.1},
-{x:25,z:-76,y:2.15,r:11.5,tint:.7},{x:17,z:-104,y:5.25,r:11.3,tint:.6},{x:23,z:-133,y:3.85,r:11.5,tint:.9},{x:13,z:-161,y:7.2,r:11.3,tint:1.15},{x:22,z:-189,y:5.9,r:11.4,tint:1.5},{x:13,z:-217,y:9.25,r:11.4,tint:.9},{x:18,z:-245,y:12.75,r:14.1,tint:3.4}];
+const ISLANDS=[{x:0,z:0,y:0,r:12.5,tint:0},{x:0,z:-27.35,y:5,r:11.3,tint:.8},{x:17,z:-56,y:13,r:11.5,tint:1.1},
+ {x:48,z:-65,y:5,r:11.5,tint:.7},{x:77,z:-48,y:19,r:11.3,tint:.6},{x:86,z:-17,y:10,r:11.5,tint:.9},{x:71,z:13,y:25,r:11.3,tint:1.15},{x:43,z:29,y:15,r:11.4,tint:1.5},{x:14,z:31,y:32,r:11.4,tint:.9},{x:38,z:1,y:40,r:14.1,tint:3.4}];
 const ZA=-11.40,ZB=-16.40,BRIDGE_Y=.10;
 const ladders=[],tags=[],routeMarkers=[];
 let carried=null,placed=null,transition=null,missionComplete=false,returnCount=0,guardian,guardianRig,guardianCloud,hearts,heartTexture,guideRoute,secondBeacon;
@@ -464,7 +464,7 @@ function makeSky(){
 }
 function createCloudPlatform(island,index){
  const root=new THREE.Group();root.position.set(island.x,0,island.z);scene.add(root);island.root=root;
- const n=index>=2?68:100,rings=index>=2?23:33,v=[],uv=[],idx=[],rr=[];
+ const n=100,rings=33,v=[],uv=[],idx=[],rr=[];
  for(let j=0;j<=rings;j++)for(let i=0;i<=n;i++){
    let a=i*TAU/n,q=j/rings*1.055,rad=rim(a,island)*q,x=Math.cos(a)*rad,z=Math.sin(a)*rad,y=floorRaw(x+island.x,z+island.z,island);
    v.push(x,y,z);uv.push(.5+x/(island.r*2.24)*.58,.51+z/(island.r*2.24)*.41);rr.push(q);
@@ -502,7 +502,7 @@ function createCloudPlatform(island,index){
  // No solid underlying ellipsoid: the underside is formed entirely by soft cloud wisps.
  const gen=rng(319+index*91),rimMaterial=new THREE.SpriteMaterial({map:cloudTexture,transparent:true,depthWrite:false,toneMapped:false,color:index===9?0xcdb2ff:index===2?0xece0ff:index?0xfff0f7:0xffffff,opacity:.97});
  // Inner downy strands conceal the surface seam; outer banks are graded smaller and lower.
- const innerN=index>=2?10:16,outerN=index>=2?8:12,bottomN=index>=2?4:5;
+ const innerN=16,outerN=12,bottomN=5;
  for(let i=0;i<innerN;i++){
   let a=i*TAU/innerN,rad=rim(a,island)*(.93+gen()*.035);let x=rad*Math.cos(a),z=rad*Math.sin(a);
   let corridor=Math.abs(x)<2.5&&(index===0?z<0:index===1?z>0:false);if(index===1&&x>0&&z<0&&Math.abs(x+z)<2.6) corridor=true;if(index===2&&x<0&&z>0&&Math.abs(x+z)<2.5)corridor=true;if(corridor)continue;
@@ -750,12 +750,12 @@ function updateTags(){return;
 }
 function markReached(index=player.cloud){
  fieldReached(index);return;
- if(index===1&&!missionComplete){missionComplete=true;$('level').textContent='ענן 2 מתוך 10 · V22';$('goal').classList.add('reached');showNotice('הגעתם לענן השני ✨')}
- else if(index===2&&!angleComplete){angleComplete=true;$('level').textContent='ענן 3 מתוך 10 · V22';showNotice('הצלחתם! הגעתם לענן השלישי ✨')}
+ if(index===1&&!missionComplete){missionComplete=true;$('level').textContent='ענן 2 מתוך 10 · V24';$('goal').classList.add('reached');showNotice('הגעתם לענן השני ✨')}
+ else if(index===2&&!angleComplete){angleComplete=true;$('level').textContent='ענן 3 מתוך 10 · V24';showNotice('הצלחתם! הגעתם לענן השלישי ✨')}
 }
 function resetMission(){
  carried=null;placed=null;missionComplete=false;ladders.forEach(resetLadder);resetAngle();
- $('level').textContent='ענן 1 מתוך 10 · V22';$('goal').classList.remove('reached')
+ $('level').textContent='ענן 1 מתוך 10 · V24';$('goal').classList.remove('reached')
 }
 const ENCOURAGEMENT=[
  'איזה אומץ לנסות שוב!','אני כאן איתך.','עוד ניסיון קטן, עוד הצלחה גדולה.','טעויות הן חלק מהמסע!','לא נורא, ננסה בדרך אחרת.',
@@ -791,7 +791,8 @@ const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 function beginFall(nx,nz,fromWrong=false){
  if(transition)return;
  let c=ISLANDS[player.cloud],target=fromWrong?vec(2.0,floorAt(2,-7.6,c),-7.6):vec(safeSpot.x,floorAt(safeSpot.x,safeSpot.z,c),safeSpot.z);
- if(radiusRatio(target.x,target.z,c)>.79){target.set(c.x,c.y+.1,c.z+2)}
+ if(safeSpot.cloud!==player.cloud||radiusRatio(target.x,target.z,c)>.79){target.set(c.x,c.y+.1,c.z+2)}
+  const st=fieldStations[player.cloud];if(st?.quest?.unlocked&&!st.built&&Math.abs(target.x-st.root.position.x)<4.95&&Math.abs(target.z-st.root.position.z)<4.0){target.set(c.x-Math.sign(st.root.position.x-c.x)*3,c.y+.1,c.z+2)}
  let gesture=returnCount++%26;
  transition={phase:'fall',t:0,age:0,start:vec(nx,player.y,nz),target,catch:null,fromWrong,gesture,viewYaw:Math.hypot(nx-c.x,nz-c.z)>1?Math.atan2(nx-c.x,nz-c.z)+(Math.abs(nz-c.z)>Math.abs(nx-c.x)?-Math.PI/2:0):camYaw,dir:vec(nx-c.x,0,nz-c.z).normalize(),home:player.cloud};
  player.x=nx;player.z=nz;player.onCrossing=false;player.vx=player.vz=0;stopJoy();keys.clear();shadow.visible=false;
@@ -857,7 +858,7 @@ function advance(dt){
   player.vx=damp(player.vx,dx*speed,9,dt);player.vz=damp(player.vz,dz*speed,9,dt);
   let nx=player.x+player.vx*dt,nz=player.z+player.vz*dt;
   if(false&&player.cloud===1){let c=foldCenter(),dx=nx-c.x,dz=nz-c.z,d=Math.hypot(dx,dz);if(d<1.69){d=Math.max(.001,d);nx=c.x+dx/d*1.69;nz=c.z+dz/d*1.69}}
-  if(!intro.active&&!transition&&!buildMode&&fieldStations[player.cloud]?.quest?.unlocked){
+  if(!intro.active&&!transition&&!buildMode&&fieldStations[player.cloud]?.quest?.unlocked&&!fieldStations[player.cloud]?.built){
    const r=fieldStations[player.cloud].root.position,ux=nx-r.x,uz=nz-r.z;
    if(Math.abs(ux)<4.75&&Math.abs(uz)<3.83){
     const a=4.75-Math.abs(ux),b=3.83-Math.abs(uz);
@@ -869,11 +870,7 @@ function advance(dt){
   const surface=surfaceAt(nx,nz);
   if(!surface&&sp>.09){
    let wrong=player.cloud===0&&!!placed&&placed.length!==5&&Math.abs(nx)<1.0&&nz<ZA&&nz>ZB-1&&player.vz<-.1;
-   if(wrong||player.onCrossing){beginFall(nx,nz,wrong)}
-   else{ // Natural soft rim: project onto the cloud and retain tangential motion, never fall during exploration.
-    let c=ISLANDS[player.cloud],u=nx-c.x,v=nz-c.z,d=Math.hypot(u,v)||1,a=Math.atan2(v,u),rr=rim(a,c)*.966;
-    let ux=u/d,uz=v/d;player.x=c.x+ux*rr;player.z=c.z+uz*rr;let out=player.vx*ux+player.vz*uz;if(out>0){player.vx-=out*ux;player.vz-=out*uz}player.y=damp(player.y,floorAt(player.x,player.z,c),17,dt);player.onCrossing=false;
-   }
+    beginFall(nx,nz,wrong);
   }
   else if(surface){player.x=nx;player.z=nz;player.onCrossing=surface.kind==='bridge';player.y=damp(player.y,surface.y,17,dt);
    if(surface.kind==='cloud'){
@@ -935,7 +932,7 @@ function updateCamera(){
  // The rescue camera gently clears translucent wisps between it and the two travelers.
  const dx0=tx-camera.position.x,dy0=ty-camera.position.y,dz0=tz-camera.position.z,len=Math.hypot(dx0,dy0,dz0);
  for(let {s:sp,island,i,band,index} of edgeSprites){
-   let dist=Math.hypot(player.x-island.x,player.z-island.z);sp.visible=routeBlend>.055?(band!==2||i%2===0):dist<38||(dist<95&&(band===1||(band===0&&i%2===0)||(band===2&&dist<50&&i%2===0)));
+   let dist=Math.hypot(camera.position.x-island.x,camera.position.z-island.z);sp.visible=dist<64||(dist<130&&(band!==0||i%2===0))||routeBlend>.055;
    let px=sp.position.x-camera.position.x,py=sp.position.y-camera.position.y,pz=sp.position.z-camera.position.z;
    let along=(px*dx0+py*dy0+pz*dz0)/len;
    let off=Math.sqrt(Math.max(0,px*px+py*py+pz*pz-along*along));
@@ -950,12 +947,12 @@ function updateCamera(){
  }
 }
 function adapt(now){
- if(buildMode||expeditionRide||rainJourney||journeyComplete||routeOverview||lockQuiz){lastMeasure=now;nFrames=0;return}
+ if(buildMode||expeditionRide||rainJourney||journeyComplete||routeOverview||lockQuiz||constructionScene||transition||intro.active){lastMeasure=now;nFrames=0;slowWindows=0;return}
  if(!lastMeasure){lastMeasure=now;nFrames=0;return}nFrames++;let span=now-lastMeasure;if(span<2200)return;
  fps=Math.round(nFrames*1000/span);lastMeasure=now;nFrames=0;
- if(fps<31){slowWindows++;fastWindows=0}else if(fps>52){fastWindows++;slowWindows=0}else{slowWindows=0;fastWindows=0}
- if(quality==='auto'&&slowWindows>=1&&renderScale>.44){renderScale=Math.max(.42,renderScale-.16);slowWindows=fastWindows=0;setSize()}
- else if(quality==='auto'&&fastWindows>=3&&renderScale<1){renderScale=Math.min(1,renderScale+.10);slowWindows=fastWindows=0;setSize()}
+ if(fps<24){slowWindows++;fastWindows=0}else if(fps>39){fastWindows++;slowWindows=0}else{slowWindows=0;fastWindows=0}
+ if(quality==='auto'&&slowWindows>=3&&renderScale>.82){renderScale=Math.max(.82,renderScale-.06);slowWindows=fastWindows=0;setSize()}
+ else if(quality==='auto'&&fastWindows>=2&&renderScale<1){renderScale=Math.min(1,renderScale+.08);slowWindows=fastWindows=0;setSize()}
  if(showFPS)$('status').textContent=fps+' FPS  ·  '+Math.round(renderer.getPixelRatio()*100)+'%  ·  '+renderer.info.render.calls+' draws';
 }
 function frame(now){
@@ -978,7 +975,7 @@ function reset(){
 function stopJoy(){joyPointer=null;joyX=joyY=0;$('knob').style.transform='translate(0px,0px)';$('joy').style.cursor='grab'}
 function moveJoy(e){if(joyPointer!==e.pointerId)return;let dx=e.clientX-joyOrigin.x,dy=e.clientY-joyOrigin.y,r=$('joy').clientWidth*.34,m=Math.hypot(dx,dy),k=Math.min(1,r/Math.max(1,m));dx*=k;dy*=k;joyX=dx/r;joyY=dy/r;$('knob').style.transform='translate('+dx+'px,'+dy+'px)'}
 function setupControls(){
- let joy=$('joy');joy.addEventListener('pointerdown',e=>{e.preventDefault();if(intro.active||lockQuiz||routeOverview||expeditionRide||rainJourney)return;joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);let r=joy.getBoundingClientRect();joyOrigin={x:r.left+r.width/2,y:r.top+r.height/2};moveJoy(e);joy.style.cursor='grabbing'});
+ let joy=$('joy');joy.addEventListener('pointerdown',e=>{e.preventDefault();if(intro.active||transition||lockQuiz||routeOverview||expeditionRide||rainJourney)return;joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);let r=joy.getBoundingClientRect();joyOrigin={x:r.left+r.width/2,y:r.top+r.height/2};moveJoy(e);joy.style.cursor='grabbing'});
  joy.addEventListener('pointermove',moveJoy);for(let ev of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(ev,e=>{if(e.pointerId===joyPointer)stopJoy()});
  const cv=renderer.domElement;
  cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);if(!intro.active&&!transition){
@@ -1439,8 +1436,8 @@ function worldBench(st){
  circleFlat(lever,0,0,.42,glowMat(0xffd477),.037,.13);hitPad(lever,1.02,1.08,0,0,.26,{kind:'lever',station:st.index});
  st.lever=lever;lever.visible=false;
  // The socket is a tangible luminous collar that relocates to the current missing part.
- st.socket=new THREE.Group();r.add(st.socket);st.socketRing=circleFlat(st.socket,0,0,.48,glowMat(0x00a7c8),.076,benchY+.13);
- let socketInner=circleFlat(st.socket,0,0,.30,glowMat(q.color),.026,benchY+.12); st.socketInner=socketInner;
+ st.socket=new THREE.Group();r.add(st.socket);st.socketRing=circleFlat(st.socket,0,0,.36,glowMat(0x00a7c8),.035,benchY+.13);
+ let socketInner=circleFlat(st.socket,0,0,.23,glowMat(q.color),.017,benchY+.12); st.socketInner=socketInner;
  st.socketHit=hitPad(st.socket,1.70,1.65,0,0,benchY+.17,{kind:'socket',station:st.index});
  st.socket.visible=false;
 }
@@ -1452,13 +1449,15 @@ function standardTriangle(st,a,b,c,labels=['A','B','C']){
 }
 function preMarker(st,p,text='געו'){
  const g=new THREE.Group();st.root.add(g);g.position.set(p[0],0,p[1]);st.preAction=g;
- circleFlat(g,0,0,.48,glowMat(0x00a7c8),.074,benchY+.13);circleFlat(g,0,0,.36,new THREE.MeshBasicMaterial({color:0xfaffd0,toneMapped:false}),.025,benchY+.14);
+ circleFlat(g,0,0,.34,glowMat(0x00a7c8),.035,benchY+.13);circleFlat(g,0,0,.24,new THREE.MeshBasicMaterial({color:0xfaffd0,toneMapped:false}),.025,benchY+.14);
  const diamond=mesh(g,new THREE.OctahedronGeometry(.20),glowMat(0x04bbd9),0,benchY+.37,0);st.preGem=diamond;
  makePlaque(g,[{text,size:72}],.94,.35,0,.48,benchY+.08,-Math.PI/2,{pxW:450,pxH:170});
  hitPad(g,1.4,1.25,0,.08,benchY+.2,{kind:'pre',station:st.index});
 }
+const fieldLabelOriginal=smallLabel,fieldAngleOriginal=markAngle;
 function buildSchematic(st){
  const q=st.q,g=st.geom,dim=material('fieldGhost',0x89789d,.82),gem=st.mat;
+ const smallLabel=(p,t,...args)=>fieldLabelOriginal(p,q.labels?.[t]??t,...args),markAngle=(p,a,b,c,t,...args)=>fieldAngleOriginal(p,a,b,c,q.labels?.[t]??t,...args);
  const U=(x,z)=>[x,z];
  if(q.kind==='truss'){
   let b=U(-2.50,.93),c=U(2.50,.93),d=U(-.70,.93),a=U(-.70,-1.47);
@@ -1567,7 +1566,7 @@ function loadFieldStep(st){
  for(let obj of [...st.rack.children])obj.removeFromParent();
  st.options=[];selectedPart=null;
  if(st.solved||st.q.pre&&!st.preDone){st.socket.visible=false;fieldUpdateTablet(st);return}
- let step=st.q.steps[st.step];let opts=step.options.slice(),random=rng(partSeed+st.index*131+st.step*317);for(let i=opts.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}st.options=opts.map((val,i)=>makeOptionModel(st.rack,st,step,val,i));let target=st.targets[step.target];let p=targetLocal(st,target);st.socket.position.set(p.x,0,p.z);st.socket.visible=true;fieldUpdateTablet(st)
+ let step=st.q.steps[st.step];let opts=step.options.slice(),random=rng(partSeed+st.index*131+st.step*317+(st.errors||0)*1259);for(let i=opts.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}st.options=opts.map((val,i)=>makeOptionModel(st.rack,st,step,val,i));let target=st.targets[step.target];let p=targetLocal(st,target);st.socket.position.set(p.x,0,p.z);st.socket.visible=true;fieldUpdateTablet(st)
 }
 function installFieldEffect(st,step){
  let t=st.targets[step.target],g=st.geom,q=st.q,mat=st.mat;
@@ -1628,9 +1627,9 @@ function makeFieldPaths(){
  for(let i=0;i<ISLANDS.length;i++){
   let c=ISLANDS[i],gr=new THREE.Group();scene.add(gr);let side=stationOffsets[i][0]<0?1:-1;
   let target=fieldBridges[i]?.a||vec(c.x+3.1,c.y+.11,c.z-6.7),start=fieldStations[i].quest.rewardRoot.position.clone();
-  let route=[start,vec(c.x+side*5.1,c.y,c.z+4.3),vec(c.x+side*5.1,c.y,c.z-6.4),target],gems=[];
+  let route=[start,vec(c.x,c.y,c.z),target],gems=[];
   for(let k=1;k<route.length;k++){let a=route[k-1],b=route[k],n=Math.max(1,Math.ceil(a.distanceTo(b)/1.5));for(let j=1;j<=n;j++){let p=a.clone().lerp(b,j/n);p.y=floorAt(p.x,p.z,c)+.24;gems.push(pathGem(gr,p,0xffd28a,.095))}}
-  let destination=new THREE.Group();gr.add(destination);destination.position.set(target.x,target.y+.04,target.z);circleFlat(destination,0,0,.82,glowMat(0xffd88a),.045,.06);
+  let destination=new THREE.Group();gr.add(destination);destination.position.set(target.x,target.y+.04,target.z);mesh(destination,new THREE.OctahedronGeometry(.25),glowMat(0xffd88a),0,.35,0,.75,1.5,.75);
   gr.visible=false;fieldPaths.push({root:gr,gems})
  }
 }
@@ -1707,7 +1706,7 @@ function placePart(st){
 }
 function completeFieldStep(f){
  let st=f.st,g=f.g;
- if(!f.correct){st.errors++;g.position.copy(g.userData.part.home);scalePart(g,1);st.socketRing.material.color.set(0xe28b87);st.socketRing.material.emissive.set(0xe98d88);st.feedbackUntil=elapsed+3;fieldUpdateTablet(st,'הרכיב לא מתאים. אפשר להיעזר בספר הרמזים.');journeyMsg('המידה אינה מתאימה · נסו שוב');return}
+ if(!f.correct){st.errors++;restartFieldQuestion(st);journeyMsg('הנתונים השתנו · מתחילים מחדש');return}
  installFieldEffect(st,f.step);st.step++;g.removeFromParent();
  st.socketRing.material.color.set(0x00a7c8);st.socketRing.material.emissive.set(0x00a7c8);
  if(st.step>=st.q.steps.length){
@@ -1745,7 +1744,7 @@ function fieldSurface(x,z){
  return null
 }
 function fieldReached(i){
- if(i<=journeyIndex)return;journeyIndex=i;buildMode=false;clearSelected();const st=currentStation();camYaw=0;camPitch=.24;wide=false;camDistance=10.2;
+ if(i<=journeyIndex)return;journeyIndex=i;buildMode=false;clearSelected();const st=currentStation();camYaw=Math.atan2(player.x-st.root.position.x,player.z-st.root.position.z);camPitch=.24;wide=false;camDistance=10.2;
  journeyMsg('הגעתם לענן '+(i+1)+' · מצאו את '+questNames[i]);refreshJourneyHUD();refreshExpeditionHUD();
 }
 function syncTabletBacking(st){
@@ -2009,7 +2008,7 @@ function makeQuestLock(st){
  let cover=new THREE.Group();scene.add(cover);cover.position.copy(st.root.position);
  // Nothing reveals the workshop before the correct theorem: the cover remains empty and hidden.
  cover.visible=false;
- let [ox,oz]=questOffsets[ix],source=itemPedestal(c.x+ox,c.z+oz,col,c);
+ let [ox,oz]=questOffsets[ix];ox=Math.abs(ox)*(stationOffsets[ix][0]>0?-1:1);let source=itemPedestal(c.x+ox,c.z+oz,col,c);
  let relic=questRelic(source,questModes[ix],col);relic.position.y=.91;relic.scale.setScalar(.76);nearHit(source);
  let sourceGlow=questBeacon(source,.82);sourceGlow.arrow.position.y=2.45;
 
@@ -2087,7 +2086,7 @@ function manageQuestObjects(dt){
    if(t>=1){q.turning=-1;openQuestVault(st)}
   }
   if(q.opening>=0){q.opening+=dt;let f=smooth(clamp01((q.opening-.12)/1.52));st.root.scale.y=.64+.36*f;st.root.position.y=cloudY(st.index)-2.35*(1-f);if(q.opening>=1.93){q.opening=-1;st.root.position.y=cloudY(st.index);st.root.scale.y=1;journeyMsg('הסדנה פתוחה');}}
-  st.root.visible=near&&q.unlocked&&(q.opening<0||q.opening>.18);st.beacon.visible=false;
+  st.root.visible=near&&q.unlocked&&!st.vanished&&(q.opening<0||q.opening>.18);st.beacon.visible=false;
   q.rewardRoot.visible=near&&active&&q.rewardReady&&!q.awarded;if(q.rewardRoot.visible){q.reward.rotation.y=elapsed*.9;q.reward.position.y=1+.13*Math.sin(elapsed*3);gentleGlow(q.rewardGlow,true,distTo(q.rewardRoot))}
  }
  if(rewardFlight){rewardFlight.t+=dt;rewardFlight.visual.position.y=2.45+rewardFlight.t*.45;rewardFlight.visual.scale.setScalar(Math.max(.01,.72*(1-rewardFlight.t/1.15)));if(rewardFlight.t>=1.15){rewardFlight.visual.removeFromParent();rewardFlight=null}}
@@ -2197,7 +2196,7 @@ function tickRideMovement(dt){
   if(f>=1){if(r.stage===5){finishRide(r);return 0}r.wait=true;r.t=0;journeyMsg('אבן '+r.stage+' מתוך 4 · קפצו שוב')};return .14
  }
  r.t+=dt;let duration=br.mode==='lift'?7.4:br.mode==='balloon'?7.1:br.mode==='rope'?5.7:5.4;
- let f=clamp01(r.t/duration);setRider(br,ridePose(br,smooth(f)));if(f>=1)finishRide(r);return 0
+ let f=clamp01(r.t/duration);r.p=f;setRider(br,ridePose(br,smooth(f)));if(f>=1)finishRide(r);return 0
 }
 function stepRide(){let r=expeditionRide;if(!r||r.br.mode!=='steps'||!r.wait)return;r.wait=false;r.stage++;r.t=0;journeyMsg('קפיצה!')}
 function makeRainStation(){
@@ -2311,7 +2310,7 @@ function expeditionTick(dt){
  }else {useButton('',false);setNav(null)}
 }
 
-/* V22 · theorem locks, safe cinematography and world route. */
+/* V24 · theorem locks, safe cinematography and world route. */
 const RIDDLE_BANK=[
  [
   ['האלכסונים במקבילית…','חוצים זה את זה','שווים תמיד','מאונכים תמיד','חוצים את כל הזוויות','במקבילית האלכסונים חוצים זה את זה.'],
@@ -2386,11 +2385,26 @@ const RIDDLE_BANK=[
 ];
 const ALL_RIDDLES=RIDDLE_BANK.flatMap((a,i)=>a.map((v,j)=>({id:i*100+j,station:i,v})));
 let lockQuiz=null,routeOverview=false,routeBlend=0,routeFitCache=null,royalRoute=null,vaultBurst=null;
+function numericLock(i,attempt){
+ const n=(attempt%12)+1;let question,answer,feedback;
+ switch(i){
+ case 0:{let a=3+n,b=4+n;question='במשולש ישר־זווית הגובה ליתר מחלק אותו ל־'+a+' ו־'+b+'. מהו ריבוע הגובה?';answer=a*b;feedback='לפי דמיון המשולשים, ריבוע הגובה ליתר שווה למכפלת שני חלקי היתר.';break}
+ case 1:{let a=40+2*n;question='במשולש שווה־שוקיים זווית הראש היא '+a+'°. מהי זווית בסיס?';answer=(180-a)/2;feedback='שתי זוויות הבסיס שוות וסכום הזוויות הוא 180°.';break}
+ case 2:{let a=34+n,b=58+n;question='במשולשים חופפים שתי זוויות הן '+a+'° ו־'+b+'°. מהי הזווית השלישית במשולש החופף?';answer=180-a-b;feedback='במשולשים חופפים זוויות מתאימות שוות. סכומן בכל משולש 180°.';break}
+ case 3:{let a=48+3*n;question='ישרים מקבילים נחתכים על ידי ישר. זווית פנימית היא '+a+'°. מהי הזווית הפנימית החד־צדדית לה?';answer=180-a;feedback='זוויות פנימיות חד־צדדיות בין מקבילים משלימות ל־180°.';break}
+ case 4:{let a=11+n;question='במקבילית ABCD האלכסונים נפגשים ב־O. נתון AO='+a+'. מהו AC?';answer=2*a;feedback='אלכסוני מקבילית חוצים זה את זה.';break}
+ case 5:{let a=9+n;question='קטע אמצעים במשולש אורכו '+a+'. מהו אורך הצלע המקבילה לו?';answer=2*a;feedback='קטע אמצעים שווה למחצית הצלע המקבילה לו.';break}
+ case 6:{let a=12+n;question='יחס הדמיון בין משולש קטן לגדול הוא 1:2. שטח הקטן '+a+'. מהו שטח הגדול?';answer=4*a;feedback='יחס השטחים הוא ריבוע יחס הדמיון.';break}
+ case 7:{let a=12+2*n,b=10+2*n;question='אורכי אלכסוני מעוין הם '+a+' ו־'+b+'. מהו שטחו?';answer=a*b/2;feedback='שטח מעוין שווה למחצית מכפלת האלכסונים.';break}
+ case 8:{let a=8+n,b=18+n;question='בטרפז שווה־שוקיים הבסיסים הם '+a+' ו־'+b+'. מה אורך קטע האמצעים?';answer=(a+b)/2;feedback='קטע האמצעים בטרפז שווה לממוצע אורכי הבסיסים.';break}
+ case 9:{let a=20+n;question='במלבן ABCD האלכסונים נפגשים ב־O. נתון AC='+2*a+'. מהו BO?';answer=a;feedback='אלכסוני המלבן שווים וחוצים זה את זה.';break}
+ }
+ let d=Math.max(2,Math.round(answer*.14)),unit=i===1||i===2||i===3?'°':'';
+ return{id:10000+i*100+attempt,station:i,v:[question,String(answer)+unit,String(answer-d)+unit,String(answer+d)+unit,String(answer+2*d)+unit,feedback]};
+}
 function showQuizQuestion(){
- const s=lockQuiz,q=s.st.quest;let local=ALL_RIDDLES.filter(r=>r.station===s.st.index&&!q.usedRiddles.has(r.id));
- if(!local.length)local=ALL_RIDDLES.filter(r=>!q.usedRiddles.has(r.id));
- if(!local.length){q.usedRiddles.clear();local=ALL_RIDDLES.filter(r=>r.id!==s.lastId)}
- let chosen=q.quizQuestion||local[0];q.quizQuestion=chosen;q.usedRiddles.add(chosen.id);
+ const s=lockQuiz,q=s.st.quest;
+ let chosen=q.quizQuestion||numericLock(s.st.index,q.quizAttempts);q.quizQuestion=chosen;q.usedRiddles.add(chosen.id);
  s.question=chosen;s.lastId=chosen.id;s.phase='ask';s.wait=0;s.helped=false;
  const variants=[0,1,2,3],random=rng(partSeed+chosen.id*83+q.quizAttempts*67+42);
  for(let i=3;i>0;i--){let j=Math.floor(random()*(i+1));[variants[i],variants[j]]=[variants[j],variants[i]]}s.variants=variants;
@@ -2458,7 +2472,7 @@ function tickRoyalRoute(dt){
   let st=currentStation(),t=st?.quest?.opening;
   vaultBurst.fx.visible=t>=0&&!intro.active;
   if(vaultBurst.fx.visible){let f=clamp01(t/1.9);vaultBurst.fx.position.copy(st.root.position);vaultBurst.fx.position.y=cloudY(st.index)+.02;
-    for(let j=0;j<2;j++){vaultBurst.rings[j].scale.setScalar(.30+f*(1.12+j*.14));vaultBurst.rings[j].material.opacity=(1-f)*.8}
+    for(let j=0;j<2;j++){vaultBurst.rings[j].scale.setScalar(.12+f*(.44+j*.08));vaultBurst.rings[j].material.opacity=(1-f)*.8}
     const a=vaultBurst.positions;for(let j=0;j<72;j++){let ang=j*2.399963+f*.7,rad=(j%9)*.42+.8+f*.65,base=(j%13)*.09;
      a[j*3]=Math.cos(ang)*rad;a[j*3+1]=.22+f*2.75+base+Math.sin(f*Math.PI)*.7;a[j*3+2]=Math.sin(ang)*rad}
     vaultBurst.sparks.geometry.attributes.position.needsUpdate=true;vaultBurst.sparks.material.opacity=Math.sin(Math.PI*f)*.95
@@ -2472,7 +2486,7 @@ function toggleRouteOverview(force){
 }
 function calculateRouteFit(){
  let key=width+'x'+height;if(routeFitCache?.key===key)return routeFitCache;
- const portrait=aspect<.85,cam=new THREE.PerspectiveCamera(portrait?65:52,aspect,.1,480),target=vec(10,6.0,-122);
+ const portrait=aspect<.85,cam=new THREE.PerspectiveCamera(portrait?65:52,aspect,.1,480),target=vec(43,17,-18);
  // Longitudinal route reads vertically on a phone and diagonally across a wide monitor.
  const dir=portrait?vec(.20,.97,.39).normalize():vec(.98,.86,.38).normalize(),pts=[];
  for(let c of ISLANDS){for(let j=0;j<12;j++){let a=j*TAU/12;pts.push(vec(c.x+Math.cos(a)*c.r*1.16,c.y-3.0,c.z+Math.sin(a)*c.r*1.16))}pts.push(vec(c.x,c.y+9.5,c.z))}
@@ -2500,15 +2514,15 @@ function revealCameraAdjust(eye,target){
  let want=center.clone().add(vec(d*.16,d*.52,d*.85));eye.lerp(want,f);target.lerp(center,f)
 }
 function rideCameraAdjust(eye,target){
- if(!expeditionRide||buildMode)return;let br=expeditionRide.br,mode=br.mode,a=br.root.rotation.y,side=mode==='rope'?.40:.32,d=(mode==='balloon'?15:mode==='glider'?13.7:11.7)*(aspect<.85?1.17:1),yaw=a+side;
+ if(!expeditionRide||buildMode)return;let br=expeditionRide.br,mode=br.mode,a=br.root.rotation.y,side=.62+.32*Math.sin(Math.PI*(expeditionRide.p||0)),d=(mode==='balloon'?20:mode==='glider'?18.7:16.7)*(aspect<.85?1.17:1),yaw=a+side;
  const aim=vec(follow.x+br.delta.x*2.35,Math.max(player.y+.75,follow.y+.95),follow.z+br.delta.z*2.35);
  if(mode==='balloon')aim.y+=1.40;
  const p=vec(follow.x+Math.sin(yaw)*d,Math.max(player.y+4.25,follow.y+4.65,4.7),follow.z+Math.cos(yaw)*d);
  eye.lerp(p,.86);target.lerp(aim,.86)
 }
 
-/* V22: anchored optical lock, gentler world interaction, physical construction cinematics */
-const stationOffsets=[[-2.6,-1.7],[-3.25,-1.95],[3.05,-1.65],[-3.4,-1.95],[3.15,-1.3],[-3.15,-2.0],[3.1,-1.75],[-3.25,-1.75],[3.05,-2.0],[-3.1,-2.1]];
+/* V24: anchored optical lock, gentler world interaction, physical construction cinematics */
+const stationOffsets=[[-5.1,-.8],[-4.8,-2.05],[4.9,-1.5],[5.0,-.4],[-4.8,-1.9],[4.8,-2.0],[-5.0,-.5],[4.8,-1.7],[-4.8,-2.1],[5.2,-2.6]];
 let holo=null,constructionScene=null,goalDrop=null,routeGhostMat=null;
 const cloudY=i=>ISLANDS[i]?.y||0;
 function nearHit(parent,w=1.70,h=1.70,d=1.45,y=.83){
@@ -2593,11 +2607,12 @@ function startConstruction(st){
  // A luminous physical circuit connects the solved geometry to its actual output.
  const fx=new THREE.Group();scene.add(fx);let curve=new THREE.CatmullRomCurve3([origin.clone(),origin.clone().lerp(dest,.48).add(vec(0,1.40,0)),dest.clone()]);
  const beam=pathGem(fx,origin,0xffd37a,.22);let trail=[];for(let j=0;j<10;j++)trail.push(pathGem(fx,origin,0x8cefff,.09));
+ const dustGeo=new THREE.BufferGeometry(),dustPositions=new Float32Array(48*3);dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xffedb4,size:.20,transparent:true,opacity:0,depthWrite:false,sizeAttenuation:true}));dust.frustumCulled=false;fx.add(dust);
  let assembly;
  if(br){br.builtVisible=true;br.root.visible=true;br.preview.visible=false;br.progress=0;assembly=br.assembly}
  else{g.visible=true;let list=g.children.filter(o=>o.visible);assembly=list.map(o=>({o,scale:o.scale.clone(),pos:o.position.clone()}))}
  for(let a of assembly){a.o.visible=false;a.o.scale.copy(a.scale).multiplyScalar(.05)}
- constructionScene={st,br,fx,beam,trail,curve,assembly,t:0,origin,dest,duration:3.25};
+ constructionScene={st,br,fx,beam,trail,curve,assembly,dust,dustPositions,t:0,origin,dest,duration:3.80};
  stopJoy();keys.clear();pointers.clear();player.vx=player.vz=0;
 }
 function tickConstruction(dt){
@@ -2607,14 +2622,20 @@ function tickConstruction(dt){
  let n=r.assembly.length,progress=clamp01((r.t-.64)/1.85);
  for(let i=0;i<n;i++){let a=r.assembly[i],f=smooth(clamp01((progress-i/Math.max(n,1)*.66)/.34));a.o.visible=f>.001;a.o.scale.copy(a.scale).multiplyScalar(Math.max(.025,f));a.o.position.copy(a.pos);a.o.position.y-=.48*(1-f)}
  if(r.br)r.br.progress=progress;
+ let vanish=smooth(clamp01((r.t-1.10)/1.25));
+ let sparkPhase=clamp01((r.t-1.02)/2.05);r.dust.material.opacity=Math.sin(Math.PI*sparkPhase)*.9;
+ for(let i=0;i<48;i++){let k=i*2.399963,spread=(.9+(i%9)*.40)*(1-sparkPhase*.64),p=r.origin.clone().lerp(r.dest,smooth(sparkPhase)*.72);r.dustPositions[i*3]=p.x+Math.cos(k+sparkPhase*2)*spread;r.dustPositions[i*3+1]=p.y+Math.sin(Math.PI*sparkPhase)*3.5+(i%7)*.23;r.dustPositions[i*3+2]=p.z+Math.sin(k+sparkPhase*2)*spread}
+ r.dust.geometry.attributes.position.needsUpdate=true;
+r.st.root.scale.setScalar(Math.max(.015,1-vanish));r.st.root.position.y=cloudY(r.st.index)-vanish*1.45;
+ if(vanish>=1){r.st.vanished=true;r.st.root.visible=false}
  if(r.t>=r.duration){for(let a of r.assembly){a.o.visible=true;a.o.scale.copy(a.scale);a.o.position.copy(a.pos)}if(r.br)r.br.progress=1;
-  r.fx.removeFromParent();r.st.quest.rewardReady=true;r.st.quest.rewardRoot.visible=true;constructionScene=null;journeyMsg('')}
+  r.st.vanished=true;r.st.root.visible=false;r.dust.geometry.dispose();r.dust.material.dispose();r.fx.removeFromParent();r.st.quest.rewardReady=true;r.st.quest.rewardRoot.visible=true;constructionScene=null;journeyMsg('')}
 }
 function constructionCameraAdjust(eye,aim){
- if(!constructionScene)return;let r=constructionScene,c=ISLANDS[r.st.index],a=r.origin,b=r.dest,mid=a.clone().lerp(b,.56);mid.y=c.y+1.6;
+ if(!constructionScene)return;let r=constructionScene,c=ISLANDS[r.st.index],a=r.origin,b=r.dest,mid=a.clone().lerp(b,.56);mid.y=lerp(a.y,b.y,.56)+.9;
  let travel=b.clone().sub(a);travel.y=0;travel.normalize();
- let yaw=Math.atan2(-travel.x,-travel.z)+.43,d=aspect<.85?19.4:16.8,view=mid.clone().add(vec(Math.sin(yaw)*d,d*.45,Math.cos(yaw)*d));
- let w=smooth(r.t/.54)*(1-smooth((r.t-2.67)/.58));eye.lerp(view,w);aim.lerp(mid,w)
+ let yaw=Math.atan2(-travel.x,-travel.z)+.70+.45*smooth(r.t/3.8),d=aspect<.85?23.4:21.8,view=mid.clone().add(vec(Math.sin(yaw)*d,d*.45,Math.cos(yaw)*d));
+ let w=smooth(r.t/.54)*(1-smooth((r.t-3.15)/.58));eye.lerp(view,w);aim.lerp(mid,w)
 }
 function makeGoalDrop(){
  const c=ISLANDS[9],g=new THREE.Group();scene.add(g);g.position.set(c.x,c.y+7.65,c.z);
@@ -2626,7 +2647,7 @@ function updateGoalDrop(){
  goalDrop.water.rotation.y=elapsed*.25
 }
 
-/* V22 — warm daylight, tactile guidance, and luminous in-world lock projection. */
+/* V24 — warm daylight, tactile guidance, and luminous in-world lock projection. */
 let auraTexture=null,stageAura=null,guideFx=null,helperMode='guide',helperTarget=null,guideUntil=0;
 function softAuraTexture(){
  if(auraTexture)return auraTexture;
@@ -2635,7 +2656,7 @@ function softAuraTexture(){
  c.fillStyle=g;c.fillRect(0,0,128,128);auraTexture=new THREE.CanvasTexture(cv);auraTexture.colorSpace=THREE.SRGBColorSpace;return auraTexture
 }
 function enchantedBeacon(parent,r=.77){
- const g=new THREE.Group();parent.add(g);
+ const g=new THREE.Group();parent.add(g);r=Math.min(r,.57);
  const gold=new THREE.MeshBasicMaterial({color:0xdba446,transparent:true,opacity:.9,depthWrite:false,toneMapped:false});
  const pearl=new THREE.MeshBasicMaterial({color:0xfff7dc,transparent:true,opacity:.9,depthWrite:false,toneMapped:false});
  const ring=box(g,gold,0,.06,0,.01,.01,.01),inner=box(g,pearl,0,.06,0,.01,.01,.01);
@@ -2660,9 +2681,9 @@ function animateBeacon(b,active,distance){
  let a=1-smooth(clamp01((distance-2.2)/5.6)),wave=.5+.5*Math.sin(elapsed*3.1);
  // Keep a faint visual invitation at a distance; shimmer grows precisely when usable.
  b.gold.opacity=.19+.76*a;b.pearl.opacity=.14+.83*a;
- b.corners.scale.setScalar(.94+.10*a+.055*a*wave);
- b.aura.material.opacity=.10+.56*a*(.80+.20*wave);
- b.aura.scale.set(b.r*(3.1+.62*a),b.r*(3.1+.62*a),1);
+ b.corners.scale.setScalar(.82+.08*a+.035*a*wave);
+ b.aura.material.opacity=.07+.36*a*(.80+.20*wave);
+ b.aura.scale.set(b.r*(2.3+.42*a),b.r*(2.3+.42*a),1);
  b.sparks.visible=a>.17;
  for(let m of b.sparks.children){let i=m.userData.i,t=elapsed*.77+i*1.25663;
   m.position.set(Math.cos(t)*b.r*.80,.28+((elapsed*.64+i*.23)%1)*1.36,Math.sin(t)*b.r*.80);
@@ -2741,6 +2762,56 @@ function addHoloGlass(text,w,h,x,y,z,status='normal',option=-1){
  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
  const m=mesh(holo.frames,new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}),x,y,z);
  m.renderOrder=14+(option>=0?1:0);m.userData.holoOption=option;m.userData.homeY=y;m.userData.homeX=x;m.userData.revealIndex=holo.frames.children.length-1;return m
+}
+
+/* V24 · New data on every mistake, with matched physical labels and parts. */
+function questionVariant(i,attempt){
+ const q=JSON.parse(JSON.stringify(WORLDS[i])),n=1+((attempt-1)%8),k=n+1;
+ q.labels={};
+ const set=(key,val)=>q.labels[key]=String(val);
+ const step=(j,answer,hint,opts)=>{let v=q.steps[j];v.answer=answer;v.hint=hint;if(opts)v.options=opts;else if(typeof answer==='number'){let d=Math.max(1,Math.round(answer*.13));v.options=[answer-d,answer,answer+d,answer+2*d]}};
+ const data=(a,b)=>q.data=[a,b];
+ switch(i){
+ case 0:{
+  let u=9*k,v=16*k,h=12*k,b=15*k,c=20*k;
+  data('ABC ישר־זווית ב־A  |  AD ⟂ BC','BD = '+u+'  |  DC = '+v);set('9',u);set('16',v);
+  step(0,'AD²='+u+'·'+v,'לפי דמיון המשולשים: AD²=BD·DC.',['AD²='+u+'+'+v,'AD²='+u+'·'+v,'AD²='+v+'−'+u,'AD²='+u+'²+'+v+'²']);
+  step(1,h,'חשבו שורש של מכפלת BD ו־DC.');step(2,b,'השתמשו בפיתגורס במשולש ABD.');step(3,c,'השתמשו בפיתגורס במשולש ADC.');q.explain='AD='+h+'; AB='+b+'; AC='+c+'.';break}
+ case 1:{
+  let x=18+n,a=3*x-(6+4*n),b=90-a,t=6+4*n,u=90-5*x+t;
+  let A='3x−'+t+'°',B='2x'+(u>=0?'+':'−')+Math.abs(u)+'°';
+  data('AB = AC  |  D אמצע BC','∠BAD = '+A+'  |  ∠ABC = '+B);set('3x−6°',A);set('2x+6°',B);step(0,x,'סכום הזוויות החדות הוא 90°.');step(1,a,'הציבו את x בביטוי של ∠BAD.');q.explain='x='+x+'; ∠BAD='+a+'°; ∠ABC='+b+'°.';break}
+ case 2:{
+  let x=16+n,a=5+n,b=2*x-a,c=40+n,B=3*x+a,D=180-B-c,A='3x+'+a+'°',E='5x−'+b+'°';
+  data('AB = DB  |  AC = DC  |  BC משותפת','∠ABC = '+A+'  |  ∠DBC = '+E+'  |  ∠ACB = '+c+'°');set('3x+5°',A);set('5x−27°',E);set('40°',c+'°');step(1,x,'השוו את הביטויים של זוויות B.');step(2,D,'חסרו מ־180° את שתי הזוויות הידועות.');q.explain='צ.צ.צ ⇒ x='+x+'; ∠BDC='+D+'°.';break}
+ case 3:{
+  let x=30-n,a=12+2*n,b=180-5*x-a,A='3x+'+a+'°',B='2x+'+b+'°',v=2*x+b;
+  data('AB ∥ CD  |  EF חותך ב־P וב־Q','זוויות פנימיות חד־צדדיות: '+A+' , '+B);set('3x+12°',A);set('2x+18°',B);step(0,x,'סכום זוויות פנימיות חד־צדדיות הוא 180°.');step(1,v,'הציבו x בביטוי של הזווית הקטנה.');q.explain='x='+x+'; הזוויות הן '+v+'° ו־'+(180-v)+'°.';break}
+ case 4:{
+  let x=5+n,a=1+n,b=x-a,c=8+n,A='2x+'+a,B='3x−'+b,C='3x−'+c,ac=2*(2*x+a),bd=2*(3*x-c);
+  data('ABCD מקבילית  |  O מפגש האלכסונים','AO='+A+'  |  OC='+B+'  |  BO='+C);set('2x+1',A);set('3x−4',B);set('3x−8',C);step(1,ac,'השוו AO ו־OC, ומצאו את AC.');step(2,bd,'חשבו BO והכפילו ב־2.');q.explain='x='+x+'; AC='+ac+'; BD='+bd+'.';break}
+ case 5:{
+  let x=6+n,a=1+n,b=2*x-2*a,A='3x−'+a,B='4x+'+b,v=3*x-a;
+  data('D אמצע AB  |  E אמצע AC','DE='+A+'  |  BC='+B);set('3x−1',A);set('4x+10',B);step(0,x,'כתבו 2DE=BC.');step(1,v,'הציבו x בביטוי של DE.');q.explain='x='+x+'; DE='+v+'; BC='+2*v+'.';break}
+ case 6:{
+  let ad=6*k,db=4*k,bc=20*k,S=150*k*k;
+  data('DE ∥ BC  |  AD='+ad+'  |  DB='+db+'  |  BC='+bc,'שטח המשולש הגדול ABC = '+S);set('6',ad);set('4',db);set('20',bc);step(0,12*k,'יחס הדמיון AD:AB = 3:5.');step(2,54*k*k,'הכפילו את השטח הגדול בריבוע יחס הדמיון.');q.explain='יחס הדמיון 3:5; DE='+12*k+'; שטח ADE='+54*k*k+'.';break}
+ case 7:{
+  let a=16*k,b=12*k;data('ABCD מעוין  |  AC='+a+'  |  BD='+b,'O מפגש האלכסונים');set('16',a);set('12',b);step(0,10*k,'השתמשו בפיתגורס עם חצאי האלכסונים.');step(1,96*k*k,'שטח המעוין הוא מחצית מכפלת האלכסונים.');q.explain='AB='+10*k+'; S='+96*k*k+'.';break}
+ case 8:{
+  let a=24*k,b=10*k,c=25*k;data('AB ∥ CD  |  AB='+a+'  |  CD='+b,'AD=BC='+c);set('24',a);set('10',b);set('25',c);step(0,24*k,'חשבו מחצית הפרש הבסיסים, והשתמשו בפיתגורס.');step(1,408*k*k,'שטח = גובה כפול ממוצע הבסיסים.');q.explain='h='+24*k+'; S='+408*k*k+'.';break}
+ case 9:{
+  let d=20+2*n,a=30+n;data('ABCD מקבילית  |  AC=BD='+d,'O מפגש האלכסונים  |  ∠BAC = '+a+'°');set('20',d);set('30°',a+'°');step(1,d/2,'אלכסוני המקבילית חוצים זה את זה.');step(2,180-2*a,'במשולש AOB שתי זוויות הבסיס שוות.');q.explain='מלבן; AO='+d/2+'; ∠AOB='+(180-2*a)+'°.';break}
+ }
+ return q;
+}
+function restartFieldQuestion(st){
+ clearSelected();st.q=questionVariant(st.index,st.errors);st.step=0;st.solved=false;st.preDone=!st.q.pre;st.preT=-1;st.targets={};st.angleAnswerLabel=null;st.mirror=null;st.preMotion=null;
+ if(st.preAction){st.preAction.removeFromParent();st.preAction=null;st.preGem=null}
+ st.geom.clear();buildSchematic(st);
+ if(st.q.pre){st.preHome=st.preAction.position.clone();let m=st.preMotion;if(m?.object)m.object.userData.action={kind:'pre',station:st.index};if(m?.moving)for(let v of m.moving)v.collar.userData.action={kind:'pre',station:st.index};}
+ let portrait=aspect<.85;st.portrait=null;st.rack.visible=true;st.book.visible=true;st.lever.visible=false;st.feedbackUntil=0;
+ st.socketRing.material.color.set(0x00a7c8);st.socketRing.material.emissive.set(0x00a7c8);loadFieldStep(st);layoutWorkshop(st,portrait);fieldUpdateTablet(st,'נתונים חדשים · התחילו מחדש');st.feedbackUntil=elapsed+2.4;
 }
 
 init();
