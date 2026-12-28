@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#71bada">
-<title>ממלכת העננים · V25 – מנעולי ממלכת העננים</title>
+<title>ממלכת העננים · V26 – מנעולי ממלכת העננים</title>
 <!-- V15: original verified V12 artwork, sky projection, terrain appearance, lighting and cinematic framing; current gameplay and smoothed animation retained. -->
 <style>
 :root{font-family:CloudGeometry,CloudMath,Arial,sans-serif;color:#163857;--glass:rgba(247,253,255,.76);--border:rgba(255,255,255,.75)}
@@ -311,7 +311,7 @@ body.workshop-focus #journeyMessage{bottom:75px;left:50%;max-width:72vw;backgrou
 body.workshop-focus #journeyUse{bottom:12px}
 @media(max-height:460px){#journeyUse,body.workshop-focus #journeyUse,body:not(.workshop-focus) #journeyUse{bottom:9px;min-height:40px;padding:6px 10px;font-size:12px;border-radius:12px} body.workshop-focus #journeyMessage{bottom:9px;max-width:53vw}}
 
-/* V25 · quiet cloud interface */
+/* V26 · quiet cloud interface */
 #royalSignature{position:fixed;inset:0;z-index:20;pointer-events:none}
 #royalSignature #journeyBS{right:max(15px,env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));font-size:14px;color:#8b6327;text-shadow:0 1px 3px #fff,0 0 10px #fff;display:block!important}
 #royalSignature #journeyCredit{display:block!important;left:max(13px,env(safe-area-inset-left));bottom:max(6px,env(safe-area-inset-bottom));font-size:13px;color:#8b6327;text-shadow:0 1px 3px #fff,0 0 9px #fff}
@@ -337,6 +337,26 @@ body.workshop-focus #journeyMessage{display:none!important}
 @keyframes hintFloat{from{opacity:0;transform:translate(-65%,18px) scale(.8)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 #introSkip{top:32px!important}
 @media(max-height:460px){#cloudHint{bottom:53px;padding:10px 20px;width:min(420px,64vw)}#hintFace{display:none}#journeyHUD #journeyExit{top:55px}#livesHUD{top:5px;font-size:22px}#journeyUse{bottom:27px}}
+
+/* V26 · a quiet, separate question and one clear world action */
+#workshopQuestion{position:fixed;z-index:18;left:50%;bottom:max(25px,calc(env(safe-area-inset-bottom) + 20px));transform:translateX(-50%);width:min(690px,88vw);max-height:42vh;padding:12px 14px 13px;box-sizing:border-box;border-radius:19px;background:linear-gradient(140deg,#ffffffee,#ecf7fff5);border:1px solid white;box-shadow:0 6px 26px #3f638337;color:#21475f;pointer-events:auto;direction:rtl;font-family:CloudGeometry,CloudMath,Arial,sans-serif}
+#questionPrompt{font-size:clamp(16px,2.1vw,21px);font-weight:750;line-height:1.32;text-align:center;margin:0 0 10px}
+#questionChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#questionChoices.single{grid-template-columns:minmax(180px,1fr);max-width:360px;margin:auto}
+.questionChoice{background:#fdfdff;border:1px solid #c0ddea;border-radius:11px;min-height:43px;padding:7px 5px;cursor:pointer;font:700 clamp(13px,1.5vw,17px)/1.3 CloudGeometry,CloudMath,Arial,sans-serif;color:#2c5773;transition:background .12s,transform .12s;overflow-wrap:anywhere}
+.questionChoice:hover,.questionChoice:focus-visible{background:#dff4ff;border-color:#6eb9db}.questionChoice:active{transform:scale(.97)}.questionChoice:disabled{opacity:.48;cursor:default}.questionChoice.rejected{background:#fae7eb;color:#a44762;text-decoration:line-through}.questionChoice.chosen{background:#d5f1e6;color:#287052}
+#workshopQuestion.reveal{animation:questionRise .44s cubic-bezier(.2,.75,.2,1)}
+@keyframes questionRise{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+#actionMarker{position:fixed;z-index:15;left:0;top:0;transform:translate(-50%,-100%);border:1px solid #fff;background:#f4fcffed;box-shadow:0 3px 15px #577b9a35;color:#2c5975;border-radius:16px;pointer-events:auto;font:700 13px CloudGeometry,Arial,sans-serif;display:flex;gap:5px;align-items:center;white-space:nowrap;padding:7px 10px;cursor:pointer;direction:rtl}
+#actionMarkerGlyph{font-size:19px;line-height:1;color:#4f91b5;animation:guideBob 1.5s ease-in-out infinite}
+#actionMarker.ready{background:#fffcebeF;border-color:#fff9c5;box-shadow:0 0 12px #ffecb582;color:#6c5931}
+#actionMarker.ready #actionMarkerGlyph{color:#b59554}
+@keyframes guideBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+body.workshop-focus #journeyUse{display:none!important}
+body.holo-active #journeyUse{display:none!important}
+body.workshop-focus #cloudHint{bottom:max(190px,25vh)}
+@media(max-width:680px){#workshopQuestion{width:94vw;padding:9px 10px;border-radius:16px}#questionPrompt{font-size:16px;margin-bottom:7px}#questionChoices{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.questionChoice{font-size:14px;min-height:35px;padding:5px}#actionMarker{font-size:12px;padding:6px 8px}}
+@media(max-height:460px){#workshopQuestion{width:min(620px,76vw);bottom:13px;padding:6px 9px}#questionPrompt{font-size:14px;margin-bottom:4px}#questionChoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.questionChoice{font-size:12px;min-height:31px;padding:4px}body.workshop-focus #cloudHint{bottom:100px}}
 </style>
 </head>
 <body>
@@ -373,6 +393,8 @@ body.workshop-focus #journeyMessage{display:none!important}
 
 </div>
 <div id="worldInk" aria-hidden="true"></div>
+<section id="workshopQuestion" hidden aria-label="שאלה"><div id="questionPrompt" aria-live="polite"></div><div id="questionChoices"></div></section>
+<button id="actionMarker" hidden type="button"><span id="actionMarkerGlyph">⌄</span><span id="actionMarkerText"></span></button>
 <div id="royalSignature"><span id="journeyBS">בס״ד</span><span id="journeyCredit">עידן אחוון</span></div>
 <div id="cloudHint" hidden role="status"><button id="hintClose" aria-label="סגור רמז">×</button><span id="hintFace">☁</span><span id="hintContent"></span></div>
 <div id="livesHUD" hidden aria-label="שני ניסיונות"><span id="lifeOne">♥</span><span id="lifeTwo">♥</span></div>
@@ -780,12 +802,12 @@ function updateTags(){return;
 }
 function markReached(index=player.cloud){
  fieldReached(index);return;
- if(index===1&&!missionComplete){missionComplete=true;$('level').textContent='ענן 2 מתוך 10 · V25';$('goal').classList.add('reached');showNotice('הגעתם לענן השני ✨')}
- else if(index===2&&!angleComplete){angleComplete=true;$('level').textContent='ענן 3 מתוך 10 · V25';showNotice('הצלחתם! הגעתם לענן השלישי ✨')}
+ if(index===1&&!missionComplete){missionComplete=true;$('level').textContent='ענן 2 מתוך 10 · V26';$('goal').classList.add('reached');showNotice('הגעתם לענן השני ✨')}
+ else if(index===2&&!angleComplete){angleComplete=true;$('level').textContent='ענן 3 מתוך 10 · V26';showNotice('הצלחתם! הגעתם לענן השלישי ✨')}
 }
 function resetMission(){
  carried=null;placed=null;missionComplete=false;ladders.forEach(resetLadder);resetAngle();
- $('level').textContent='ענן 1 מתוך 10 · V25';$('goal').classList.remove('reached')
+ $('level').textContent='ענן 1 מתוך 10 · V26';$('goal').classList.remove('reached')
 }
 const ENCOURAGEMENT=[
  'איזה אומץ לנסות שוב!','אני כאן איתך.','עוד ניסיון קטן, עוד הצלחה גדולה.','טעויות הן חלק מהמסע!','לא נורא, ננסה בדרך אחרת.',
@@ -999,7 +1021,7 @@ function frame(now){
  edgeSprites.forEach(({s,y,seed})=>s.position.y=y+Math.sin(elapsed*.42+seed)*.052);
  tickAdventure(dt);
  particles.material.uniforms.t.value=elapsed;particles.material.uniforms.pr.value=renderer.getPixelRatio();
- syncHologram();renderer.render(scene,camera);syncWorldInk();syncExpeditionGuides();updateTags();adapt(now);
+ syncHologram();renderer.render(scene,camera);syncWorldInk();syncExpeditionGuides();syncClearActions();updateTags();adapt(now);
 }
 function reset(){
  if(intro.active)finishIntro();finishRescue(true);resetMission();Object.assign(player,{x:0,y:floorAt(0,5.2),z:5.2,vx:0,vz:0,heading:0,phase:0,cloud:0,onCrossing:false});
@@ -1275,7 +1297,7 @@ function finishIntro(){
  camYaw=currentYaw=-.075;camPitch=currentPitch=.24;camDistance=currentDistance=10.2;wide=false;follow.set(0,player.y,5.2);foldFocus=0;stopJoy();keys.clear();setSize();updateCamera();finishJourneyIntro();
 }
 function tickIntro(dt){
- intro.t=Math.min(INTRO_LENGTH,intro.t+dt);const t=intro.t,p=keyPosition(heroKeys,t);
+ intro.t=Math.min(INTRO_LENGTH,intro.t+dt*(intro.t>=2.00&&intro.t<3.80?.52:1));const t=intro.t,p=keyPosition(heroKeys,t);
  if(t>=13.95){let landing=smooth((t-14.05)/1.04);p.y=lerp(1.0,floorAt(0,5.2),landing)}
  if(t<3.8){p.x=0;p.y=GROUND+.12;p.z=t<2.35?lerp(29.75,25.9,smooth(t/2.35)):25.9}
  else if(t<5.1){let q=smooth((t-3.8)/1.3);p.x=-1.2*q;p.y=lerp(GROUND+.12,GROUND+1.44,q);p.z=25.9}
@@ -1463,7 +1485,7 @@ function worldBench(st){
  makePlaque(book,[{text:'?',size:100,color:'#755097'}],.50,.49,0,0,.108,-Math.PI/2,{pxW:260,pxH:260});
  hitPad(book,.85,.90,0,0,.15,{kind:'hint',station:st.index});st.book=book;
  let lever=new THREE.Group();r.add(lever);lever.position.set(-3.90,benchY+.06,1.39);
- box(lever,fieldStone(),0,.01,0,.74,.13,.82);box(lever,fieldGold(),0,.10,0,.63,.055,.70);
+ royalRounded(lever,royalPearl(),0,.07,0,.82,.18,.84,.08);royalRounded(lever,royalOpal(q.color),0,.18,0,.56,.075,.61,.034);
  let swing=new THREE.Group();lever.add(swing);swing.position.set(0,.13,0);cyl(swing,fieldGold(),0,.26,0,.075,.09,.53,12);
  ell(swing,glowMat(0xc3ebff),0,.57,0,.20,.20,.20);st.leverSwing=swing;
  mesh(swing,new THREE.OctahedronGeometry(.22),glowMat(0xa6e7ff),0,.65,0,.75,1.2,.75);hitPad(lever,1.02,1.08,0,0,.26,{kind:'lever',station:st.index});
@@ -1496,7 +1518,7 @@ function buildSchematic(st){
   let b=U(-2.50,.93),c=U(2.50,.93),d=U(-.70,.93),a=U(-.70,-1.47);
   // True-scale right triangle: the two hypotenuse sections are 9 and 16, and the altitude is 12.
   fillField(g,[a,b,c],q.color,.17);fieldBar(g,b,d,fieldGold(),.080);fieldBar(g,d,c,fieldGold(),.080);
-  dottedField(g,a,b,dim);dottedField(g,a,c,dim);rightField(g,a,b,c,.35);smallLabel(g,'90°',-.7,-.91,.67,'#245c7c');
+  dottedField(g,a,b,dim);dottedField(g,a,c,dim);rightField(g,a,b,c,.35);
   nodeField(st,a,'A',0,-.20);nodeField(st,b,'B',-.25,.20);nodeField(st,c,'C',.25,.20);nodeField(st,d,'D',0,.28);
   smallLabel(g,'9',-1.60,1.18,.55);smallLabel(g,'16',.95,1.18,.64);
   let reveal=new THREE.Group();g.add(reveal);dottedField(reveal,a,d,gem);rightField(reveal,d,a,c);
@@ -1588,12 +1610,17 @@ function makeOptionModel(parent,st,step,val,index){
  layoutPart(st,part,index);return part
 }
 function fieldUpdateTablet(st,message=''){
- let q=st.q,step=q.steps[st.step],rows;
- if(st.solved){const proof=q.explain.split(/(?<=[.;])\s+/);rows=[{text:q.name+' · המבנה הושלם',color:'#987039',size:86},...proof.slice(0,2).map((t,k)=>({text:k===1?proof.slice(1).join(' '):t,size:68})),{text:!st.built?'משכו בידית הזהב כדי לגבש את טיפת המים.':st.index===9?'טיפת המים האחרונה מוכנה.':'טיפת המים מוכנה. אספו אותה.',color:'#43795d',size:73}]}
- else if(message){rows=[{text:q.name,size:92},...q.data.map(t=>({text:t,dir:'ltr',size:64})),{text:message,color:'#895b44',size:65}]}
- else if(q.pre&&!st.preDone){rows=[{text:q.name,size:92},...q.data.map(t=>({text:t,dir:'ltr',size:65})),{text:q.pre,color:'#78529a',size:67}]}
- else{rows=[{text:q.name+'  ·  '+(st.step+1)+'/'+q.steps.length,size:92},...q.data.map(t=>({text:t,dir:'ltr',size:65})),{text:step.prompt,color:'#78529a',size:67}]}
- st.tablet.m.userData.screenInk.rows=rows;st.tablet.draw(rows)
+ let q=st.q,rows=[{text:q.name,color:'#476986',size:94},...q.data.map(t=>({text:t,dir:'ltr',size:72}))];
+ if(st.solved){const proof=q.explain.split(/(?<=[.;])\s+/);rows=[{text:q.name+' · המבנה הושלם',color:'#477c76',size:86},...proof.slice(0,2).map((t,k)=>({text:k===1?proof.slice(1).join(' '):t,size:68}))]}
+ st.dataRows=rows;
+ drawWorkshopData(st,st.dataStart!=null&&!st.solved?Math.min(rows.length,1+Math.floor(Math.max(0,elapsed-st.dataStart)/.36)):rows.length)
+}
+function drawWorkshopData(st,count){
+ let rows=st.dataRows||[];if(!rows.length)return;
+ const key=rows.map(x=>x.text).join('|')+'|'+count;if(st.dataInkKey===key)return;st.dataInkKey=key;
+ // Keep positions stable while lines materialize; both the world texture and HD text use the same rows.
+ let visible=rows.map((r,i)=>i<count?r:{...r,text:' '});
+ st.tablet.m.userData.screenInk.rows=visible;st.tablet.draw(visible)
 }
 function loadFieldStep(st){
  for(let obj of [...st.rack.children])obj.removeFromParent();
@@ -1708,7 +1735,7 @@ function beginWorkshop(){
  if(intro.active||transition||journeyComplete)return;let st=currentStation();if(!st||st.built||!st.quest.unlocked||st.quest.opening>=0)return;
  if(!nearStation(st)){journeyMsg('התקרבו למתקן בעזרת הג׳ויסטיק או החיצים');return}
  buildMode=true;layoutWorkshop(st,aspect<.85);setSize();stopJoy();keys.clear();player.vx=player.vz=0;document.body.classList.add('workshop-focus');$('journeyExit').hidden=false;
- selectedPart=null;st.feedbackUntil=0;fieldUpdateTablet(st);journeyMsg(st.solved?'משכו בידית הזהב כדי לבנות את המעבר':st.q.pre&&!st.preDone?'לחצו על המנגנון':'בחרו רכיב');
+ selectedPart=null;st.feedbackUntil=0;st.dataStart=elapsed;st.dataInkKey=null;fieldUpdateTablet(st);journeyMsg(st.solved?'משכו בידית הזהב כדי לבנות את המעבר':st.q.pre&&!st.preDone?'לחצו על המנגנון':'בחרו רכיב');
 }
 function clearSelected(){
  if(selectedPart){selectedPart.group.position.copy(selectedPart.group.userData.part.home);scalePart(selectedPart.group,1)}
@@ -1739,7 +1766,7 @@ function placePart(st){
 function completeFieldStep(f){
  let st=f.st,g=f.g;
  if(!f.correct){st.errors++;st.misses=(st.misses||0)+1;
-  if(st.misses>=2){st.misses=0;st.round=(st.round||0)+1;restartFieldQuestion(st);showCloudHint('הנתונים התחדשו. שני לבבות חדשים!',3.0)}
+  if(st.misses>=2){st.misses=0;st.round=(st.round||0)+1;st.dataStart=elapsed;st.dataInkKey=null;restartFieldQuestion(st);showCloudHint('הנתונים התחדשו. שני לבבות חדשים!',3.0)}
   else{let i=g.userData.part.index;st.rejected.add(i);g.position.copy(g.userData.part.home);scalePart(g,1);g.visible=false;showCloudHint('נותר לב אחד. נסו תשובה אחרת.',2.6)}
   return}
  friendCelebrateUntil=elapsed+1.25;installFieldEffect(st,f.step);st.step++;g.removeFromParent();
@@ -1825,7 +1852,7 @@ function calculateFit(st){
  const points=plaqueCorners(st.tablet.m);
  for(let x of [-4.61,4.61])for(let z of [-depth,depth])for(let y of [.12,1.42])points.push(root.clone().add(vec(x,y,z)));
  const baseTarget=root.clone().add(vec(0,1.35,portrait?.28:0)),dir=vec(0,portrait?.925:.865,portrait?.38:.50).normalize();
- const tan=Math.tan(fov*Math.PI/360);
+ const tan=Math.tan(fov*Math.PI/360),reserve=Math.min(.50,2*(height<460?94:portrait?162:122)/Math.max(1,height)),low=-.91+reserve,high=.84,center=(low+high)/2;
  function bounds(target,d){
   cam.position.copy(target).addScaledVector(dir,d);cam.lookAt(target);cam.updateMatrixWorld(true);let minX=99,maxX=-99,minY=99,maxY=-99;
   for(let p of points){let v=p.clone().project(cam);minX=Math.min(minX,v.x);maxX=Math.max(maxX,v.x);minY=Math.min(minY,v.y);maxY=Math.max(maxY,v.y)}
@@ -1834,10 +1861,10 @@ function calculateFit(st){
  function test(d){
   let target=baseTarget.clone();let b=bounds(target,d);
   let up=vec(0,1,0).applyQuaternion(cam.quaternion);
-  target.addScaledVector(up,((b.minY+b.maxY)/2)*d*tan);
+  target.addScaledVector(up,((b.minY+b.maxY)/2-center)*d*tan);
   target.x+=(b.minX+b.maxX)/2*d*tan*aspect;
   b=bounds(target,d);
-  return {ok:b.minX>=-.954&&b.maxX<=.954&&b.minY>=-.86&&b.maxY<=.88,eye:cam.position.clone(),target,bounds:b};
+  return {ok:b.minX>=-.954&&b.maxX<=.954&&b.minY>=low&&b.maxY<=high,eye:cam.position.clone(),target,bounds:b};
  }
  let lo=5,hi=65;for(let i=0;i<21;i++){let mid=(lo+hi)*.5;if(test(mid).ok)hi=mid;else lo=mid}
  let fit=test(hi*1.015);fit.key=width+'x'+height+'|'+portrait;return fit
@@ -1888,7 +1915,7 @@ function processWorldAction(act){
  }
 }
 function fieldInteract(){
- if(lockQuiz){if(worldPress?.kind==="holoChoice"){let idx=worldPress.index;worldPress=null;if(idx===-2)closeLockQuiz(false);else answerLockQuiz(idx)}return}
+ if(lockQuiz){if(worldPress?.kind==="holoChoice"){let idx=worldPress.index;worldPress=null;if(idx===-2)closeLockQuiz(false);else if(idx===-3)showCloudHint(lockQuiz.question.v[5],12);else answerLockQuiz(idx)}return}
  if(mapTravel||constructionScene||intro.active||transition||!journeyReady||journeyComplete||lockQuiz||routeOverview||routeBlend>.25)return;
  if(worldPress){let a=worldPress;worldPress=null;processWorldAction(a);return}
  let st=currentStation();
@@ -2015,27 +2042,58 @@ function questDrop(parent,x=0,y=0,z=0,scale=1,color=0x43bcf2){
  let gl=new THREE.MeshBasicMaterial({color:0xbaf3ff,transparent:true,opacity:.8});ell(g,gl,-.10,.12,.25,.045,.18,.035);
  return g
 }
+/* Pearl, cool gold and gemstone enamel. Compact reusable geometry; no high-cost postprocessing. */
+const royalGeo=new Map();
+function royalMetal(){return material('royalMetal26',0xe0c79a,.28,.62,{emissive:0x57401c,emissiveIntensity:.045})}
+function royalPearl(){return material('royalPearl26',0xe7f4ff,.30,.18,{emissive:0x92b5dc,emissiveIntensity:.055})}
+function royalOpal(color){return material('royalOpal26_'+color,color,.24,.24,{emissive:color,emissiveIntensity:.095})}
+function royalRounded(parent,mat,x,y,z,w,h,depth,r=.1){
+ const k=[w,h,depth,r].join(':');let geo=royalGeo.get(k);
+ if(!geo){let q=new THREE.Shape(),a=w/2,b=h/2,t=Math.min(r,a*.83,b*.83);q.moveTo(-a+t,-b);q.lineTo(a-t,-b);q.quadraticCurveTo(a,-b,a,-b+t);q.lineTo(a,b-t);q.quadraticCurveTo(a,b,a-t,b);q.lineTo(-a+t,b);q.quadraticCurveTo(-a,b,-a,b-t);q.lineTo(-a,-b+t);q.quadraticCurveTo(-a,-b,-a+t,-b);
+  const bevel=Math.min(.025,depth*.18);geo=new THREE.ExtrudeGeometry(q,{depth:Math.max(.005,depth-2*bevel),bevelEnabled:true,bevelSize:bevel,bevelThickness:bevel,bevelSegments:2,curveSegments:6,steps:1});geo.center();royalGeo.set(k,geo)}
+ return mesh(parent,geo,mat,x,y,z)
+}
+function gemFacet(parent,color,x,y,z,r,sy=1){
+ let g=mesh(parent,new THREE.IcosahedronGeometry(r,0),royalOpal(color),x,y,z,1,sy,.76);g.rotation.z=.22;return g
+}
 function questRelic(parent,kind,color){
- const g=new THREE.Group();parent.add(g);let gold=fieldGold(),gem=fieldColor(color),light=glowMat(color),ink=darkInk();
+ const g=new THREE.Group();parent.add(g);let gold=royalMetal(),pearl=royalPearl(),gem=royalOpal(color);
  if(kind==='key'){
-  let ring=torus(g,gold,0,.20,0,.24,.077,30);box(g,gold,0,-.16,0,.15,.62,.13);box(g,gold,.13,-.34,0,.30,.11,.14);box(g,gold,.09,-.18,0,.24,.095,.12);mesh(g,new THREE.OctahedronGeometry(.10),light,0,.20,0)
+  // Distinctive filigree bow: a delicate pointed quatrefoil outline with a suspended opal.
+  let pts=[];for(let i=0;i<=32;i++){let a=i*TAU/32,r=.235+.036*Math.cos(a*4);pts.push(vec(r*Math.cos(a),.23+r*Math.sin(a),0))}
+  mesh(g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),32,.047,8,true),gold);
+  gemFacet(g,0x97dcff,0,.23,0,.116,1.35);
+  royalRounded(g,pearl,0,-.145,0,.115,.57,.10,.045);
+  royalRounded(g,gold,.105,-.35,0,.28,.095,.13,.035);
+  royalRounded(g,gold,.08,-.21,0,.21,.075,.115,.028);
+  gemFacet(g,color,0,-.066,.074,.073,1.15);
  }else if(kind==='wing'||kind==='sail'){
-  triangularPaper(g,[vec(-.66,-.22,0),vec(.62,-.22,0),vec(.03,.62,.035)],new THREE.MeshStandardMaterial({color,metalness:.15,roughness:.42,side:THREE.DoubleSide}));fieldBar(g,vec(-.66,-.22,0),vec(.03,.62,.035),gold,.05);fieldBar(g,vec(.03,.62,.035),vec(.62,-.22,0),gold,.05);box(g,gold,0,-.28,0,1.34,.08,.13)
+  const fabric=new THREE.MeshStandardMaterial({color,metalness:.18,roughness:.36,side:THREE.DoubleSide,emissive:color,emissiveIntensity:.045});
+  triangularPaper(g,[vec(-.69,-.22,0),vec(.60,-.22,0),vec(.03,.63,.12)],fabric);
+  segment(g,gold,vec(-.69,-.22,0),vec(.03,.63,.12),.031);segment(g,gold,vec(.03,.63,.12),vec(.60,-.22,0),.031);
+  segment(g,pearl,vec(-.69,-.22,0),vec(.60,-.22,0),.035);segment(g,pearl,vec(.03,.63,.12),vec(.03,-.22,.022),.025);gemFacet(g,color,.03,.12,.07,.14,1.2);
  }else if(kind==='gear'){
-  let h=torus(g,gold,0,0,0,.34,.085,40);for(let j=0;j<12;j++){let a=j*TAU/12,o=box(g,gold,.41*Math.cos(a),.41*Math.sin(a),0,.14,.13,.17);o.rotation.z=a}mesh(g,new THREE.OctahedronGeometry(.23),gem,0,0,0)
+  torus(g,gold,0,0,0,.31,.052,36);torus(g,pearl,0,0,.04,.24,.028,30);
+  for(let j=0;j<9;j++){let a=j*TAU/9,o=royalRounded(g,pearl,.376*Math.cos(a),.376*Math.sin(a),0,.13,.105,.11,.04);o.rotation.z=a}
+  gemFacet(g,color,0,0,.03,.21,1.12)
  }else if(kind==='lens'){
-  torus(g,gold,0,.08,0,.35,.07,44);let disk=new THREE.Mesh(new THREE.CircleGeometry(.32,48),new THREE.MeshStandardMaterial({color,transparent:true,opacity:.62,side:THREE.DoubleSide,roughness:.2,metalness:.2}));disk.position.y=.08;g.add(disk);box(g,gold,0,-.39,0,.12,.32,.12)
+  torus(g,pearl,0,.08,0,.35,.046,40);torus(g,gold,0,.08,.04,.30,.018,40);
+  let disk=ell(g,new THREE.MeshStandardMaterial({color,transparent:true,opacity:.78,roughness:.14,metalness:.12,emissive:color,emissiveIntensity:.11}),0,.08,0,.30,.30,.088);
+  royalRounded(g,gold,0,-.37,0,.10,.30,.10,.034);gemFacet(g,0xf7e5c8,0,-.50,.06,.07,1.1)
  }else if(kind==='bracket'){
-  for(let x of [-.3,.3])box(g,gold,x,.10,0,.105,.53,.22);box(g,gem,0,-.19,0,.69,.13,.23);box(g,light,0,.22,0,.31,.1,.18)
+  for(let k of [-1,1])royalRounded(g,pearl,k*.30,.10,0,.105,.53,.16,.04);
+  royalRounded(g,gem,0,-.17,0,.67,.13,.20,.06);gemFacet(g,color,0,.20,.02,.13)
  }else if(kind==='drop'){questDrop(g,0,-.10,0,.92,color)}
- else {mesh(g,new THREE.OctahedronGeometry(kind==='diamond'?.52:.45),gem,0,.08,0,1,1.3,.75);mesh(g,new THREE.OctahedronGeometry(.22),light,0,.17,.04,.9,1.1,.7)}
+ else{gemFacet(g,color,0,.08,0,kind==='diamond'?.49:.43,1.36);gemFacet(g,0xe0f6ff,0,.17,.20,.16,1.23);torus(g,gold,0,-.27,0,.19,.024,24).rotation.x=Math.PI/2}
  return g
 }
+
 function questBeacon(parent,r=.57){return enchantedBeacon(parent,r)}
 function itemPedestal(x,z,col,island){
  let p=new THREE.Group();scene.add(p);p.position.set(x,floorAt(x,z,island)+.035,z);
- cyl(p,fieldStone(),0,.085,0,.64,.72,.17,36);cyl(p,fieldGold(),0,.22,0,.53,.60,.09,36);
- cyl(p,fieldIvory(),0,.42,0,.42,.55,.32,32);cyl(p,fieldGold(),0,.62,0,.59,.52,.10,32);
+ const metal=royalMetal(),opal=royalOpal(col);
+ cyl(p,royalPearl(),0,.095,0,.65,.72,.18,32);cyl(p,metal,0,.22,0,.62,.64,.06,32);
+ cyl(p,royalPearl(),0,.38,0,.43,.56,.27,32);cyl(p,opal,0,.56,0,.52,.44,.10,32);cyl(p,royalPearl(),0,.64,0,.61,.53,.09,32);
  for(let o of p.children){o.scale.multiplyScalar(.74);o.position.y*=.74}return p
 }
 function makeQuestLock(st){
@@ -2049,11 +2107,20 @@ function makeQuestLock(st){
 
  let lock=itemPedestal(st.root.position.x,st.root.position.z+4.65,col,c);nearHit(lock);
  let slot=new THREE.Group();lock.add(slot);slot.position.y=1.42;
- const lg=fieldGold(),li=fieldIvory(),lm=material('lockBody20',0x9b7436,.33,.57),black=new THREE.MeshBasicMaterial({color:0x374052,toneMapped:false});
- box(lock,lm,0,.91,0,.85,.62,.38);box(lock,lg,0,1.21,0,.93,.11,.40);box(lock,lg,0,.60,0,.91,.09,.40);
- let archLock=torus(lock,lg,0,1.27,0,.30,.09,32);box(lock,li,0,.91,.205,.53,.38,.025);let keyHole=mesh(lock,new THREE.CircleGeometry(.105,24),black,0,1.00,.224);box(lock,black,0,.87,.23,.085,.19,.01);
+ const lg=royalMetal(),li=royalPearl(),lm=royalOpal(0x9ed7f3),black=new THREE.MeshBasicMaterial({color:0x284361,toneMapped:false});
+ // Polished platinum shell, beveled crystal face, and a real U-shaped shackle.
+ royalRounded(lock,li,0,.91,0,.91,.64,.34,.13);
+ royalRounded(lock,lm,0,.91,.205,.73,.48,.072,.105);
+ let archLock=new THREE.Group();lock.add(archLock);archLock.position.set(0,1.27,0);
+ let path=new THREE.CatmullRomCurve3([vec(-.245,-.13,0),vec(-.245,.12,0),vec(-.18,.30,0),vec(0,.38,0),vec(.18,.30,0),vec(.245,.12,0),vec(.245,-.13,0)]);
+ mesh(archLock,new THREE.TubeGeometry(path,24,.058,8,false),lg);
+ mesh(lock,new THREE.OctahedronGeometry(.13),royalMetal(),0,1.00,.267,1.12,1.25,.48);
+ mesh(lock,new THREE.CircleGeometry(.066,20),black,0,.988,.316);royalRounded(lock,black,0,.894,.315,.052,.12,.016,.015);
+ // Delicate enamel wings flank the lock face.
+ for(let k of [-1,1])mesh(lock,new THREE.OctahedronGeometry(.066),royalPearl(),k*.28,.93,.263,.75,1.4,.44);
+
  let outline=questRelic(slot,questModes[ix],0x685975);outline.scale.setScalar(.56);
- let pocket=circleFlat(lock,0,0,.58,fieldGold(),.05,.69);
+ let pocket=circleFlat(lock,0,0,.46,royalOpal(col),.025,.69);
  let lockGlow=questBeacon(lock,.82);lockGlow.arrow.position.y=2.30;lockGlow.g.visible=false;
 
  // The previous cloud's rain seed makes the next lock eligible to open.
@@ -2072,7 +2139,7 @@ function questTake(st){const q=st.quest;if(q.unlocked||q.got||distTo(q.source)>3
 }
 function openQuestVault(st){
  let q=st.quest;if(!q.passed||q.unlocked)return;q.unlocked=true;q.opening=0;q.lockGlow.g.visible=false;q.source.visible=false;
- st.root.visible=false;st.root.position.y=cloudY(st.index)-2.35;st.root.scale.y=.64;st.beacon.visible=false;
+ st.root.visible=false;st.root.position.y=cloudY(st.index)+.20;st.root.scale.setScalar(.16);st.beacon.visible=false;
  stopJoy();keys.clear();player.vx=player.vz=0;camYaw=0;wide=false;journeyMsg('הסדנה מתגלה…');refreshExpeditionHUD()
 }
 function questUnlock(st){let q=st.quest;if(q.inserted||!q.got||carriedRelic!==q||distTo(q.lock)>3.65){journeyMsg('הביאו את החפץ לתושבת הפתיחה');return}
@@ -2120,7 +2187,7 @@ function manageQuestObjects(dt){
    else if(st.index===8){q.relic.position.y=.30*t;q.relic.rotation.z=-.24*Math.sin(Math.PI*t)}
    if(t>=1){q.turning=-1;openQuestVault(st)}
   }
-  if(q.opening>=0){q.opening+=dt;let f=smooth(clamp01((q.opening-.46)/1.85));st.root.scale.setScalar(.38+.62*f);st.root.position.y=cloudY(st.index)-1.32*(1-f);if(q.opening>=2.75){q.opening=-1;st.root.position.y=cloudY(st.index);st.root.scale.setScalar(1);journeyMsg('');}}
+  if(q.opening>=0){q.opening+=dt;let f=smooth(clamp01((q.opening-.22)/2.15));st.root.scale.setScalar(.16+.84*f);st.root.position.y=cloudY(st.index)+.20*(1-f);if(q.opening>=3.0){q.opening=-1;st.root.position.y=cloudY(st.index);st.root.scale.setScalar(1);journeyMsg('');}}
   st.root.visible=near&&q.unlocked&&!st.vanished&&(q.opening<0||q.opening>.18);st.beacon.visible=false;
   q.rewardRoot.visible=near&&active&&q.rewardReady&&!q.awarded;if(q.rewardRoot.visible){q.reward.rotation.y=elapsed*.9;q.reward.position.y=1+.13*Math.sin(elapsed*3);gentleGlow(q.rewardGlow,true,distTo(q.rewardRoot))}
  }
@@ -2338,14 +2405,14 @@ function expeditionTick(dt){
  tickPartFlight(dt);
  if(buildMode&&!partFlight&&st.portrait!==(aspect<.85)){if(selectedPart)clearSelected();layoutWorkshop(st,aspect<.85)}
  if(st.releaseAt&&elapsed>st.releaseAt){st.releaseAt=0;closeWorkshop(true);startConstruction(st)}
- tickConstruction(dt);updateGoalDrop();tickReservoir(dt);tickCloudFriend(dt,st);updateLives(st);syncMapControl();
+ tickConstruction(dt);updateGoalDrop();tickReservoir(dt);tickCloudFriend(dt,st);updateLives(st);syncMapControl();tickWorkshopQuestion(st);
  if(!intro.active&&!transition&&!journeyComplete){
   if(buildMode){setNav(null);$('journeyExit').hidden=false;useButton(partFlight?'מרכיבים…':st.built?'המעבר נבנה…':st.solved?'משיכת הידית':st.q.pre&&!st.preDone?'הפעלת המנגנון':selectedPart?'הנחה בתושבת':'ספר רמזים',!partFlight&&!st.built)}
   else expeditionPrompt(st)
  }else {useButton('',false);setNav(null)}
 }
 
-/* V25 · theorem locks, safe cinematography and world route. */
+/* V26 · theorem locks, safe cinematography and world route. */
 const RIDDLE_BANK=[
  [
   ['האלכסונים במקבילית…','חוצים זה את זה','שווים תמיד','מאונכים תמיד','חוצים את כל הזוויות','במקבילית האלכסונים חוצים זה את זה.'],
@@ -2444,17 +2511,17 @@ function closeLockQuiz(done=false){
  hideCloudHint();removeHolo();lockQuiz=null;$('journeyExit').hidden=true;document.body.classList.remove('holo-active');worldPress=null;stopJoy();keys.clear();setSize()
 }
 function answerLockQuiz(option){
- const s=lockQuiz;if(!s||s.phase!=='ask'||s.cameraIn<.85||option<0||option>3)return;
+ const s=lockQuiz;if(!s||s.phase!=='ask'||s.cameraIn<1.25||option<0||option>3)return;
  const q=s.st.quest;if(q.quizRejected.has(option))return;
- const right=s.variants[option]===0;q.quizAttempts++;s.selected=option;s.phase=right?'correct':'wrong';s.wait=right?1.05:1.18;
- if(right){q.passed=true;q.quizQuestion=null;hideCloudHint()}
+ const right=s.variants[option]===0;q.quizAttempts++;s.selected=option;s.phase=right?'correct':'wrong';s.wait=right?1.85:1.18;
+ if(right){q.passed=true;q.quizQuestion=null;s.winAt=elapsed;hideCloudHint();for(let m of holo.options)if(m.userData.holoOption===option)m.material.color.set(0xc1ffdc)}
  else{q.quizMisses++;q.quizRejected.add(option);s.replace=q.quizMisses>=2;}
  paintHolo()
 }
 function tickLockQuiz(dt){
  if(!lockQuiz)return;lockQuiz.cameraIn+=dt;if(lockQuiz.phase==='ask')return;let s=lockQuiz;s.wait-=dt;if(s.wait>0)return;
  if(s.phase==='wrong'){let q=s.st.quest;if(s.replace){q.quizRound++;q.quizQuestion=null;q.quizMisses=0;q.quizRejected.clear();}showQuizQuestion();return}
- const st=s.st;closeLockQuiz(true);if(questTriggers[st.index])questTrigger(st);else openQuestVault(st)
+ const st=s.st;st.quest.continuousReveal=true;closeLockQuiz(true);openQuestVault(st)
 }
 function setupLockQuiz(){$('routeClose').onclick=()=>toggleRouteOverview(false)}
 function safeSkySpan(){const hf=Math.atan(Math.tan(camera.fov*Math.PI/360)*aspect);return Math.max(.78,2*hf/.80)}
@@ -2497,7 +2564,7 @@ function tickRoyalRoute(dt){
  if(vaultBurst){
   let st=currentStation(),t=st?.quest?.opening;
   vaultBurst.fx.visible=t>=0&&!intro.active;
-  if(vaultBurst.fx.visible){let f=clamp01(t/2.75);vaultBurst.fx.position.copy(st.root.position);vaultBurst.fx.position.y=cloudY(st.index)+.02;
+  if(vaultBurst.fx.visible){let f=clamp01(t/3.0);vaultBurst.fx.position.copy(st.root.position);vaultBurst.fx.position.y=cloudY(st.index)+.02;
     for(let j=0;j<2;j++){vaultBurst.rings[j].scale.setScalar(.12+f*(.44+j*.08));vaultBurst.rings[j].material.opacity=(1-f)*.8}
     for(let j=0;j<vaultBurst.vapor.length;j++){let v=vaultBurst.vapor[j],a=j*6.283/7+f*.6;v.position.set(Math.cos(a)*(3.2+f*1.4),.4+f*1.7,Math.sin(a)*(2.5+f));v.scale.set(4.6,2.1,1);v.material.opacity=Math.sin(Math.PI*f)*.65;}const a=vaultBurst.positions;for(let j=0;j<72;j++){let ang=j*2.399963+f*.7,rad=(j%9)*.42+.8+f*.65,base=(j%13)*.09;
      a[j*3]=Math.cos(ang)*rad;a[j*3+1]=.22+f*2.75+base+Math.sin(f*Math.PI)*.7;a[j*3+2]=Math.sin(ang)*rad}
@@ -2535,10 +2602,12 @@ function fitGuardianFrame(eye,target,t){
  let lo=Math.max(eye.distanceTo(target)*.83,4.5),hi=55;for(let j=0;j<18;j++){let m=(lo+hi)*.5;if(tr(m))hi=m;else lo=m}
  target.lerp(center,weight);eye.lerp(center.clone().addScaledVector(dir,hi*1.08),weight);
 }
+function vaultView(st){
+ let d=aspect<.85?17.8:14.6,center=st.root.position.clone();center.y=cloudY(st.index)+1.10;return {center,eye:center.clone().add(vec(d*.16,d*.52,d*.85))}
+}
 function revealCameraAdjust(eye,target){
  let st=currentStation(),q=st?.quest;if(!q||q.opening<0||buildMode)return;
- let f=smooth(q.opening/.55)*(1-smooth((q.opening-2.15)/.60)),d=aspect<.85?17.8:14.6;let center=st.root.position.clone();center.y=cloudY(st.index)+1.10;
- let want=center.clone().add(vec(d*.16,d*.52,d*.85));eye.lerp(want,f);target.lerp(center,f)
+ let f=(q.continuousReveal?1:smooth(q.opening/.55))*(1-smooth((q.opening-2.20)/.80)),v=vaultView(st);eye.lerp(v.eye,f);target.lerp(v.center,f)
 }
 function rideCameraAdjust(eye,target){
  if(!expeditionRide||buildMode)return;let br=expeditionRide.br,mode=br.mode,a=br.root.rotation.y,side=.62+.32*Math.sin(Math.PI*(expeditionRide.p||0)),d=(mode==='balloon'?20:mode==='glider'?18.7:16.7)*(aspect<.85?1.17:1),yaw=a+side;
@@ -2548,7 +2617,7 @@ function rideCameraAdjust(eye,target){
  eye.lerp(p,.86);target.lerp(aim,.86)
 }
 
-/* V25: anchored optical lock, gentler world interaction, physical construction cinematics */
+/* V26: anchored optical lock, gentler world interaction, physical construction cinematics */
 const stationOffsets=[[-5.1,-.8],[-4.8,-2.05],[4.9,-1.5],[5.0,-.4],[-4.8,-1.9],[4.8,-2.0],[-5.0,-.5],[4.8,-1.7],[-4.8,-2.1],[5.2,-2.6]];
 let holo=null,constructionScene=null,goalDrop=null,routeGhostMat=null;
 const cloudY=i=>ISLANDS[i]?.y||0;
@@ -2572,11 +2641,12 @@ function makeHolo(st){
  let heart=new THREE.Sprite(new THREE.SpriteMaterial({map:softAuraTexture(),color:0xb7fff1,transparent:true,opacity:.65,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));heart.position.set(0,1.5,0);heart.scale.set(2.2,2.2,1);g.add(heart);
  ring.visible=false;rays.visible=false;
  const mist=[];for(let i=0;i<6;i++){let sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTexture,color:0xc9f3ff,transparent:true,depthWrite:false,opacity:.0,toneMapped:false}));sp.renderOrder=12;g.add(sp);mist.push(sp)}
- holo={g,frames,rays,ring,sparks,heart,sparkMat,light,mist,options:[],portrait:null,signature:'',frameStart:elapsed};
+ const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:softAuraTexture(),color:0xd1f6ff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));orb.visible=false;scene.add(orb);orb.renderOrder=14;orb.scale.set(2.5,2.5,1);
+ holo={g,frames,rays,ring,sparks,heart,sparkMat,light,mist,orb,options:[],portrait:null,signature:'',frameStart:elapsed};
 }
 function paintHolo(){
  if(!lockQuiz||!holo)return;const s=lockQuiz,portrait=aspect<.88,sig=s.question.id+'|'+s.phase+'|'+s.selected+'|'+portrait+'|'+!!s.helped;
- if(sig===holo.signature)return;holo.signature=sig;holo.portrait=portrait;discardHoloFrames();holo.options=[];holo.frameStart=elapsed;
+ if(s.phase==='correct'&&holo.frames.children.length)return;if(sig===holo.signature)return;holo.signature=sig;holo.portrait=portrait;discardHoloFrames();holo.options=[];holo.frameStart=elapsed;
  let title=s.question.v[0];
  let caption='';
  if(portrait){
@@ -2588,26 +2658,28 @@ function paintHolo(){
   makeHoloPlane(title,7.75,1.20,0,5.92,.02,s.phase==='correct'?'right':'title');
   for(let i=0;i<4;i++){let color=s.phase==='correct'&&s.variants[i]===0?'right':s.st.quest.quizRejected.has(i)?'wrong':'normal';holo.options.push(makeHoloPlane(s.question.v[s.variants[i]+1],3.74,.99,i%2===0?1.95:-1.95,i<2?4.68:3.51,.055,color,i))}
  }
- if(s.phase==='ask')makeHoloPlane('×',.56,.56,portrait?3.12:4.02,portrait?7.61:6.92,.06,'normal',-2);
+ if(s.phase==='ask'){makeHoloPlane('×',.56,.56,portrait?3.12:4.02,portrait?7.61:6.92,.06,'normal',-2);makeHoloPlane('?',.56,.56,portrait?-3.12:-4.02,portrait?7.61:6.92,.06,'normal',-3);}
 }
 function syncHologram(){
  if(!holo||!lockQuiz)return;
  let p=lockQuiz.st.quest.lock.getWorldPosition(vec());holo.g.position.copy(p);
  holo.g.rotation.y=Math.atan2(camera.position.x-p.x,camera.position.z-p.z);paintHolo();
- let initial=smooth(clamp01(lockQuiz.cameraIn/1.05)),win=lockQuiz.phase==='correct',age=Math.max(0,elapsed-holo.frameStart);
+ let initial=smooth(clamp01(lockQuiz.cameraIn/1.05)),win=lockQuiz.phase==='correct',age=Math.max(0,elapsed-holo.frameStart),winAge=win?Math.max(0,elapsed-lockQuiz.winAt):0;
  holo.ring.scale.setScalar(1+.13*Math.sin(elapsed*4));holo.light.opacity=(win?.24:.12)*initial;holo.heart.material.opacity=(win?.85:.44)*initial;
  holo.heart.scale.setScalar((win?2.8:1.85)+.20*Math.sin(elapsed*4));holo.sparkMat.opacity=initial*(win?.95:.65);
  for(let i=0;i<holo.sparks.children.length;i++){let m=holo.sparks.children[i],t=(elapsed*.78+i*.097)%1,a=i*2.39996+elapsed*.28,r=.20+t*(win?1.12:.58);m.position.set(Math.cos(a)*r,1.40+t*(win?5.4:3.8),Math.sin(a)*r);m.scale.setScalar(.4+.8*Math.sin(Math.PI*t));m.rotation.y=a}
  for(let i=0;i<holo.mist.length;i++){let m=holo.mist[i],p=clamp01((lockQuiz.cameraIn-i*.09)/1.3),rise=smooth(p);m.position.set(Math.sin(i*2.4+p*5)*rise*.84,1.3+rise*4.6,.02);m.scale.set(1.0+rise*2.2,.5+rise*.86,1);m.material.opacity=(1-smooth((lockQuiz.cameraIn-1.05)/.70))*.48*Math.sin(Math.PI*p);}
- for(let m of holo.frames.children){let f=smooth(clamp01((age-m.userData.revealIndex*.055)/.66)),birth=smooth(clamp01(lockQuiz.cameraIn/1.0));let a=f*birth;if(win)a*=1-smooth((age-.3)/.72);m.material.opacity=a;m.scale.setScalar(.25+.75*a);m.position.y=lerp(1.48,m.userData.homeY,a);m.position.x=m.userData.homeX*a;}
- if(win){let q=lockQuiz.st.quest;if(q.archLock){let f=smooth(clamp01(age/.65));q.archLock.position.y=1.27+.36*f;q.archLock.position.x=.20*f;q.archLock.rotation.z=-.58*f}}
+ for(let m of holo.frames.children){let f=smooth(clamp01((age-m.userData.revealIndex*.12)/.74)),birth=smooth(clamp01(lockQuiz.cameraIn/1.25));let a=win?1-smooth((winAge-.18)/.76):f*birth;
+ m.material.opacity=a;m.scale.setScalar(.25+.75*a);m.position.y=lerp(1.48,m.userData.homeY,a);m.position.x=m.userData.homeX*a}
+ if(win){let t=smooth(clamp01((winAge-.48)/1.18)),source=p.clone().add(vec(0,1.55,0)),dest=lockQuiz.st.root.position.clone().add(vec(0,1.35,0));holo.orb.visible=winAge>.25;holo.orb.position.copy(source.lerp(dest,t));holo.orb.position.y+=1.1*Math.sin(Math.PI*t);holo.orb.material.opacity=.82*Math.sin(Math.PI*clamp01((winAge-.25)/1.60));holo.orb.scale.setScalar(2.15+.72*Math.sin(Math.PI*t));}
+ if(win){let st=lockQuiz.st,q=st.quest,t=smooth((winAge-.12)/.95);if(st.index===1)q.relic.rotation.y=Math.PI*t;else if(st.index===4)q.relic.rotation.z=Math.PI*1.5*t;else if(st.index===6)q.relic.rotation.y=Math.PI*.5*t;else if(st.index===8){q.relic.position.y=.30*t;q.relic.rotation.z=-.24*Math.sin(Math.PI*t)}else q.relic.rotation.y=Math.PI*.30*t;if(q.archLock){let f=smooth(clamp01(winAge/.75));q.archLock.position.y=1.27+.36*f;q.archLock.position.x=.20*f;q.archLock.rotation.z=-.58*f}}
  holo.g.updateMatrixWorld(true);
 }
 function rayHologram(e){
- if(!holo||!lockQuiz||lockQuiz.phase!=='ask'||lockQuiz.cameraIn<1.02)return null;
+ if(!holo||!lockQuiz||lockQuiz.phase!=='ask'||lockQuiz.cameraIn<1.25)return null;
  camera.updateMatrixWorld(true);syncHologram();
  fieldMouse.set(e.clientX/width*2-1,1-e.clientY/height*2);pointerRay.setFromCamera(fieldMouse,camera);
- let hit=pointerRay.intersectObjects(holo.frames.children,false).find(h=>h.object.userData.holoOption>=0||h.object.userData.holoOption===-2);
+ let hit=pointerRay.intersectObjects(holo.frames.children,false).find(h=>h.object.userData.holoOption>=0||h.object.userData.holoOption===-2||h.object.userData.holoOption===-3);
  return hit?{kind:'holoChoice',station:journeyIndex,index:hit.object.userData.holoOption}:null
 }
 function holoCameraAdjust(eye,aim){
@@ -2616,9 +2688,9 @@ function holoCameraAdjust(eye,aim){
  // Keep the full projection (and the lock below it) in view even on narrower mobile screens.
  let d=Math.max(portrait?11.5:10.7,(portrait?3.65:4.55)/(Math.tan(hf)*.91));
  let center=p.clone().add(vec(0,portrait?4.45:4.17,0)),want=center.clone().add(vec(Math.sin(yaw)*d,portrait?1.36:1.32,Math.cos(yaw)*d));
- let f=smooth(clamp01(lockQuiz.cameraIn/.40));eye.lerp(want,f);aim.lerp(center,f)
+ let f=smooth(clamp01(lockQuiz.cameraIn/.52));eye.lerp(want,f);aim.lerp(center,f);if(lockQuiz.phase==='correct'){let v=vaultView(lockQuiz.st),a=smooth((elapsed-lockQuiz.winAt-.35)/1.45);eye.lerp(v.eye,a);aim.lerp(v.center,a)}
 }
-function removeHolo(){if(!holo)return;discardHoloFrames();holo.g.removeFromParent();holo=null}
+function removeHolo(){if(!holo)return;discardHoloFrames();holo.orb?.material.dispose();holo.orb?.removeFromParent();holo.mist?.forEach(m=>m.material.dispose());holo.g.removeFromParent();holo=null}
 function makeTransitionPreview(br,st){
  const g=new THREE.Group();scene.add(g);g.position.copy(br.root.position);g.rotation.copy(br.root.rotation);
  routeGhostMat=routeGhostMat||new THREE.MeshBasicMaterial({color:0x77def5,transparent:true,opacity:.23,depthWrite:false,toneMapped:false});
@@ -2677,7 +2749,7 @@ function updateGoalDrop(){
  goalDrop.water.rotation.y=elapsed*.25
 }
 
-/* V25 — warm daylight, tactile guidance, and luminous in-world lock projection. */
+/* V26 — warm daylight, tactile guidance, and luminous in-world lock projection. */
 let auraTexture=null,stageAura=null,guideFx=null,helperMode='guide',helperTarget=null,guideUntil=0;
 function softAuraTexture(){
  if(auraTexture)return auraTexture;
@@ -2794,7 +2866,7 @@ function addHoloGlass(text,w,h,x,y,z,status='normal',option=-1){
  m.renderOrder=14+(option>=0?1:0);m.userData.holoOption=option;m.userData.homeY=y;m.userData.homeX=x;m.userData.revealIndex=holo.frames.children.length-1;return m
 }
 
-/* V25 · New data on every mistake, with matched physical labels and parts. */
+/* V26 · New data on every mistake, with matched physical labels and parts. */
 function questionVariant(i,attempt){
  const q=JSON.parse(JSON.stringify(WORLDS[i])),n=1+((attempt-1)%8),k=n+1;
  q.labels={};
@@ -2844,7 +2916,7 @@ function restartFieldQuestion(st){
  st.socketRing.material.color.set(0x00a7c8);st.socketRing.material.emissive.set(0x00a7c8);loadFieldStep(st);layoutWorkshop(st,portrait);fieldUpdateTablet(st);
 }
 
-/* V25 · One friendly little cloud — two cached expressions, no extra render pass. */
+/* V26 · One friendly little cloud — two cached expressions, no extra render pass. */
 let cloudFriend=null,hintUntil=0,hintStamp=0,friendCelebrateUntil=0;
 function showCloudHint(text,seconds=10){
  const e=$('cloudHint');$('hintContent').textContent=text;e.hidden=false;hintUntil=elapsed+seconds;hintStamp=elapsed;const f=$('hintFace');if(!f.children.length)f.textContent='☁  ✧';
@@ -2878,27 +2950,33 @@ function makeCloudFriend(){
 }
 function tickCloudFriend(dt,st){
  if(hintUntil&&elapsed>=hintUntil)hideCloudHint();
- if(!cloudFriend)makeCloudFriend();const f=cloudFriend;
- const visible=!intro.active&&!journeyComplete&&!rainJourney&&!routeOverview&&!lockQuiz;f.sp.visible=visible;
- if(!visible){f.initialized=false;return}
- let t=elapsed,sz=2.05,p=vec(player.x,player.y+2.25,player.z);
- if(constructionScene){const r=constructionScene;let f0=clamp01(r.t/r.duration);p=r.curve.getPoint(smooth(f0));p.add(vec(Math.sin(t*1.7)*1.0,.9+Math.sin(t*2)*.25,Math.cos(t*1.7)*.85));sz=1.7}
- else if(expeditionRide||mapTravel||player.onCrossing){let a=t*.95;p.add(vec(Math.cos(a)*2.65,.8+Math.sin(a*1.6)*.5,Math.sin(a)*2.65));sz=2.4}
- else if(transition){sz=1.3;p.add(vec(Math.cos(currentYaw)*2.8,1.5+Math.sin(t*2)*.22,-Math.sin(currentYaw)*2.8))}
- else if(buildMode){sz=.96;let target=null;
-  if(st.solved&&st.lever.visible){target=st.lever.getWorldPosition(vec());target.y+=benchY+.65}
-  else if(st.q.pre&&!st.preDone){target=st.preAction.getWorldPosition(vec());target.y+=benchY+.68}
-  else if(st.socket.visible){target=st.socket.getWorldPosition(vec());target.y+=benchY+.68}
-  if(target){p.copy(target);p.x+=.65;p.y+=.14*Math.sin(t*2.1)}else{p.copy(st.root.position).add(vec(-3.6,3.4,-1.9))}
+ if(!cloudFriend)makeCloudFriend();const f=cloudFriend,t=elapsed;
+ const visible=!intro.active&&!journeyComplete&&!rainJourney&&!routeOverview&&!lockQuiz;
+ f.sp.visible=visible;if(!visible){f.initialized=false;return}
+ const right=vec(1,0,0).applyQuaternion(camera.quaternion),up=vec(0,1,0).applyQuaternion(camera.quaternion);
+ right.y=0;right.normalize();
+ let p=vec(player.x,player.y+1.9,player.z).addScaledVector(right,3.8),sz=1.35,opacity=.80;
+ let state=expeditionState(st),obj=state?.obj,key=(buildMode?'build:'+st.step+':'+st.preDone:state?.kind||'idle')+'|'+st.index;
+ if(f.guideKey!==key){f.guideKey=key;f.guideUntil=t+2.1;f.nextVisit=t+9.5}
+ if(t>f.nextVisit){f.guideUntil=t+1.7;f.nextVisit=t+12}
+ const visit=t<f.guideUntil;
+ if(constructionScene||expeditionRide||mapTravel||player.onCrossing){p.addScaledVector(right,Math.sin(t*.65)*.45);p.y+=.55+Math.sin(t*2)*.24;sz=1.52;}
+ else if(transition){sz=1.05;p.addScaledVector(right,.6);p.y+=1.2}
+ else if(buildMode){
+  sz=.74;opacity=visit?.82:.40;
+  let target=st.solved?st.lever:st.q.pre&&!st.preDone?st.preAction:null;
+  p.copy(st.root.position).add(vec(st.portrait?4.35:4.95,2.15,-.65));
+  if(visit&&target&&target.visible){let v=target.getWorldPosition(vec());p.copy(v).add(vec(.67,benchY+.57,0))}
  }
- else{let state=expeditionState(st),obj=state?.obj,d=obj?distTo(obj):100;
-  if(obj&&d<5.4&&state.kind!=='open'){p=obj.getWorldPosition(vec()).add(vec(.7,2.35+.20*Math.sin(t*2.6),.15));sz=1.5}
-  else if(obj&&d>2){let to=obj.position.clone().sub(vec(player.x,player.y,player.z));to.y=0;to.normalize();p.addScaledVector(to,2.3);p.x+=Math.cos(currentYaw)*1.55;p.z-=Math.sin(currentYaw)*1.55;p.y+=.16*Math.sin(t*2.4)}
-  else{p.add(vec(Math.cos(t*.7)*2.1,.14*Math.sin(t*2.6),Math.sin(t*.7)*2.1))}
+ else{
+  if(visit&&obj&&distTo(obj)<5.8){p.copy(obj.getWorldPosition(vec())).addScaledVector(right,.83);p.y+=1.92+.18*Math.sin(t*2.3);sz=1.12;}
+  else{p.y+=.18*Math.sin(t*2.5);p.addScaledVector(right,.15*Math.sin(t*.7))}
  }
- // Keep the companion ahead/aside instead of blocking the avatar, diagram or close controls.
- if(!f.initialized){f.sp.position.copy(p);f.initialized=true}else f.sp.position.lerp(p,1-Math.exp(-dt*4.7));
- if(t<friendCelebrateUntil){let pulse=Math.sin(Math.PI*clamp01((friendCelebrateUntil-t)/1.5));sz*=1+.14*pulse;f.sp.position.y+=.26*pulse}f.sp.scale.set(sz,sz*.75,1);const k=(t%4.7),blink=k>4.5&&k<4.67||k>2.2&&k<2.28;if(blink!==f.blink){f.blink=blink;f.sp.material.map=blink?f.b:f.a;f.sp.material.needsUpdate=true}
+ // Keep the companion out of the center of the screen and away from the geometry question.
+ if(!f.initialized){f.sp.position.copy(p);f.initialized=true}else f.sp.position.lerp(p,1-Math.exp(-dt*3.7));
+ if(t<friendCelebrateUntil){let pulse=Math.sin(Math.PI*clamp01((friendCelebrateUntil-t)/1.5));sz*=1+.10*pulse;f.sp.position.y+=.16*pulse}
+ f.sp.material.opacity=opacity;f.sp.scale.set(sz,sz*.75,1);
+ const k=t%4.7,blink=k>4.5&&k<4.67||k>2.2&&k<2.28;if(blink!==f.blink){f.blink=blink;f.sp.material.map=blink?f.b:f.a;f.sp.material.needsUpdate=true}
 }
 
 /* A free exploration route with mandatory physical crossing after each earned drop. */
@@ -2943,6 +3021,69 @@ function mapCameraAdjust(eye,aim){
  eye.lerp(vec(follow.x+Math.sin(yaw)*d,follow.y+6.5,follow.z+Math.cos(yaw)*d),.8);
  aim.lerp(vec(follow.x,follow.y+1.0,follow.z),.8)
 }
+
+/* The data stays engraved on the tablet; the question is an independent clickable cloud-light panel. */
+let questionUIKey='',actionState=null;
+function tickWorkshopQuestion(st){
+ const panel=$('workshopQuestion'),prompt=$('questionPrompt'),choices=$('questionChoices');
+ if(!buildMode||st.built||intro.active||transition){panel.hidden=true;questionUIKey='';return}
+ if(st.dataStart!=null){
+  const n=st.dataRows?.length||0,count=Math.min(n,1+Math.floor(Math.max(0,elapsed-st.dataStart)/.36));drawWorkshopData(st,count);
+  if(elapsed-st.dataStart<.94&&!st.solved){panel.hidden=true;return}
+  if(count===n)st.dataStart=null;
+ }
+ const mode=st.solved?'lever':st.q.pre&&!st.preDone?'pre':'choice',step=st.q.steps[st.step];
+ const key=[st.index,st.round||0,st.step,mode,!!partFlight,st.preT>=0,[...(st.rejected||[])].join(',')].join('|');
+ if(key===questionUIKey){panel.hidden=false;return}
+ questionUIKey=key;panel.hidden=false;panel.classList.remove('reveal');panel.classList.add('reveal');
+ prompt.textContent=mode==='lever'?'הסדנה הושלמה. הפעילו את הידית.':mode==='pre'?st.q.pre:step?.prompt||'';
+ choices.replaceChildren();choices.classList.toggle('single',mode!=='choice');
+ const button=(label,fn,disabled=false,rejected=false,chosen=false)=>{
+  let b=document.createElement('button');b.type='button';b.className='questionChoice'+(rejected?' rejected':'')+(chosen?' chosen':'');b.textContent=label;b.disabled=disabled;b.onclick=fn;choices.appendChild(b);return b;
+ };
+ if(mode==='pre'){button(st.preT>=0?'מתבצעת המחשה…':'הפעלת ההמחשה',()=>{if(!partFlight)activatePre(st)},st.preT>=0)}
+ else if(mode==='lever'){button('הפעלת הידית',()=>pullBuildLever(st))}
+ else{
+  for(let i=0;i<st.options.length;i++){
+   let value=st.options[i].userData.part.value,rejected=st.rejected?.has(i),chosen=partFlight?.g===st.options[i],label=String(value)+(step.unit==='°'?'°':step.unit?' '+step.unit:'');
+   button(label,()=>{if(!partFlight&&!st.rejected?.has(i))processWorldAction({kind:'part',station:st.index,index:i})},!!partFlight||rejected,rejected,chosen)
+  }
+ }
+}
+function syncClearActions(){
+ const marker=$('actionMarker');
+ if(!journeyReady||intro.active||routeOverview||lockQuiz||transition||mapTravel||expeditionRide||rainJourney||constructionScene||journeyComplete||routeBlend>.25){marker.hidden=true;actionState=null;return}
+ const st=currentStation();let obj,kind,label,near=false,p;
+ if(buildMode){
+  if(buildFocus<.93||partFlight||st.built||st.preT>=0){marker.hidden=true;return}
+  if(st.solved){obj=st.lever;kind='lever';label='ידית';near=true}
+  else if(st.q.pre&&!st.preDone){obj=st.preAction;kind='pre';label='המחשה';near=true}
+  else{marker.hidden=true;actionState=null;return}
+  if(!obj?.visible){marker.hidden=true;return}
+  p=obj.getWorldPosition(vec());p.y+=benchY+.56;
+ }else{
+  const state=expeditionState(st);if(!state?.obj){marker.hidden=true;actionState=null;return}
+  obj=state.obj;kind=state.kind;near=distTo(obj)<=state.dist;
+  label=kind==='questTake'?questNames[st.index]:kind==='questUnlock'||kind==='lockQuiz'?'מנעול':kind==='open'?'הסדנה':kind==='reward'?'טיפת מים':kind==='walk'?'המעבר':kind==='board'?'עלייה למעבר':kind==='deposit'?'מאגר הטיפות':kind==='rain'?'שחרור הגשם':state.text;
+  p=obj.getWorldPosition(vec());p.y+=kind==='open'?3.45:kind==='walk'||kind==='board'?1.25:2.0;
+ }
+ camera.updateMatrixWorld(true);
+ let v=p.clone().project(camera),local=p.clone().applyMatrix4(camera.matrixWorldInverse);let off=local.z>=0||Math.abs(v.x)>.92||Math.abs(v.y)>.82;
+ let x=local.z>=0?(local.x<0?.13:.87)*width:(v.x+1)*width/2,y=local.z>=0?height*.50:(1-v.y)*height/2;
+ x=clamp(x,70,width-70);y=clamp(y,132,height*(buildMode?.73:.79));
+ marker.hidden=false;marker.style.left=x+'px';marker.style.top=y+'px';marker.classList.toggle('ready',near&&!off);
+ let text=label+(near&&!off?' · לחצו':'');
+ if($('actionMarkerText').textContent!==text)$('actionMarkerText').textContent=text;
+ let glyph=off?(x<width*.5?'←':'→'):'⌄';if($('actionMarkerGlyph').textContent!==glyph)$('actionMarkerGlyph').textContent=glyph;
+ actionState={st,obj,kind,near,off};
+}
+function clickClearAction(){
+ const a=actionState;if(!a||a.st!==currentStation()||intro.active||mapTravel||lockQuiz||constructionScene)return;
+ if(buildMode){if(a.kind==='pre')activatePre(a.st);else if(a.kind==='lever')pullBuildLever(a.st);return}
+ const state=expeditionState(a.st);if(!state||state.obj!==a.obj)return;
+ if(a.near&&!a.off&&a.kind!=='walk')expeditionAction(a.kind,a.st);else guideTowards(state)
+}
+$('actionMarker').onclick=clickClearAction;
 
 init();
 
