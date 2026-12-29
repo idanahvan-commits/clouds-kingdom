@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#71bada">
-<title>ממלכת העננים · V33 – מנעולי ממלכת העננים</title>
+<title>ממלכת העננים · V34 – מנעולי ממלכת העננים</title>
 <!-- V15: original verified V12 artwork, sky projection, terrain appearance, lighting and cinematic framing; current gameplay and smoothed animation retained. -->
 <style>
 :root{font-family:CloudGeometry,CloudMath,Arial,sans-serif;color:#163857;--glass:rgba(247,253,255,.76);--border:rgba(255,255,255,.75)}
@@ -311,7 +311,7 @@ body.workshop-focus #journeyMessage{bottom:75px;left:50%;max-width:72vw;backgrou
 body.workshop-focus #journeyUse{bottom:12px}
 @media(max-height:460px){#journeyUse,body.workshop-focus #journeyUse,body:not(.workshop-focus) #journeyUse{bottom:9px;min-height:40px;padding:6px 10px;font-size:12px;border-radius:12px} body.workshop-focus #journeyMessage{bottom:9px;max-width:53vw}}
 
-/* V33 · quiet cloud interface */
+/* V34 · quiet cloud interface */
 #royalSignature{position:fixed;inset:0;z-index:20;pointer-events:none}
 #royalSignature #journeyBS{right:max(15px,env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));font-size:14px;color:#8b6327;text-shadow:0 1px 3px #fff,0 0 10px #fff;display:block!important}
 #royalSignature #journeyCredit{display:block!important;left:max(13px,env(safe-area-inset-left));bottom:max(6px,env(safe-area-inset-bottom));font-size:13px;color:#8b6327;text-shadow:0 1px 3px #fff,0 0 9px #fff}
@@ -338,7 +338,7 @@ body.workshop-focus #journeyMessage{display:none!important}
 #introSkip{top:32px!important}
 @media(max-height:460px){#cloudHint{bottom:53px;padding:10px 20px;width:min(420px,64vw)}#hintFace{display:none}#journeyHUD #journeyExit{top:55px}#livesHUD{top:5px;font-size:22px}#journeyUse{bottom:27px}}
 
-/* V33 · a quiet, separate question and one clear world action */
+/* V34 · a quiet, separate question and one clear world action */
 #workshopQuestion{position:fixed;z-index:18;left:50%;bottom:max(25px,calc(env(safe-area-inset-bottom) + 20px));transform:translateX(-50%);width:min(690px,88vw);max-height:42vh;padding:12px 14px 13px;box-sizing:border-box;border-radius:19px;background:linear-gradient(140deg,#ffffffee,#ecf7fff5);border:1px solid white;box-shadow:0 6px 26px #3f638337;color:#21475f;pointer-events:auto;direction:rtl;font-family:CloudGeometry,CloudMath,Arial,sans-serif}
 #questionPrompt{font-size:clamp(16px,2.1vw,21px);font-weight:750;line-height:1.32;text-align:center;margin:0 0 10px}
 #questionChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -809,12 +809,12 @@ function updateTags(){return;
 }
 function markReached(index=player.cloud){
  fieldReached(index);return;
- if(index===1&&!missionComplete){missionComplete=true;$('level').textContent='ענן 2 מתוך 10 · V33';$('goal').classList.add('reached');showNotice('הגעתם לענן השני ✨')}
- else if(index===2&&!angleComplete){angleComplete=true;$('level').textContent='ענן 3 מתוך 10 · V33';showNotice('הצלחתם! הגעתם לענן השלישי ✨')}
+ if(index===1&&!missionComplete){missionComplete=true;$('level').textContent='ענן 2 מתוך 10 · V34';$('goal').classList.add('reached');showNotice('הגעתם לענן השני ✨')}
+ else if(index===2&&!angleComplete){angleComplete=true;$('level').textContent='ענן 3 מתוך 10 · V34';showNotice('הצלחתם! הגעתם לענן השלישי ✨')}
 }
 function resetMission(){
  carried=null;placed=null;missionComplete=false;ladders.forEach(resetLadder);resetAngle();
- $('level').textContent='ענן 1 מתוך 10 · V33';$('goal').classList.remove('reached')
+ $('level').textContent='ענן 1 מתוך 10 · V34';$('goal').classList.remove('reached')
 }
 const ENCOURAGEMENT=[
  'איזה אומץ לנסות שוב!','אני כאן איתך.','עוד ניסיון קטן, עוד הצלחה גדולה.','טעויות הן חלק מהמסע!','לא נורא, ננסה בדרך אחרת.',
@@ -1215,7 +1215,7 @@ function endFoldDrag(e,cancel=false){let d=foldDrag;if(!d||d.id!==e.pointerId)re
 
 // Cinematic entrance, based on the reserved side-road apron of the Cinema Kingdom.
 // Cinema's road material: 0x526377; gold road edge: 0xc4a86c; stone apron: 0xb9b4a6.
-const GROUND=-43,INTRO_LENGTH=25.5;
+const GROUND=-43,INTRO_LENGTH=21.0;
 let intro={active:false,t:0},introRoot,introBanks,introPortalFX,introGround,gameplayDecor;
 function cinemaTexture(kind){
  const cv=document.createElement('canvas');cv.width=cv.height=512;const c=cv.getContext('2d'),r=rng(kind==='grass'?233:771);
@@ -1337,7 +1337,7 @@ function introCamera(){
  let zoom=lerp(1,introZoomLive,blend)*(aspect<.85?1.20:1);
  eye.copy(target).add(vec(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(sy*zoom));
  // Match the playable camera exactly, including the mobile distance.
- const handoff=smooth((t-23.0)/(INTRO_LENGTH-23.0)),d=10.2*(aspect<.85?1.10:1),yy=floorAt(0,5.2);
+ const handoff=smooth((t-18.0)/(INTRO_LENGTH-18.0)),d=10.2*(aspect<.85?1.10:1),yy=floorAt(0,5.2);
  const gameEye=vec(Math.sin(-.075)*d*Math.cos(.24),yy+2.15+Math.sin(.24)*d,5.2+Math.cos(-.075)*d*Math.cos(.24));
  const gameTarget=vec(-Math.sin(-.075)*2.55,yy+1.86,5.2-Math.cos(-.075)*2.55);
  eye.lerp(gameEye,handoff);target.lerp(gameTarget,handoff);fitGuardianFrame(eye,target,t);applyOverviewToCamera(eye,target,introOverviewBlend());
@@ -1463,17 +1463,19 @@ function angleField(parent,a,b,c,mat=fieldGold(),radius=.36,y=benchY+.023){
 }
 let rightAngleInk;
 function rightField(parent,a,b,c,r=.24){
- if(!rightAngleInk){
-  const cv=makeCanvas(256,256),ctx=cv.getContext('2d');
-  ctx.clearRect(0,0,256,256);ctx.strokeStyle='#125b80';ctx.lineWidth=21;ctx.lineJoin='round';ctx.lineCap='round';
-  ctx.beginPath();ctx.moveTo(220,220);ctx.lineTo(220,36);ctx.lineTo(36,36);ctx.stroke();
-  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
-  rightAngleInk=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
- }
- const u=vec(b[0]-a[0],0,b[1]-a[1]).normalize(),v=vec(c[0]-a[0],0,c[1]-a[1]).normalize(),o=L(a[0],a[1],benchY+.16);
- const pad=r*36/184,lo=-pad,hi=r+pad,pts=[[lo,lo],[hi,lo],[hi,hi],[lo,hi]].map(([x,y])=>o.clone().addScaledVector(u,x).addScaledVector(v,y));
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pts.flatMap(p=>[p.x,p.y,p.z]),3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));geo.setIndex([0,1,2,0,2,3]);geo.computeVertexNormals();
- return mesh(parent,geo,rightAngleInk);
+ if(!rightAngleInk)rightAngleInk=new THREE.MeshBasicMaterial({color:0x125b80,depthTest:false,depthWrite:false,transparent:true,opacity:1,side:THREE.DoubleSide,toneMapped:false});
+ const u=vec(b[0]-a[0],0,b[1]-a[1]).normalize(),v=vec(c[0]-a[0],0,c[1]-a[1]).normalize(),o=L(a[0],a[1],benchY+.15);
+ const w=Math.max(.050,r*.20),h=w*.5,round=.010;
+ const sh=new THREE.Shape();
+ sh.moveTo(r-h,round);sh.quadraticCurveTo(r-h,0,r-h+round,0);
+ sh.lineTo(r+h-round,0);sh.quadraticCurveTo(r+h,0,r+h,round);
+ sh.lineTo(r+h,r+h-round);sh.quadraticCurveTo(r+h,r+h,r+h-round,r+h);
+ sh.lineTo(round,r+h);sh.quadraticCurveTo(0,r+h,0,r+h-round);
+ sh.lineTo(0,r-h+round);sh.quadraticCurveTo(0,r-h,round,r-h);
+ sh.lineTo(r-h,r-h);sh.closePath();
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:.027,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:2,steps:1,curveSegments:4});
+ const p=geo.getAttribute('position');for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);p.setXYZ(i,o.x+u.x*x+v.x*y,o.y+z,o.z+u.z*x+v.z*y)}p.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();
+ const m=mesh(parent,geo,rightAngleInk);m.renderOrder=10;m.userData.rightAngle=true;return m;
 }
 function circleFlat(parent,x,z,r,mat,t=.035,y=benchY+.06){let a=torus(parent,mat,x,y,z,r,t,52);a.rotation.x=Math.PI/2;return a}
 function hitPad(parent,w,d,x,z,y,action){
@@ -1949,14 +1951,17 @@ function calculateFit(st){
  let fit=test(hi*1.015);fit.key=width+'x'+height+'|'+portrait;return fit
 }
 const workshopView={yaw:0,pitch:0,zoom:1,liveYaw:0,livePitch:0,liveZoom:1};
-function resetWorkshopView(immediate=false){Object.assign(workshopView,{yaw:0,pitch:0,zoom:1});if(immediate){Object.assign(workshopView,{liveYaw:0,livePitch:0,liveZoom:1});pointers.clear();pinch=0;objectTap=null;dragWorld=null;worldPress=null}}
-function orbitWorkshop(dx,dy){workshopView.yaw=clamp(workshopView.yaw-dx*.006,-.53,.53);workshopView.pitch=clamp(workshopView.pitch+dy*.005,-.24,.27)}
-function zoomWorkshop(factor){workshopView.zoom=clamp(workshopView.zoom*factor,.68,1.36)}
+function resetWorkshopView(immediate=false){const w=workshopView;w.liveYaw=((w.liveYaw+Math.PI)%TAU+TAU)%TAU-Math.PI;Object.assign(w,{yaw:0,pitch:0,zoom:1});if(immediate){Object.assign(workshopView,{liveYaw:0,livePitch:0,liveZoom:1});pointers.clear();pinch=0;objectTap=null;dragWorld=null;worldPress=null}}
+function orbitWorkshop(dx,dy){const w=workshopView;w.yaw-=dx*.006;w.pitch=clamp(w.pitch+dy*.005,-1.24,1.40);
+ // Keep accumulated angles numerically small without interrupting a continuous turn.
+ if(Math.abs(w.yaw)>TAU*8){const turns=Math.trunc(w.yaw/TAU)*TAU;w.yaw-=turns;w.liveYaw-=turns}
+}
+function zoomWorkshop(factor){workshopView.zoom=clamp(workshopView.zoom*factor,.55,1.70)}
 function cameraWorkshop(tx,ty,tz){
  if(buildFocus<.002)return[tx,ty,tz];const st=currentStation();if(!st)return[tx,ty,tz];let f=buildFocus,key=width+'x'+height+'|'+!!st.portrait;
  if(!st.fit||st.fit.key!==key)st.fit=calculateFit(st);
  const w=workshopView;w.liveYaw=damp(w.liveYaw,w.yaw,12,poseDt);w.livePitch=damp(w.livePitch,w.pitch,12,poseDt);w.liveZoom=damp(w.liveZoom,w.zoom,12,poseDt);
- const off=st.fit.eye.clone().sub(st.fit.target),d=off.length()*w.liveZoom,yaw=Math.atan2(off.x,off.z)+w.liveYaw,pitch=clamp(Math.asin(off.y/off.length())+w.livePitch,.09,.85);
+ const off=st.fit.eye.clone().sub(st.fit.target),d=off.length()*w.liveZoom,yaw=Math.atan2(off.x,off.z)+w.liveYaw,pitch=clamp(Math.asin(off.y/off.length())+w.livePitch,Math.asin(clamp((st.root.position.y+.50-st.fit.target.y)/d,-.97,.97)),1.40);
  const eye=st.fit.target.clone().add(vec(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(d));
  camera.position.lerp(eye,f);
  return[lerp(tx,st.fit.target.x,f),lerp(ty,st.fit.target.y,f),lerp(tz,st.fit.target.z,f)]
@@ -2044,7 +2049,7 @@ function normalizedInkRows(rows,portrait,logicalW){
 }
 function inkQuad(m){
  let corners=plaqueCorners(m),normal=vec(0,0,1).transformDirection(m.matrixWorld),center=m.getWorldPosition(vec());
- if(normal.dot(camera.position.clone().sub(center).normalize())<.05)return null;
+ const facing=normal.dot(camera.position.clone().sub(center).normalize());if(Math.abs(facing)<.05)return null;if(facing<0)corners=[corners[1],corners[0],corners[3],corners[2]];
  let p=corners.map(c=>{let v=c.project(camera);return{x:(v.x*.5+.5)*width,y:(.5-v.y*.5)*height,z:v.z}});
  if(p.some(v=>v.z<-1||v.z>1||!Number.isFinite(v.x)||!Number.isFinite(v.y)))return null;
  if(Math.max(...p.map(v=>v.x))<0||Math.min(...p.map(v=>v.x))>width||Math.max(...p.map(v=>v.y))<0||Math.min(...p.map(v=>v.y))>height)return null;
@@ -2498,7 +2503,7 @@ function expeditionTick(dt){
  }else {useButton('',false);setNav(null)}
 }
 
-/* V33 · theorem locks, safe cinematography and world route. */
+/* V34 · theorem locks, safe cinematography and world route. */
 const RIDDLE_BANK=[
  [
   ['האלכסונים במקבילית…','חוצים זה את זה','שווים תמיד','מאונכים תמיד','חוצים את כל הזוויות','במקבילית האלכסונים חוצים זה את זה.'],
@@ -2644,11 +2649,11 @@ function makeRoyalSkyRoute(){
  const core=new THREE.Sprite(new THREE.SpriteMaterial({map:softAuraTexture(),color:0xb6ecff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));core.renderOrder=3;fx.add(core);
  vaultBurst={fx,drops,dummy:new THREE.Object3D(),dropCount,sparks,positions,core};
 }
-function introOverviewBlend(){return intro.active?smooth((intro.t-13.75)/2.0)*(1-smooth((intro.t-21.35)/2.1)):0}
+function introOverviewBlend(){return intro.active?smooth((intro.t-13.75)/1.45)*(1-smooth((intro.t-18.20)/2.55)):0}
 function tickRoyalRoute(dt){
  if(!royalRoute)return;let o=Math.max(routeBlend,introOverviewBlend()),i=journeyIndex,explore=!intro.active&&!buildMode&&!lockQuiz&&!rainJourney&&!journeyComplete;
  for(let {sp} of drift)sp.material.opacity=o>.1?.10:.91;
- for(let j=0;j<9;j++){let link=royalRoute.links[j];link.g.visible=o>.06||(explore&&j===i);link.line.material.opacity=o>.1?.88:.19;link.dots.material.opacity=o>.1?.92:.22;link.dots.scale.setScalar(1)}
+ for(let j=0;j<9;j++){let link=royalRoute.links[j];link.g.visible=o>.06||(explore&&j===i);const scan=intro.active?1-Math.min(1,Math.abs(j-clamp01((intro.t-15.1)/3.18)*9)*.52):1;link.line.material.opacity=o>.1?.56+.32*scan:.19;link.dots.material.opacity=o>.1?.58+.34*scan:.22;link.dots.scale.setScalar(1)}
  for(let j=0;j<10;j++){let label=royalRoute.labels[j];label.visible=o>.09;label.scale.setScalar(o>.09?5:1.85);label.scale.z=1;label.position.y=cloudY(j)+(o>.09?5.5:4.6)+.12*Math.sin(elapsed*2+j)}
  if(vaultBurst){
   let st=currentStation(),t=st?.quest?.opening;
@@ -2692,7 +2697,7 @@ function calculateRouteFit(){
  routeFitCache={...trial(hi*1.02),key};return routeFitCache
 }
 function applyOverviewToCamera(eye,target,weight){
- if(weight<.002)return;let fit=calculateRouteFit(),want=fit.eye.clone();if(intro.active){let phase=smooth((intro.t-16.1)/4.9),off=want.clone().sub(fit.target);off.applyAxisAngle(vec(0,1,0),.065*(phase-.5));want.copy(fit.target).add(off.multiplyScalar(1.06))}eye.lerp(want,weight);target.lerp(fit.target,weight)
+ if(weight<.002)return;let fit=calculateRouteFit(),want=fit.eye.clone();if(intro.active){let phase=smooth((intro.t-14.95)/3.45),off=want.clone().sub(fit.target);off.applyAxisAngle(vec(0,1,0),.19*(phase-.5));want.copy(fit.target).add(off.multiplyScalar(1.09+.025*Math.sin(Math.PI*phase)))}eye.lerp(want,weight);target.lerp(fit.target,weight)
 }
 function fitGuardianFrame(eye,target,t){
  if(!guardianCloud.visible||t<2.0||t>14.4)return;
@@ -2719,7 +2724,7 @@ function rideCameraAdjust(eye,target){
  eye.lerp(p,.86);target.lerp(aim,.86)
 }
 
-/* V33: anchored optical lock, gentler world interaction, physical construction cinematics */
+/* V34: anchored optical lock, gentler world interaction, physical construction cinematics */
 const stationOffsets=[[-5.1,-.8],[-4.8,-2.05],[4.9,-1.5],[5.0,-.4],[-4.8,-1.9],[4.8,-2.0],[-5.0,-.5],[4.8,-1.7],[-4.8,-2.1],[5.2,-2.6]];
 let holo=null,constructionScene=null,goalDrop=null,routeGhostMat=null;
 const cloudY=i=>ISLANDS[i]?.y||0;
@@ -2851,7 +2856,7 @@ function updateGoalDrop(){
  goalDrop.water.rotation.y=elapsed*.25
 }
 
-/* V33 — warm daylight, tactile guidance, and luminous in-world lock projection. */
+/* V34 — warm daylight, tactile guidance, and luminous in-world lock projection. */
 let auraTexture=null,stageAura=null,guideFx=null,helperMode='guide',helperTarget=null,guideUntil=0;
 function softAuraTexture(){
  if(auraTexture)return auraTexture;
@@ -2968,7 +2973,7 @@ function addHoloGlass(text,w,h,x,y,z,status='normal',option=-1){
  m.renderOrder=14+(option>=0?1:0);m.userData.holoOption=option;m.userData.homeY=y;m.userData.homeX=x;m.userData.revealIndex=holo.frames.children.length-1;return m
 }
 
-/* V33 · New data on every mistake, with matched physical labels and parts. */
+/* V34 · New data on every mistake, with matched physical labels and parts. */
 function questionVariant(i,attempt){
  const q=JSON.parse(JSON.stringify(WORLDS[i])),n=1+((attempt-1)%8),k=n+1;
  q.labels={};
@@ -3018,7 +3023,7 @@ function restartFieldQuestion(st){
  st.socketRing.material.color.set(0x00a7c8);st.socketRing.material.emissive.set(0x00a7c8);loadFieldStep(st);layoutWorkshop(st,portrait);fieldUpdateTablet(st);
 }
 
-/* V33 · One friendly little cloud — two cached expressions, no extra render pass. */
+/* V34 · One friendly little cloud — two cached expressions, no extra render pass. */
 let cloudFriend=null,hintUntil=0,hintStamp=0,friendCelebrateUntil=0;
 function showCloudHint(text,seconds=10){
  const e=$('cloudHint');$('hintContent').textContent=text;e.hidden=false;hintUntil=elapsed+seconds;hintStamp=elapsed;const f=$('hintFace');if(!f.children.length)f.textContent='☁  ✧';
