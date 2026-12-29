@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#71bada">
-<title>ממלכת העננים · V26 – מנעולי ממלכת העננים</title>
+<title>ממלכת העננים · V33 – מנעולי ממלכת העננים</title>
 <!-- V15: original verified V12 artwork, sky projection, terrain appearance, lighting and cinematic framing; current gameplay and smoothed animation retained. -->
 <style>
 :root{font-family:CloudGeometry,CloudMath,Arial,sans-serif;color:#163857;--glass:rgba(247,253,255,.76);--border:rgba(255,255,255,.75)}
@@ -311,7 +311,7 @@ body.workshop-focus #journeyMessage{bottom:75px;left:50%;max-width:72vw;backgrou
 body.workshop-focus #journeyUse{bottom:12px}
 @media(max-height:460px){#journeyUse,body.workshop-focus #journeyUse,body:not(.workshop-focus) #journeyUse{bottom:9px;min-height:40px;padding:6px 10px;font-size:12px;border-radius:12px} body.workshop-focus #journeyMessage{bottom:9px;max-width:53vw}}
 
-/* V26 · quiet cloud interface */
+/* V33 · quiet cloud interface */
 #royalSignature{position:fixed;inset:0;z-index:20;pointer-events:none}
 #royalSignature #journeyBS{right:max(15px,env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));font-size:14px;color:#8b6327;text-shadow:0 1px 3px #fff,0 0 10px #fff;display:block!important}
 #royalSignature #journeyCredit{display:block!important;left:max(13px,env(safe-area-inset-left));bottom:max(6px,env(safe-area-inset-bottom));font-size:13px;color:#8b6327;text-shadow:0 1px 3px #fff,0 0 9px #fff}
@@ -338,17 +338,18 @@ body.workshop-focus #journeyMessage{display:none!important}
 #introSkip{top:32px!important}
 @media(max-height:460px){#cloudHint{bottom:53px;padding:10px 20px;width:min(420px,64vw)}#hintFace{display:none}#journeyHUD #journeyExit{top:55px}#livesHUD{top:5px;font-size:22px}#journeyUse{bottom:27px}}
 
-/* V26 · a quiet, separate question and one clear world action */
+/* V33 · a quiet, separate question and one clear world action */
 #workshopQuestion{position:fixed;z-index:18;left:50%;bottom:max(25px,calc(env(safe-area-inset-bottom) + 20px));transform:translateX(-50%);width:min(690px,88vw);max-height:42vh;padding:12px 14px 13px;box-sizing:border-box;border-radius:19px;background:linear-gradient(140deg,#ffffffee,#ecf7fff5);border:1px solid white;box-shadow:0 6px 26px #3f638337;color:#21475f;pointer-events:auto;direction:rtl;font-family:CloudGeometry,CloudMath,Arial,sans-serif}
 #questionPrompt{font-size:clamp(16px,2.1vw,21px);font-weight:750;line-height:1.32;text-align:center;margin:0 0 10px}
 #questionChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#questionChoices:empty{display:none} #workshopQuestion[data-mode="choice"] #questionPrompt{margin:0} #workshopQuestion[data-mode="choice"]{padding-block:13px} #questionChoices.single .questionChoice{min-width:0}
 #questionChoices.single{grid-template-columns:minmax(180px,1fr);max-width:360px;margin:auto}
 .questionChoice{background:#fdfdff;border:1px solid #c0ddea;border-radius:11px;min-height:43px;padding:7px 5px;cursor:pointer;font:700 clamp(13px,1.5vw,17px)/1.3 CloudGeometry,CloudMath,Arial,sans-serif;color:#2c5773;transition:background .12s,transform .12s;overflow-wrap:anywhere}
 .questionChoice:hover,.questionChoice:focus-visible{background:#dff4ff;border-color:#6eb9db}.questionChoice:active{transform:scale(.97)}.questionChoice:disabled{opacity:.48;cursor:default}.questionChoice.rejected{background:#fae7eb;color:#a44762;text-decoration:line-through}.questionChoice.chosen{background:#d5f1e6;color:#287052}
 #workshopQuestion.reveal{animation:questionRise .44s cubic-bezier(.2,.75,.2,1)}
 @keyframes questionRise{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 #actionMarker{position:fixed;z-index:15;left:0;top:0;transform:translate(-50%,-100%);border:1px solid #fff;background:#f4fcffed;box-shadow:0 3px 15px #577b9a35;color:#2c5975;border-radius:16px;pointer-events:auto;font:700 13px CloudGeometry,Arial,sans-serif;display:flex;gap:5px;align-items:center;white-space:nowrap;padding:7px 10px;cursor:pointer;direction:rtl}
-#actionMarkerGlyph{font-size:19px;line-height:1;color:#4f91b5;animation:guideBob 1.5s ease-in-out infinite}
+#actionMarkerGlyph{font-size:19px;line-height:1;color:#4f91b5;animation:guideBob 1.5s ease-in-out infinite;display:flex;align-items:center;justify-content:center} #actionMarkerGlyph svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} #actionMarkerText:empty{display:none} #actionMarker.iconOnly{min-width:39px;min-height:36px;padding:6px 8px;justify-content:center}
 #actionMarker.ready{background:#fffcebeF;border-color:#fff9c5;box-shadow:0 0 12px #ffecb582;color:#6c5931}
 #actionMarker.ready #actionMarkerGlyph{color:#b59554}
 @keyframes guideBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
@@ -357,6 +358,13 @@ body.holo-active #journeyUse{display:none!important}
 body.workshop-focus #cloudHint{bottom:max(190px,25vh)}
 @media(max-width:680px){#workshopQuestion{width:94vw;padding:9px 10px;border-radius:16px}#questionPrompt{font-size:16px;margin-bottom:7px}#questionChoices{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.questionChoice{font-size:14px;min-height:35px;padding:5px}#actionMarker{font-size:12px;padding:6px 8px}}
 @media(max-height:460px){#workshopQuestion{width:min(620px,76vw);bottom:13px;padding:6px 9px}#questionPrompt{font-size:14px;margin-bottom:4px}#questionChoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.questionChoice{font-size:12px;min-height:31px;padding:4px}body.workshop-focus #cloudHint{bottom:100px}}
+#journeyUse{display:none!important}
+#journeyHUD #journeyUse:not([hidden]){display:none!important}
+#workshopReset{display:none;position:fixed;right:max(58px,calc(env(safe-area-inset-right) + 46px));top:max(57px,calc(env(safe-area-inset-top) + 50px));width:39px;height:39px;border:1px solid white;border-radius:14px;background:#f8fcffe8;color:#42627c;z-index:19;pointer-events:auto;cursor:pointer;align-items:center;justify-content:center}
+body.workshop-focus #workshopReset{display:flex}
+body.workshop-focus #journeyHUD #journeyExit{top:max(57px,calc(env(safe-area-inset-top) + 50px))}
+#workshopReset svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-height:460px){#workshopReset,body.workshop-focus #journeyHUD #journeyExit{top:49px}}
 </style>
 </head>
 <body>
@@ -394,6 +402,7 @@ body.workshop-focus #cloudHint{bottom:max(190px,25vh)}
 </div>
 <div id="worldInk" aria-hidden="true"></div>
 <section id="workshopQuestion" hidden aria-label="שאלה"><div id="questionPrompt" aria-live="polite"></div><div id="questionChoices"></div></section>
+<button id="workshopReset" type="button" title="איפוס זווית המצלמה" aria-label="איפוס זווית המצלמה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 6.7M3 12V5m0 7h7"/></svg></button>
 <button id="actionMarker" hidden type="button"><span id="actionMarkerGlyph">⌄</span><span id="actionMarkerText"></span></button>
 <div id="royalSignature"><span id="journeyBS">בס״ד</span><span id="journeyCredit">עידן אחוון</span></div>
 <div id="cloudHint" hidden role="status"><button id="hintClose" aria-label="סגור רמז">×</button><span id="hintFace">☁</span><span id="hintContent"></span></div>
@@ -484,10 +493,8 @@ function surfaceAt(x,z){
  return null;
 }
 function skyU(a,span){
- const lo=-.335*span,hi=.625*span;
- if(a<lo)return lerp(0,.03,(a+Math.PI)/(lo+Math.PI));
- if(a>hi)return lerp(.97,1,(a-hi)/(Math.PI-hi));
- return .365+a/span;
+ a=((a+Math.PI)%TAU+TAU)%TAU-Math.PI;
+ let u=.48+a/span;return 1-Math.abs(((u%2)+2)%2-1);
 }
 const M={};
 function material(name,color,rough=.82,metal=0,extra={}){return M[name]||(M[name]=new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,...extra}))}
@@ -503,7 +510,7 @@ function makeSky(){
  const mat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,toneMapped:false,uniforms:{art:{value:skyTexture},span:{value:2.20},portrait:{value:0},yawShift:{value:0},groundMix:{value:0},verticalShift:{value:0}},
  vertexShader:`varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`uniform sampler2D art;uniform float span;uniform float yawShift;uniform float groundMix;uniform float verticalShift;varying vec3 d;
- void main(){vec3 q=normalize(d);float a=atan(q.x,-q.z)+yawShift;a=mod(a+3.14159265,6.2831853)-3.14159265;float lo=-.335*span,hi=.625*span;float u=a<lo?mix(0.,.03,(a+3.14159265)/(lo+3.14159265)):a>hi?mix(.97,1.,(a-hi)/(3.14159265-hi)) :.365+a/span;float v=clamp(.57+asin(clamp(q.y,-1.,1.))/1.50+verticalShift,.005,.995);
+ void main(){vec3 q=normalize(d);float a=atan(q.x,-q.z)+yawShift;a=mod(a+3.14159265,6.2831853)-3.14159265;float u=1.-abs(mod(.48+a/span,2.)-1.);float v=clamp(.57+asin(clamp(q.y,-1.,1.))/1.50+verticalShift,.005,.995);
  vec3 c=texture2D(art,vec2(u,v)).rgb;
  float lowV=clamp(.59+asin(clamp(q.y,-1.,1.))*.42,.57,.995);
  vec3 upper=texture2D(art,vec2(u,lowV)).rgb;
@@ -802,12 +809,12 @@ function updateTags(){return;
 }
 function markReached(index=player.cloud){
  fieldReached(index);return;
- if(index===1&&!missionComplete){missionComplete=true;$('level').textContent='ענן 2 מתוך 10 · V26';$('goal').classList.add('reached');showNotice('הגעתם לענן השני ✨')}
- else if(index===2&&!angleComplete){angleComplete=true;$('level').textContent='ענן 3 מתוך 10 · V26';showNotice('הצלחתם! הגעתם לענן השלישי ✨')}
+ if(index===1&&!missionComplete){missionComplete=true;$('level').textContent='ענן 2 מתוך 10 · V33';$('goal').classList.add('reached');showNotice('הגעתם לענן השני ✨')}
+ else if(index===2&&!angleComplete){angleComplete=true;$('level').textContent='ענן 3 מתוך 10 · V33';showNotice('הצלחתם! הגעתם לענן השלישי ✨')}
 }
 function resetMission(){
  carried=null;placed=null;missionComplete=false;ladders.forEach(resetLadder);resetAngle();
- $('level').textContent='ענן 1 מתוך 10 · V26';$('goal').classList.remove('reached')
+ $('level').textContent='ענן 1 מתוך 10 · V33';$('goal').classList.remove('reached')
 }
 const ENCOURAGEMENT=[
  'איזה אומץ לנסות שוב!','אני כאן איתך.','עוד ניסיון קטן, עוד הצלחה גדולה.','טעויות הן חלק מהמסע!','לא נורא, ננסה בדרך אחרת.',
@@ -911,10 +918,10 @@ function advance(dt){
   let nx=player.x+player.vx*dt,nz=player.z+player.vz*dt;
   if(false&&player.cloud===1){let c=foldCenter(),dx=nx-c.x,dz=nz-c.z,d=Math.hypot(dx,dz);if(d<1.69){d=Math.max(.001,d);nx=c.x+dx/d*1.69;nz=c.z+dz/d*1.69}}
   if(!intro.active&&!transition&&!buildMode&&fieldStations[player.cloud]?.quest?.unlocked&&!fieldStations[player.cloud]?.built){
-   const r=fieldStations[player.cloud].root.position,ux=nx-r.x,uz=nz-r.z;
-   if(Math.abs(ux)<4.75&&Math.abs(uz)<3.83){
-    const a=4.75-Math.abs(ux),b=3.83-Math.abs(uz);
-    if(a<b)nx=r.x+(ux>=0?4.76:-4.76);else nz=r.z+(uz>=0?3.84:-3.84);
+   const st=fieldStations[player.cloud],r=st.root.position,base=st.base,ux=nx-r.x,uz=nz-r.z-base.position.z,hx=4.58*base.scale.x+.32,hz=3.54*base.scale.z+.32;
+   if(Math.abs(ux)<hx&&Math.abs(uz)<hz){
+    const a=hx-Math.abs(ux),b=hz-Math.abs(uz);
+    if(a<b)nx=r.x+(ux>=0?hx+.01:-hx-.01);else nz=r.z+base.position.z+(uz>=0?hz+.01:-hz-.01);
    }
   }
   if(!buildMode&&!intro.active&&!transition){let st=fieldStations[player.cloud],q=st?.quest;
@@ -939,7 +946,7 @@ function advance(dt){
  let riding=intro.active?smooth((intro.t-4.7)/.55)*(1-smooth((intro.t-13.8)/.5)):0;
  let landing=intro.active?Math.sin(Math.PI*clamp((intro.t-14.03)/1.1,0,1)):transition&&transition.phase==='land'?Math.sin(Math.PI*clamp(transition.t/.92,0,1)):0;
  let swing=.36*run;
- actor.position.set(player.x,player.y+.005+.019*run*(1-Math.cos(player.phase*2)),player.z);actor.rotation.y=player.heading;actor.rotation.z=damp(actor.rotation.z,transition&&transition.phase==='fall'?.09*Math.sin(transition.t*3.9):.025*riding*Math.sin(elapsed*2),9,dt);
+ actor.visible=!buildMode;actor.position.set(player.x,player.y+.005+.019*run*(1-Math.cos(player.phase*2)),player.z);actor.rotation.y=player.heading;actor.rotation.z=damp(actor.rotation.z,transition&&transition.phase==='fall'?.09*Math.sin(transition.t*3.9):.025*riding*Math.sin(elapsed*2),9,dt);
  limbs.torso.rotation.z=.032*wave*run+.020*riding*Math.sin(elapsed*2);limbs.torso.rotation.x=-.055*run+.10*landing;
  limbs.torso.position.y=.93+.012*Math.sin(elapsed*2.4)-.065*landing;
  limbs.head.rotation.y=.06*Math.sin(elapsed*.66)*(1-run)+.08*riding*Math.sin(elapsed*1.2);limbs.head.rotation.x=-.035*riding+.06*landing;
@@ -958,7 +965,7 @@ function advance(dt){
  scarf.rotation.y=.17*Math.sin(elapsed*2.8)+.13*run+.12*riding*Math.sin(elapsed*3.1);scarf.rotation.x=.12*Math.sin(elapsed*2.1)-.18*run-.26*riding;
  limbs.tail.rotation.x=.14*Math.sin(elapsed*4.2+.7)-.16*run-.18*riding;
  softenPose(actorPoseNodes,actorPoseMemory,dt,run>.12?24:13);
- shadow.position.set(player.x,player.y+.026,player.z);shadow.visible=!transition&&!intro.active;shadow.material.opacity=.72;
+ shadow.position.set(player.x,player.y+.026,player.z);shadow.visible=!transition&&!intro.active&&!buildMode;shadow.material.opacity=.72;
  if(intro.active){introCamera();return}
  routeBlend=damp(routeBlend,routeOverview?1:0,5.0,dt);if(!transition&&!rainJourney){camPitch=clamp(camPitch,.18,.68);currentPitch=Math.max(.10,currentPitch)}
  let desiredYaw=transition?transition.viewYaw+(transition.phase==='fall'?.34*smooth(transition.t/1.48):.34*(1-smooth(transition.t/2.5))):camYaw;currentYaw+=Math.atan2(Math.sin(desiredYaw-currentYaw),Math.cos(desiredYaw-currentYaw))*(1-Math.exp(-dt*(transition?5:9)));
@@ -1033,7 +1040,10 @@ function setupControls(){
  let joy=$('joy');joy.addEventListener('pointerdown',e=>{e.preventDefault();if(intro.active||transition||lockQuiz||routeOverview||expeditionRide||rainJourney)return;joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);let r=joy.getBoundingClientRect();joyOrigin={x:r.left+r.width/2,y:r.top+r.height/2};moveJoy(e);joy.style.cursor='grabbing'});
  joy.addEventListener('pointermove',moveJoy);for(let ev of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(ev,e=>{if(e.pointerId===joyPointer)stopJoy()});
  const cv=renderer.domElement;
- cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);if(!intro.active&&!transition){
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);
+ if(buildMode&&pointers.size){pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(selectedPart)clearSelected();objectTap=null;dragWorld=null;worldPress=null;const a=[...pointers.values()];pinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);return}
+ if(buildMode)pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(!intro.active&&!transition){
   let act=rayWorld(e);if(act){worldPress=act;objectTap={id:e.pointerId,x:e.clientX,y:e.clientY};dragWorld=act.kind==='part'&&buildMode?{id:e.pointerId,act,moved:false}:null;return}
  }pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const a=[...pointers.values()];pinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}});
  cv.addEventListener('pointermove',e=>{e.preventDefault();if(moveFoldDrag(e))return;
@@ -1044,17 +1054,17 @@ function setupControls(){
   }
   let p=pointers.get(e.pointerId);if(!p)return;let dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
   if(transition||lockQuiz||routeOverview||expeditionRide||rainJourney)return;lookFreeUntil=elapsed+8;
-  if(pointers.size>=2){let a=[...pointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinch>0){let factor=Math.exp((pinch-d)*.006);if(intro.active)introZoom=clamp(introZoom*factor,.78,1.55);else camDistance=clamp(camDistance*factor,7.6,17.0)}pinch=d}
-  else if(intro.active){introOrbitYaw=clamp(introOrbitYaw-dx*.006,-1.16,1.16);introOrbitPitch=clamp(introOrbitPitch+dy*.004,-.32,.32)}
+  if(pointers.size>=2){let a=[...pointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinch>0){let factor=Math.exp((pinch-d)*.006);if(buildMode)zoomWorkshop(factor);else if(intro.active)introZoom=clamp(introZoom*factor,.78,1.55);else camDistance=clamp(camDistance*factor,7.6,17.0)}pinch=d}
+  else if(buildMode){orbitWorkshop(dx,dy)}else if(intro.active){introOrbitYaw=clamp(introOrbitYaw-dx*.006,-1.16,1.16);introOrbitPitch=clamp(introOrbitPitch+dy*.004,-.32,.32)}
   else{camYaw-=dx*.006;camPitch=clamp(camPitch+dy*.005,.18,.68)}
  });
- for(let ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>{if(endFoldDrag(e,ev==='pointercancel'))return;if(objectTap&&objectTap.id===e.pointerId){objectTap=null;
+ for(let ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>{if(endFoldDrag(e,ev==='pointercancel'))return;if(objectTap&&objectTap.id===e.pointerId){objectTap=null;pointers.delete(e.pointerId);pinch=0;
    if(dragWorld?.moved){if(ev==='pointerup'){if(socketAtPointer(e))placePart(currentStation());else {returnDraggedPart();journeyMsg('געו בתושבת')}}dragWorld=null;worldPress=null;return}
    dragWorld=null;if(ev==='pointerup')interact();else worldPress=null;return}pointers.delete(e.pointerId);pinch=0});
- cv.addEventListener('wheel',e=>{e.preventDefault();if(transition||lockQuiz||routeOverview||expeditionRide||rainJourney)return;lookFreeUntil=elapsed+8;let factor=Math.exp(e.deltaY*.0012);if(intro.active)introZoom=clamp(introZoom*factor,.78,1.55);else camDistance=clamp(camDistance*factor,7.6,17.0)},{passive:false});
- addEventListener('keydown',e=>{if(lockQuiz){if(e.key==='Escape')closeLockQuiz(false);else if(/^[1-4]$/.test(e.key))answerLockQuiz(Number(e.key)-1);e.preventDefault();return}if(routeOverview){if(e.key==='Escape'||e.key.toLowerCase()==='v')toggleRouteOverview(false);e.preventDefault();return}if(buildMode&&e.key==='Escape'){e.preventDefault();closeWorkshop();return}if(intro.active){if(e.key==='Escape'){e.preventDefault();finishIntro()}return}if(['ArrowUp','ArrowDown','ArrowRight','ArrowLeft','w','a','s','d','W','A','S','D'].includes(e.key)){e.preventDefault();keys.add(e.key.length===1?e.key.toLowerCase():e.key)}else if((e.code==='KeyE'||e.key==='Enter')&&!e.repeat){e.preventDefault();interact()}else if(e.key.toLowerCase()==='f'&&!e.repeat){$('full').click()}});
+ cv.addEventListener('wheel',e=>{e.preventDefault();if(transition||lockQuiz||routeOverview||expeditionRide||rainJourney)return;lookFreeUntil=elapsed+8;let factor=Math.exp(e.deltaY*.0012);if(buildMode)zoomWorkshop(factor);else if(intro.active)introZoom=clamp(introZoom*factor,.78,1.55);else camDistance=clamp(camDistance*factor,7.6,17.0)},{passive:false});
+ addEventListener('keydown',e=>{if(lockQuiz){if(e.key==='Escape')closeLockQuiz(false);else if(/^[1-4]$/.test(e.key))answerLockQuiz(Number(e.key)-1);e.preventDefault();return}if(routeOverview){if(e.key==='Escape'||e.key.toLowerCase()==='v')toggleRouteOverview(false);e.preventDefault();return}if(buildMode&&e.key==='Escape'){e.preventDefault();closeWorkshop();return}if(buildMode&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','+','=','-','0'].includes(e.key)){e.preventDefault();if(e.key==='0')resetWorkshopView();else if(e.key==='+'||e.key==='=')zoomWorkshop(.87);else if(e.key==='-')zoomWorkshop(1.15);else orbitWorkshop(e.key==='ArrowLeft'?20:e.key==='ArrowRight'?-20:0,e.key==='ArrowUp'?-15:e.key==='ArrowDown'?15:0);return}if(intro.active){if(e.key==='Escape'){e.preventDefault();finishIntro()}return}if(['ArrowUp','ArrowDown','ArrowRight','ArrowLeft','w','a','s','d','W','A','S','D'].includes(e.key)){e.preventDefault();keys.add(e.key.length===1?e.key.toLowerCase():e.key)}else if((e.code==='KeyE'||e.key==='Enter')&&!e.repeat){e.preventDefault();interact()}else if(e.key.toLowerCase()==='f'&&!e.repeat){$('full').click()}});
  addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));addEventListener('blur',()=>{keys.clear();stopJoy();pointers.clear();if(foldDrag){foldAmount=foldDrag.from;foldDrag=null}});
- $('interact').onclick=interact;$('home').onclick=resetJourney;$('replay').onclick=resetJourney;$('introSkip').onclick=finishIntro;$('view').onclick=()=>toggleRouteOverview();
+ $('workshopReset').onclick=()=>resetWorkshopView();$('interact').onclick=interact;$('home').onclick=resetJourney;$('replay').onclick=resetJourney;$('introSkip').onclick=finishIntro;$('view').onclick=()=>toggleRouteOverview();
  $('quality').onclick=()=>{quality=quality==='auto'?'light':quality==='light'?'high':'auto';renderScale=quality==='light'?.82:1;slowWindows=fastWindows=0;setSize();$('quality').title='איכות '+({auto:'אוטומטית',light:'קלה',high:'גבוהה'}[quality]);showNotice(({auto:'איכות אוטומטית',light:'מצב קל · למחשבים חלשים',high:'איכות גבוהה'}[quality]))};
  $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){showNotice('מסך מלא אינו זמין בדפדפן זה')}};
  addEventListener('resize',setSize);document.addEventListener('visibilitychange',()=>{last=lastMeasure=0});
@@ -1401,7 +1411,7 @@ const WORLDS=[
 /* V17: playable geometry engineering field, with real pick/place, constructions, bridges and walkable progression. */
 const benchY=1.18;
 let journeyIndex=0,journeyStart=0,journeyEnd=0,journeyReady=false,buildMode=false,buildFocus=0,worldPress=null,selectedPart=null,partFlight=null,journeyComplete=false,lastJourneyMessage='',journeyTimer=0,dragWorld=null;
-const partSeed=250725,fieldStations=[],fieldBridges=[],fieldPaths=[],pointerRay=new THREE.Raycaster(),fieldMouse=new THREE.Vector2();
+const answerOrderSeed=Math.floor(Math.random()*4294967296)>>>0,fieldStations=[],fieldBridges=[],fieldPaths=[],pointerRay=new THREE.Raycaster(),fieldMouse=new THREE.Vector2();
 const fieldGold=()=>material('fieldGold',0xcba15f,.48,.30),fieldIvory=()=>material('fieldIvory',0xf7fcff,.58,.10),fieldStone=()=>material('fieldStone',0x94adc4,.60,.12);
 const L=(x,z,y=benchY)=>vec(x,y,z);let clarityGold=null;
 const clamp01=n=>clamp(n,0,1);
@@ -1448,12 +1458,22 @@ function nodeField(st,p,label,dx=0,dz=0){
 function dottedField(parent,a,b,mat,r=.038,n=14){let p=L(...a),q=L(...b);for(let i=0;i<n;i++)if(i%2===0)lineField(parent,p.clone().lerp(q,i/n),p.clone().lerp(q,(i+1)/n),mat,r)}
 function angleField(parent,a,b,c,mat=fieldGold(),radius=.36,y=benchY+.023){
  let u=Math.atan2(b[1]-a[1],b[0]-a[0]),v=Math.atan2(c[1]-a[1],c[0]-a[0]),d=Math.atan2(Math.sin(v-u),Math.cos(v-u)),pts=[];
- for(let i=0;i<=18;i++){let t=u+d*i/18;pts.push(vec(a[0]+radius*Math.cos(t),y,a[1]+radius*Math.sin(t)))}
- return lineTube(parent,mat,pts,.047)
+ for(let i=0;i<=24;i++){let t=u+d*i/24;pts.push(vec(a[0]+radius*Math.cos(t),y,a[1]+radius*Math.sin(t)))}
+ return mesh(parent,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,.040,10,false),mat)
 }
+let rightAngleInk;
 function rightField(parent,a,b,c,r=.24){
- let u=vec(b[0]-a[0],0,b[1]-a[1]).normalize().multiplyScalar(r),v=vec(c[0]-a[0],0,c[1]-a[1]).normalize().multiplyScalar(r),o=L(a[0],a[1],benchY+.14);
- const m=new THREE.MeshBasicMaterial({color:0x125b80,toneMapped:false});lineField(parent,o.clone().add(u),o.clone().add(u).add(v),m,.052);lineField(parent,o.clone().add(u).add(v),o.clone().add(v),m,.052)
+ if(!rightAngleInk){
+  const cv=makeCanvas(256,256),ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,256,256);ctx.strokeStyle='#125b80';ctx.lineWidth=21;ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(220,220);ctx.lineTo(220,36);ctx.lineTo(36,36);ctx.stroke();
+  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+  rightAngleInk=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
+ }
+ const u=vec(b[0]-a[0],0,b[1]-a[1]).normalize(),v=vec(c[0]-a[0],0,c[1]-a[1]).normalize(),o=L(a[0],a[1],benchY+.16);
+ const pad=r*36/184,lo=-pad,hi=r+pad,pts=[[lo,lo],[hi,lo],[hi,hi],[lo,hi]].map(([x,y])=>o.clone().addScaledVector(u,x).addScaledVector(v,y));
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pts.flatMap(p=>[p.x,p.y,p.z]),3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));geo.setIndex([0,1,2,0,2,3]);geo.computeVertexNormals();
+ return mesh(parent,geo,rightAngleInk);
 }
 function circleFlat(parent,x,z,r,mat,t=.035,y=benchY+.06){let a=torus(parent,mat,x,y,z,r,t,52);a.rotation.x=Math.PI/2;return a}
 function hitPad(parent,w,d,x,z,y,action){
@@ -1487,9 +1507,9 @@ function worldBench(st){
  let lever=new THREE.Group();r.add(lever);lever.position.set(-3.90,benchY+.06,1.39);
  royalRounded(lever,royalPearl(),0,.07,0,.82,.18,.84,.08);royalRounded(lever,royalOpal(q.color),0,.18,0,.56,.075,.61,.034);
  let swing=new THREE.Group();lever.add(swing);swing.position.set(0,.13,0);cyl(swing,fieldGold(),0,.26,0,.075,.09,.53,12);
- ell(swing,glowMat(0xc3ebff),0,.57,0,.20,.20,.20);st.leverSwing=swing;
- mesh(swing,new THREE.OctahedronGeometry(.22),glowMat(0xa6e7ff),0,.65,0,.75,1.2,.75);hitPad(lever,1.02,1.08,0,0,.26,{kind:'lever',station:st.index});
- st.lever=lever;lever.visible=false;
+ ell(swing,glowMat(0xc3ebff),0,.57,0,.24,.24,.24);st.leverSwing=swing;
+ mesh(swing,new THREE.OctahedronGeometry(.24),glowMat(0x35cce9),0,.65,0,.85,1.28,.85);hitPad(lever,1.02,1.08,0,0,.26,{kind:'lever',station:st.index});
+ st.lever=lever;lever.userData.action={kind:'lever',station:st.index};lever.visible=false;
  // The socket is a tangible luminous collar that relocates to the current missing part.
  st.socket=new THREE.Group();r.add(st.socket);st.socketRing=circleFlat(st.socket,0,0,.36,glowMat(0x00a7c8),.035,benchY+.13);
  let socketInner=circleFlat(st.socket,0,0,.23,glowMat(q.color),.017,benchY+.12); st.socketInner=socketInner;
@@ -1506,24 +1526,33 @@ function preMarker(st,p,text='געו'){
  const g=new THREE.Group();st.root.add(g);g.position.set(p[0],0,p[1]);st.preAction=g;
  
  const diamond=mesh(g,new THREE.OctahedronGeometry(.075),glowMat(0xe4ecff),0,benchY+.37,0);st.preGem=diamond;
- makePlaque(g,[{text,size:72}],.94,.35,0,.48,benchY+.08,-Math.PI/2,{pxW:450,pxH:170});
  hitPad(g,1.4,1.25,0,.08,benchY+.2,{kind:'pre',station:st.index});
 }
 const fieldLabelOriginal=smallLabel,fieldAngleOriginal=markAngle;
 function buildSchematic(st){
  const q=st.q,g=st.geom,dim=material('fieldGhost',0x89789d,.82),gem=st.mat;
+ // Dark enamel contours maintain legibility against the luminous sky; the crystal palette differs by station.
+ const rim=material('airRim'+st.index,[0x396b93,0x78539d,0x9c683d,0x316b91,0x397b70,0x9b6739,0x485b9e,0x9b4d91,0x9a7433,0x755391][st.index],.43,.22);
  const smallLabel=(p,t,...args)=>fieldLabelOriginal(p,q.labels?.[t]??t,...args),markAngle=(p,a,b,c,t,...args)=>fieldAngleOriginal(p,a,b,c,q.labels?.[t]??t,...args);
  const U=(x,z)=>[x,z];
  if(q.kind==='truss'){
   let b=U(-2.50,.93),c=U(2.50,.93),d=U(-.70,.93),a=U(-.70,-1.47);
-  // True-scale right triangle: the two hypotenuse sections are 9 and 16, and the altitude is 12.
-  fillField(g,[a,b,c],q.color,.17);fieldBar(g,b,d,fieldGold(),.080);fieldBar(g,d,c,fieldGold(),.080);
-  dottedField(g,a,b,dim);dottedField(g,a,c,dim);rightField(g,a,b,c,.35);
-  nodeField(st,a,'A',0,-.20);nodeField(st,b,'B',-.25,.20);nodeField(st,c,'C',.25,.20);nodeField(st,d,'D',0,.28);
-  smallLabel(g,'9',-1.60,1.18,.55);smallLabel(g,'16',.95,1.18,.64);
-  let reveal=new THREE.Group();g.add(reveal);dottedField(reveal,a,d,gem);rightField(reveal,d,a,c);
-  reveal.visible=false;st.preMotion={kind:'reveal',object:reveal};preMarker(st,[-.7,-1.05],'הורדת גובה');
+  // True scale: BD:DC:AD = 9:16:12. The plane is rotated upright by layoutWorkshop.
+  const outline=material('airTriangleRim',0x396b93,.38,.28),altInk=material('airTriangleAltitude',0x168da9,.32,.22);
+  fillField(g,[a,b,c],0x73b7dc,.22);
+  for(let [p,q] of [[a,b],[a,c],[b,d],[d,c]])fieldBar(g,p,q,outline,.058,benchY+.03);
+  rightField(g,a,b,c,.32);
+  nodeField(st,a,'A',0,-.27);nodeField(st,b,'B',-.25,.22);nodeField(st,c,'C',.25,.22);nodeField(st,d,'D',0,.34);
+  smallLabel(g,'9',-1.60,1.11,.60);smallLabel(g,'16',.95,1.11,.70);
+  const reveal=new THREE.Group();g.add(reveal);reveal.visible=false;
+  const left=fillField(reveal,[a,b,d],0x6dd7da,.37,benchY+.014),right=fillField(reveal,[a,d,c],0xb6adf4,.36,benchY+.015);
+  left.visible=right.visible=false;
+  const rod=mesh(reveal,new THREE.CylinderGeometry(.067,.067,1,12),altInk,a[0],benchY+.09,a[1]);rod.rotation.x=Math.PI/2;
+  const tracer=ell(reveal,glowMat(0x7ceaff),a[0],benchY+.115,a[1],.115,.115,.115);
+  const square=new THREE.Group();reveal.add(square);rightField(square,d,a,c,.28);square.visible=false;
+  st.preMotion={kind:'lowerHeight',object:reveal,rod,tracer,square,left,right,a,d};preMarker(st,[0,.65],'הורדת גובה');
   setTarget(st,'proof',-2.55,-.85);setTarget(st,'AD',-.70,-.25,a,d);setTarget(st,'AB',-1.60,-.22,a,b);setTarget(st,'AC',.90,-.22,a,c);
+  setHeightProgress(st,0);
  }else if(q.kind==='fold'){
   let a=U(0,-1.49),b=U(-2.35,.91),c=U(2.35,.91),d=U(0,.91);
   standardTriangle(st,a,b,c);fieldBar(g,a,d,gem,.043);rightField(g,d,a,c);nodeField(st,d,'D',0,.26);
@@ -1535,21 +1564,21 @@ function buildSchematic(st){
   st.preMotion={kind:'fold',object:wing};preMarker(st,[1.6,-.25],'קיפול');
   setTarget(st,'calibrate',0,.25);setTarget(st,'angle',-.25,-1.15);
  }else if(q.kind==='twins'){
-  let a=U(0,-1.45),b=U(-2.45,-.03),c=U(2.45,-.03),d=U(0,1.37);
-  fillField(g,[a,b,c],q.color,.23);fieldBar(g,a,b);fieldBar(g,a,c);fieldBar(g,b,c);
+  let a=U(0,-1.45),b=U(-2.45,-.03),c=U(2.45,-.03),d=U(0,1.39);
+  fillField(g,[a,b,c],q.color,.23);fieldBar(g,a,b,rim);fieldBar(g,a,c,rim);fieldBar(g,b,c,rim);
   let wing=new THREE.Group();g.add(wing);wing.position.set(0,benchY+.028,-.03);
-  let bl=U(-2.45,0),cl=U(2.45,0),dl=U(0,1.40);fillField(wing,[bl,cl,dl],0xbb9ae8,.65,0);fieldBar(wing,bl,dl,gem,.045,.012);fieldBar(wing,cl,dl,gem,.045,.012);st.preMotion={kind:'flip',object:wing};
+  let bl=U(-2.45,0),cl=U(2.45,0),dl=U(0,1.42);fillField(wing,[bl,cl,dl],0xbb9ae8,.65,0);fieldBar(wing,bl,dl,gem,.045,.012);fieldBar(wing,cl,dl,gem,.045,.012);st.preMotion={kind:'flip',object:wing};
   nodeField(st,a,'A',0,-.23);nodeField(st,b,'B',-.28,0);nodeField(st,c,'C',.28,0);nodeField(st,d,'D',0,.22);
   markAngle(g,b,a,c,'3x+5°',-1.34,-.75,.44);markAngle(g,b,d,c,'5x−27°',-1.30,.69,.48);markAngle(g,c,b,a,'40°',1.49,-.58,.48);let copies=new THREE.Group();g.add(copies);markAngle(copies,c,b,d,'40°',1.49,.65,.48);copies.visible=false;st.foldCopies=copies;preMarker(st,[1.60,.92],'היפוך');
   st.angleAnswerLabel=markAngle(g,d,b,c,'?',0,.55,.44);st.angleAnswerPos=[0,.55];setTarget(st,'proof',1.1,.06);setTarget(st,'calibrate',-1.05,.03);setTarget(st,'angle',0,1.12);
  }else if(q.kind==='mirror'){
   let a=U(-2.85,-1.03),b=U(2.85,-1.03),c=U(-2.85,.98),d=U(2.85,.98),p=U(.83,-1.03),o=U(-.68,.98);
-  fieldBar(g,a,b,fieldGold(),.09);fieldBar(g,c,d,fieldGold(),.09);fieldBar(g,[1.40,-1.62],[-1.16,1.63],gem,.045);nodeField(st,a,'A',-.17,-.21);nodeField(st,b,'B',.17,-.21);nodeField(st,c,'C',-.17,.18);nodeField(st,d,'D',.17,.18);nodeField(st,p,'P',.18,-.23);nodeField(st,o,'Q',-.13,.27);
+  fieldBar(g,a,b,rim,.09);fieldBar(g,c,d,rim,.09);fieldBar(g,[1.40,-1.62],[-1.16,1.63],gem,.045);nodeField(st,a,'A',-.17,-.21);nodeField(st,b,'B',.17,-.21);nodeField(st,c,'C',-.17,.18);nodeField(st,d,'D',.17,.18);nodeField(st,p,'P',.18,-.23);nodeField(st,o,'Q',-.13,.27);
   st.angleAnswerLabel=markAngle(g,p,a,o,'2x+18°',-.38,-.50,.52);st.angleAnswerPos=[-.38,-.50];markAngle(g,o,p,c,'3x+12°',-1.76,.50,.52);
   let mirror=new THREE.Group();g.add(mirror);mirror.position.set(.83,benchY+.12,-1.03);box(mirror,fieldStone(),0,.22,0,.75,.44,.15);box(mirror,gem,0,.22,.095,.64,.36,.04);st.mirror=mirror;setTarget(st,'calibrate',1.85,.67);setTarget(st,'angle',.83,-1.03);
  }else if(q.kind==='para'){
   let a=U(-1.85,-1.28),b=U(2.9,-1.28),c=U(1.85,1.18),d=U(-2.9,1.18),o=U(0,-.05);
-  fillField(g,[a,b,c,d],q.color,.18);for(let [p,t] of [[a,b],[b,c],[c,d],[d,a]])fieldBar(g,p,t);
+  fillField(g,[a,b,c,d],q.color,.18);for(let [p,t] of [[a,b],[b,c],[c,d],[d,a]])fieldBar(g,p,t,rim,.067);
   dottedField(g,a,c,dim);dottedField(g,b,d,dim);nodeField(st,a,'A',-.2,-.24);nodeField(st,b,'B',.2,-.24);nodeField(st,c,'C',.2,.22);nodeField(st,d,'D',-.2,.22);nodeField(st,o,'O',0,.21);
   smallLabel(g,'2x+1',-1.25,-.63,1);smallLabel(g,'3x−4',1.22,.58,1);smallLabel(g,'3x−8',1.52,-.65,1);
   setTarget(st,'proof',0,-.05);setTarget(st,'AC',-.72,-.50,a,c);setTarget(st,'BD',.98,-.55,b,d);
@@ -1561,7 +1590,8 @@ function buildSchematic(st){
    let moving=[];for(let [start,end,label] of [[b,d,'D'],[c,e,'E']]){
     let collar=new THREE.Group();g.add(collar);cyl(collar,gem,0,benchY+.05,0,.16,.20,.12,16);smallLabel(collar,label,0,.25,.45);
     let from=vec(start[0],0,start[1]),to=vec(end[0],0,end[1]);collar.position.copy(from);moving.push({collar,from,to})
-   }st.preMotion={kind:'slide',moving};preMarker(st,[0,.66],'הזזה');setTarget(st,'calibrate',0,-.65);setTarget(st,'DE',0,d[1],d,e)
+   }const link=airRod(g,gem,.062);st.preMotion={kind:'slide',moving,link};
+ setAirRod(link,L(b[0],b[1],benchY+.11),L(c[0],c[1],benchY+.11));link.visible=false;preMarker(st,[0,.66],'הזזה');setTarget(st,'calibrate',0,-.65);setTarget(st,'DE',0,d[1],d,e)
   }else{
    nodeField(st,d,'D',-.23,-.05);nodeField(st,e,'E',.23,-.05);smallLabel(g,'6',-1.11,-.77,.55);smallLabel(g,'4',-2.32,.68,.55);smallLabel(g,'20',0,1.43,.60);
    let lens=new THREE.Group();g.add(lens);lens.position.set(0,benchY+.09,-.1);let disk=cyl(lens,new THREE.MeshStandardMaterial({color:0xa4dcff,transparent:true,opacity:.30,roughness:.2,metalness:.08}),0,.02,0,.49,.49,.08,36);circleFlat(lens,0,0,.51,fieldGold(),.045,.08);let shape=new THREE.Group();g.add(shape);shape.position.set(0,0,a[1]);let rel=p=>[p[0],p[1]-a[1]];for(let [p1,p2] of [[a,d],[d,e],[e,a]])fieldBar(shape,rel(p1),rel(p2),gem,.035);shape.visible=false;
@@ -1574,39 +1604,35 @@ function buildSchematic(st){
   smallLabel(g,'16',1.22,-.27,.66);smallLabel(g,'12',.43,.63,.64);setTarget(st,'side',-1.3,-.74,a,b);setTarget(st,'area',.02,.03)
  }else if(q.kind==='trap'){
   let a=U(-2.94,1.16),b=U(2.94,1.16),c=U(1.21,-1.4),d=U(-1.21,-1.4),e=U(-1.21,1.16),f=U(1.21,1.16);
-  fillField(g,[a,b,c,d],q.color,.13);for(let [p,t] of [[a,b],[b,c],[c,d],[d,a]])fieldBar(g,p,t);
+  fillField(g,[a,b,c,d],q.color,.13);for(let [p,t] of [[a,b],[b,c],[c,d],[d,a]])fieldBar(g,p,t,rim,.067);
   nodeField(st,a,'A',-.17,.21);nodeField(st,b,'B',.17,.21);nodeField(st,c,'C',.10,-.21);nodeField(st,d,'D',-.10,-.21);
   smallLabel(g,'24',0,1.40,.64);smallLabel(g,'10',0,-1.6,.62);smallLabel(g,'25',-2.45,-.22,.62);smallLabel(g,'25',2.45,-.22,.62);
-  let reveal=new THREE.Group();g.add(reveal);dottedField(reveal,d,e,gem);dottedField(reveal,c,f,gem);rightField(reveal,e,d,b);rightField(reveal,f,c,a);reveal.visible=false;
-  st.preMotion={kind:'reveal',object:reveal};preMarker(st,[0,-.74],'גבהים');setTarget(st,'height',-1.21,-.05,d,e);setTarget(st,'area',0,.10);
+  let reveal=new THREE.Group();g.add(reveal);reveal.visible=false;
+  let rods=[[d,e],[c,f]].map(([a,b])=>({a,b,rod:airRod(reveal,gem,.068),tip:ell(reveal,glowMat(0xffe6a8),a[0],benchY+.13,a[1],.09,.09,.09)}));
+  const squares=new THREE.Group();reveal.add(squares);rightField(squares,e,d,b);rightField(squares,f,c,a);squares.visible=false;
+  const center=fillField(reveal,[d,c,f,e],0x8ed5dd,.35,benchY+.014);center.visible=false;
+  st.preMotion={kind:'lowerPair',object:reveal,rods,squares,center};preMarker(st,[0,-.74],'גבהים');setTarget(st,'height',-1.21,-.05,d,e);setTarget(st,'area',0,.10);
  }else {
   // Final rectangular frame: the equal diagonals of the parallelogram prove it is a rectangle.
   const a=U(-2.40,1.12),b=U(2.40,1.12),c=U(2.40,-1.65),d=U(-2.40,-1.65),o=U(0,-.265);
-  fillField(g,[a,b,c,d],q.color,.20);for(let [p,t] of [[a,b],[b,c],[c,d],[d,a]])fieldBar(g,p,t,fieldGold(),.065);
+  fillField(g,[a,b,c,d],q.color,.20);for(let [p,t] of [[a,b],[b,c],[c,d],[d,a]])fieldBar(g,p,t,rim,.065);
   dottedField(g,a,c,dim);fieldBar(g,b,d,gem,.045);nodeField(st,a,'A',-.18,.19);nodeField(st,b,'B',.19,.19);nodeField(st,c,'C',.19,-.17);nodeField(st,d,'D',-.19,-.17);nodeField(st,o,'O',0,.24);
   markAngle(g,a,b,c,'30°',-1.38,.69,.54);smallLabel(g,'20',1.25,-1.01,.69);smallLabel(g,'20',-1.26,-1.02,.69);
   st.angleAnswerLabel=markAngle(g,o,a,b,'?',.02,.55,.48);st.angleAnswerPos=[.02,.55];setTarget(st,'right',b[0]-.22,b[1]-.22);setTarget(st,'AO',-1.2,.42,a,o);setTarget(st,'angle',0,.02);
  }
 }
 function makeOptionModel(parent,st,step,val,index){
- const part=new THREE.Group();parent.add(part);part.position.set(-3.18+index*2.12,0,2.48);part.userData.part={value:val,index,station:st.index,home:part.position.clone()};
- const tint=st.mat,gold=fieldGold(),ivory=fieldIvory(),shape=step.shape;
- box(part,ivory,0,benchY-.015,0,1.83,.055,1.38);
- if(shape==='beam'){
-  let max=Math.max(...step.options.map(Number)),length=.56+.72*(Number(val)/max);box(part,tint,0,benchY+.20,-.22,length,.19,.26);
-  for(let x of [-length/2,length/2])cyl(part,gold,x,benchY+.20,-.22,.14,.14,.12,18).rotation.z=Math.PI/2;
- }else if(shape==='gear'||shape==='angle'){
-  
-  if(shape==='gear'){mesh(part,new THREE.OctahedronGeometry(.20),tint,0,benchY+.22,-.22,1,.7,1)}
-  else {let a=Number(val)*Math.PI/180,ink=new THREE.MeshBasicMaterial({color:0x18385e,toneMapped:false}),o=vec(-.04,benchY+.27,-.22);segment(part,ink,o,o.clone().add(vec(.31,0,0)),.035);segment(part,ink,o,o.clone().add(vec(.31*Math.cos(a),0,-.31*Math.sin(a))),.035);angleField(part,[-.04,-.22],[.27,-.22],[-.04+.31*Math.cos(a),-.22-.31*Math.sin(a)],ink,.18,benchY+.28)}
- }else if(shape==='plate'){let k=.59+.40*Math.sqrt(Number(val)/Math.max(...step.options.map(Number)));box(part,tint,0,benchY+.17,-.23,k*1.25,.14,k*.59);for(let s of [-1,1])box(part,gold,s*k*.61,benchY+.24,-.23,.04,.045,k*.59)
- }else {
-  let c=mesh(part,new THREE.OctahedronGeometry(.37),tint,0,benchY+.20,-.22,1.32,.53,.96);c.rotation.y=Math.PI/4;
-  
- }
+ const part=new THREE.Group();parent.add(part);
+ part.userData.part={value:val,index,station:st.index,home:vec()};
+ const card=new THREE.Group();part.add(card);card.position.set(0,benchY+.20,.10);card.rotation.x=-.27;
+ const ivory=royalPearl(),accent=royalOpal(st.q.color);
+ royalRounded(card,ivory,0,0,-.055,1.92,.825,.14,.085);
+ royalRounded(card,accent,0,.345,.025,1.79,.070,.045,.026);
  const label=String(val)+(step.unit==='°'?'°':step.unit?' '+step.unit:'');
- makePlaque(part,[{text:label,dir:'ltr',size:116,color:'#3e2d62'}],1.68,.55,0,.40,benchY+.10,-Math.PI/2,{pxW:700,pxH:230});
- hitPad(part,1.91,1.49,0,0,benchY+.25,{kind:'part',station:st.index,index});
+ const plaque=makePlaque(card,[{text:label,dir:'ltr',size:125,color:'#263955'}],1.79,.60,0,.060,-.045,0,{pxW:900,pxH:300});
+ // The entire physical card is a tappable part; the lettering is projected in high DPI by worldInk.
+ const hit=new THREE.Mesh(new THREE.BoxGeometry(1.98,.92,.22),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ hit.position.z=.035;hit.userData.action={kind:'part',station:st.index,index};card.add(hit);part.userData.answerCard=card;
  layoutPart(st,part,index);return part
 }
 function fieldUpdateTablet(st,message=''){
@@ -1626,25 +1652,37 @@ function loadFieldStep(st){
  for(let obj of [...st.rack.children])obj.removeFromParent();
  st.options=[];selectedPart=null;
  if(st.solved||st.q.pre&&!st.preDone){st.socket.visible=false;fieldUpdateTablet(st);return}
- let step=st.q.steps[st.step];let opts=step.options.slice(),random=rng(partSeed+st.index*131+st.step*317+(st.round||0)*1259);for(let i=opts.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}st.rejected=new Set();st.options=opts.map((val,i)=>makeOptionModel(st.rack,st,step,val,i));let target=st.targets[step.target];let p=targetLocal(st,target);st.socket.position.set(p.x,0,p.z);st.socket.visible=true;fieldUpdateTablet(st)
+ let step=st.q.steps[st.step];let opts=step.options.slice(),random=rng((answerOrderSeed+st.index*131+st.step*317+(st.round||0)*1259)>>>0);for(let i=opts.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}st.rejected=new Set();st.options=opts.map((val,i)=>makeOptionModel(st.rack,st,step,val,i));let target=st.targets[step.target];let p=targetLocal(st,target);st.socket.position.set(p.x,p.y,p.z);st.socket.visible=true;fieldUpdateTablet(st)
+}
+let AIR_UNIT_ROD=null;
+function airRod(parent,mat,r=.075){AIR_UNIT_ROD=AIR_UNIT_ROD||new THREE.CylinderGeometry(1,1,1,10);let mesh=new THREE.Mesh(AIR_UNIT_ROD,mat);mesh.scale.set(r,.001,r);parent.add(mesh);return mesh}
+function setAirRod(rod,a,b){let d=b.clone().sub(a),n=d.length();rod.position.copy(a).addScaledVector(d,.5);rod.scale.y=Math.max(.001,n);if(n>.0001)rod.quaternion.setFromUnitVectors(vec(0,1,0),d.multiplyScalar(1/n))}
+function animateAirBeam(st,a,b,mat,r=.09,y=benchY+.065){let from=L(a[0],a[1],y),to=L(b[0],b[1],y),rod=airRod(st.geom,mat,r);setAirRod(rod,from,from);(st.airBeams||(st.airBeams=[])).push({from,to,rod,t:0});return rod}
+function tickAirWorkshop(st,dt){
+ if(st.airBeams?.length){for(let e of st.airBeams){e.t=Math.min(1,e.t+dt/0.66);setAirRod(e.rod,e.from,e.from.clone().lerp(e.to,smooth(e.t)))}st.airBeams=st.airBeams.filter(e=>e.t<1)}
+ if(st.airMirror){let e=st.airMirror;e.t=Math.min(1,e.t+dt/.78);e.obj.rotation.y=lerp(e.start,e.end,smooth(e.t));if(e.t>=1)st.airMirror=null}
 }
 function installFieldEffect(st,step){
  let t=st.targets[step.target],g=st.geom,q=st.q,mat=st.mat;
  // Measured pieces become parts of the physical diagram; calibrated angles rotate real mechanisms.
  if(step.shape==='beam'&&t.a&&t.b){
-  fieldBar(g,t.a,t.b,mat,.095,benchY+.055);
-  if(q.kind==='rhombus'&&step.target==='side'){let p=[[-2.67,-.04],[0,-1.45],[2.67,-.04],[0,1.35]];for(let i=1;i<4;i++)fieldBar(g,p[i],p[(i+1)%4],mat,.095,benchY+.055)}
-  if(q.kind==='trap'&&step.target==='height')fieldBar(g,[1.21,-1.4],[1.21,1.16],mat,.085,benchY+.045);
-  smallLabel(g,String(step.answer),t.x+(step.target==='AC'&&q.kind==='truss'?0:.27),t.z+.24,.82,'#446d87',benchY+.105);
+  animateAirBeam(st,t.a,t.b,mat,.095,benchY+.055);
+  if(q.kind==='rhombus'&&step.target==='side'){let p=[[-2.67,-.04],[0,-1.45],[2.67,-.04],[0,1.35]];for(let i=1;i<4;i++)animateAirBeam(st,p[i],p[(i+1)%4],mat,.095,benchY+.055)}
+  if(q.kind==='trap'&&step.target==='height')animateAirBeam(st,[1.21,-1.4],[1.21,1.16],mat,.085,benchY+.045);
+  if(st.index===0){const pos={AD:[t.x+.32,t.z],AB:[t.x-.38,t.z-.15],AC:[t.x+.38,t.z-.15]}[step.target]||[t.x+.27,t.z+.24];smallLabel(g,String(step.answer),pos[0],pos[1],.70,'#254b62',benchY+.19)}else smallLabel(g,String(step.answer),t.x+.27,t.z+.24,.82,'#446d87',benchY+.105);
  }else if(step.shape==='plate'){
   let pts=q.kind==='rhombus'?[[-2.67,-.04],[0,-1.45],[2.67,-.04],[0,1.35]]:q.kind==='trap'?[[-2.94,1.16],[2.94,1.16],[1.21,-1.4],[-1.21,-1.4]]:[[0,-1.49],[-1.63,.124],[1.63,.124]];
   fillField(g,pts,q.color,.64,benchY+.018);smallLabel(g,'S='+step.answer,t.x,t.z+.32,1.20,'#476681',benchY+.13);
  }else if(step.shape==='angle'){
   if(step.target==='angle'&&st.angleAnswerLabel){st.angleAnswerLabel.visible=false;smallLabel(g,step.answer+'°',...st.angleAnswerPos,.88,'#124c73',benchY+.16);if(q.kind==='fold'&&st.foldRightLabel){st.foldRightLabel.visible=false;smallLabel(g,step.answer+'°',.98,-.60,.88,'#124c73',benchY+.16)}}else smallLabel(g,step.answer+'°',t.x+.47,t.z-.05,.83,'#124c73',benchY+.15);
-  if(st.mirror){st.mirror.rotation.y=step.answer*Math.PI/180;fieldBar(g,[.83,-1.03],[3.05,.9],glowMat(0xffedab),.025,benchY+.25)}
+  if(st.mirror){st.airMirror={obj:st.mirror,start:st.mirror.rotation.y,end:step.answer*Math.PI/180,t:0};}
   if(q.kind==='crown'&&step.target==='right')rightField(g,[2.40,1.12],[-2.40,1.12],[2.40,-1.65])
  }else {
-  smallLabel(g,step.shape==='seal'?String(step.answer):step.short+'='+step.answer,step.shape==='gear'?2.1:t.x,step.shape==='gear'?-1.32:t.z+.36,step.shape==='seal'?(step.answer.length>8?1.95:1.35):.90,'#6d4c88',benchY+.13)
+  if(q.kind==='para'&&step.target==='proof'){
+   const o=[0,-.05];for(let [a,col] of [[[-1.85,-1.28],0x4bb8b5],[[1.85,1.18],0x4bb8b5],[[2.9,-1.28],0xe0b76d],[[-2.9,1.18],0xe0b76d]])animateAirBeam(st,a,o,material('airHalf'+col,col,.36,.12),.045,benchY+.12);
+  }
+  if(st.index===0&&step.target==='proof')smallLabel(g,String(step.answer),1.78,-1.08,2.32,'#6d4c88',benchY+.15);
+  else smallLabel(g,step.shape==='seal'?String(step.answer):step.short+'='+step.answer,step.shape==='gear'?2.1:t.x,step.shape==='gear'?-1.32:t.z+.36,step.shape==='seal'?(step.answer.length>8?1.95:1.35):.90,'#6d4c88',benchY+.13)
  }
 }
 function createWorkshop(c,index){
@@ -1656,6 +1694,7 @@ function createWorkshop(c,index){
  const gem=mesh(beacon,new THREE.OctahedronGeometry(.28),glowMat(q.color),0,3.38,0,.83,1.3,.83);st.beaconGem=gem;
  const sign=makePlaque(beacon,[{text:q.name,size:120},{text:'ענן '+(index+1),size:78}],2.55,.78,0,0,2.7,0,{pxW:900,pxH:330});sign.m.position.z=.16;
  if(q.pre){st.preHome=st.preAction.position.clone();st.preAction.visible=true;const m=st.preMotion;if(m?.object)m.object.userData.action={kind:'pre',station:index};if(m?.moving)for(let v of m.moving)v.collar.userData.action={kind:'pre',station:index}}
+ layoutWorkshop(st,false);
  return st
 }
 function craftBridge(index){
@@ -1683,13 +1722,16 @@ function craftBridge(index){
  root.visible=false;const br={root,pieces,a,b,delta,length,rise,half:1.10,unlocked:false,progress:0,style:bridgeStyle};fieldBridges.push(br);return br
 }
 function pathGem(root,pos,col,size=.12){let g=mesh(root,new THREE.OctahedronGeometry(size),glowMat(col),pos.x,pos.y,pos.z);g.userData.y=pos.y;return g}
+const waterTrailGeo=new THREE.LatheGeometry([new THREE.Vector2(0,-.13),new THREE.Vector2(.08,-.12),new THREE.Vector2(.13,-.075),new THREE.Vector2(.14,-.01),new THREE.Vector2(.10,.08),new THREE.Vector2(.055,.17),new THREE.Vector2(0,.25)],12);
+const waterTrailMat=new THREE.MeshStandardMaterial({color:0x39c9ed,emissive:0x0b8fb9,emissiveIntensity:.37,roughness:.28,metalness:.08});
+function trailDrop(root,p,k=1){const g=mesh(root,waterTrailGeo,waterTrailMat,p.x,p.y,p.z,k,k,k);g.userData.y=p.y;return g}
 function makeFieldPaths(){
  for(let i=0;i<ISLANDS.length;i++){
   let c=ISLANDS[i],gr=new THREE.Group();scene.add(gr);let side=stationOffsets[i][0]<0?1:-1;
   let target=fieldBridges[i]?.a||vec(c.x+3.1,c.y+.11,c.z-6.7),start=fieldStations[i].quest.rewardRoot.position.clone();
   let route=[start,vec(c.x,c.y,c.z),target],gems=[];
-  for(let k=1;k<route.length;k++){let a=route[k-1],b=route[k],n=Math.max(1,Math.ceil(a.distanceTo(b)/1.5));for(let j=1;j<=n;j++){let p=a.clone().lerp(b,j/n);p.y=floorAt(p.x,p.z,c)+.24;gems.push(pathGem(gr,p,0xffd28a,.095))}}
-  let destination=new THREE.Group();gr.add(destination);destination.position.set(target.x,target.y+.04,target.z);mesh(destination,new THREE.OctahedronGeometry(.25),glowMat(0xffd88a),0,.35,0,.75,1.5,.75);
+  for(let k=1;k<route.length;k++){let a=route[k-1],b=route[k],n=Math.max(1,Math.ceil(a.distanceTo(b)/1.35));for(let j=1;j<=n;j++){let p=a.clone().lerp(b,j/n);p.y=floorAt(p.x,p.z,c)+.24;gems.push(trailDrop(gr,p,1.25))}}
+  let destination=new THREE.Group();gr.add(destination);destination.position.set(target.x,target.y+.04,target.z);trailDrop(destination,vec(0,.42,0),2.05);
   gr.visible=false;fieldPaths.push({root:gr,gems})
  }
 }
@@ -1729,12 +1771,12 @@ function setupJourney(){
  refreshJourneyHUD();refreshExpeditionHUD();
 }
 function finishJourneyIntro(){
- if(!journeyReady)return;$('journeyHUD').hidden=false;if(!journeyStart)journeyStart=Date.now();refreshJourneyHUD();journeyMsg('מצאו את המפתח');refreshExpeditionHUD();
+ if(!journeyReady)return;$('journeyHUD').hidden=false;if(!journeyStart)journeyStart=Date.now();refreshJourneyHUD();journeyMsg('');refreshExpeditionHUD();
 }
 function beginWorkshop(){
  if(intro.active||transition||journeyComplete)return;let st=currentStation();if(!st||st.built||!st.quest.unlocked||st.quest.opening>=0)return;
  if(!nearStation(st)){journeyMsg('התקרבו למתקן בעזרת הג׳ויסטיק או החיצים');return}
- buildMode=true;layoutWorkshop(st,aspect<.85);setSize();stopJoy();keys.clear();player.vx=player.vz=0;document.body.classList.add('workshop-focus');$('journeyExit').hidden=false;
+ buildMode=true;actor.visible=false;shadow.visible=false;resetWorkshopView(true);layoutWorkshop(st,aspect<.85);setSize();stopJoy();keys.clear();player.vx=player.vz=0;document.body.classList.add('workshop-focus');$('journeyExit').hidden=false;
  selectedPart=null;st.feedbackUntil=0;st.dataStart=elapsed;st.dataInkKey=null;fieldUpdateTablet(st);journeyMsg(st.solved?'משכו בידית הזהב כדי לבנות את המעבר':st.q.pre&&!st.preDone?'לחצו על המנגנון':'בחרו רכיב');
 }
 function clearSelected(){
@@ -1743,7 +1785,7 @@ function clearSelected(){
 }
 function closeWorkshop(force=false){
  if(partFlight&&!force)return;
- hideCloudHint();clearSelected();const st=currentStation();if(st)layoutWorkshop(st,false);buildMode=false;setSize();stopJoy();keys.clear();document.body.classList.remove('workshop-focus');$('journeyExit').hidden=true;worldPress=null;dragWorld=null;
+ hideCloudHint();clearSelected();const st=currentStation();if(st)layoutWorkshop(st,false);buildMode=false;actor.visible=true;resetWorkshopView(true);setSize();stopJoy();keys.clear();document.body.classList.remove('workshop-focus');$('journeyExit').hidden=true;worldPress=null;dragWorld=null;
 }
 function hintWorkshop(st){
  st.hints++;let text=st.q.pre&&!st.preDone?st.q.pre:st.q.steps[st.step]?.hint||st.q.explain;showCloudHint(text,12);
@@ -1755,7 +1797,7 @@ function selectPart(st,index){
  if(!buildMode||partFlight||st.solved||st.q.pre&&!st.preDone)return;
  let g=st.options[index];if(!g||st.rejected?.has(index))return;
  if(selectedPart?.group===g){clearSelected();journeyMsg('בחרו רכיב אחר');return}
- clearSelected();selectedPart={group:g,index,value:g.userData.part.value};g.position.y=.24;scalePart(g,1.07);journeyMsg('געו בתושבת')
+ clearSelected();selectedPart={group:g,index,value:g.userData.part.value};g.position.y=g.userData.part.home.y+.09;scalePart(g,1.07);journeyMsg('געו בתושבת')
 }
 function placePart(st){
  if(!selectedPart||partFlight||st.solved||!buildMode)return;
@@ -1780,13 +1822,22 @@ function pullBuildLever(st){
  if(!st.solved||st.built||!buildMode)return;st.built=true;st.leverT=0;fieldUpdateTablet(st);
  refreshJourneyHUD();st.releaseAt=elapsed+.72;journeyMsg('המתקן הושלם · טיפת המים מתגבשת!');
 }
+function setHeightProgress(st,t){
+ const m=st.preMotion;if(m?.kind!=='lowerHeight')return;
+ const e=smooth(t/.92),z=lerp(m.a[1],m.d[1],e),length=Math.max(.001,z-m.a[1]);
+ m.object.visible=t>0;m.rod.scale.y=length;m.rod.position.z=m.a[1]+length*.5;
+ m.tracer.position.z=z;m.tracer.visible=t>0&&t<.94;m.square.visible=t>=.90;
+ m.left.visible=m.right.visible=t>.8;
+ let alpha=smooth((t-.8)/.2);m.left.material.opacity=.37*alpha;m.right.material.opacity=.36*alpha;
+}
 function tickFieldPre(st,dt){
- if(st.preT<0)return;st.preT+=dt;let t=clamp01(st.preT/1.85),m=st.preMotion,eps=Math.sin(Math.PI*t);
+ if(st.preT<0)return;st.preT+=dt;let t=clamp01(st.preT/1.85),m=st.preMotion,eps=smooth(t/.39)*(1-smooth((t-.61)/.39));
  if(m?.kind==='fold')m.object.rotation.z=-Math.PI*eps;
  else if(m?.kind==='flip')m.object.rotation.x=-Math.PI*eps;
- else if(m?.kind==='slide'){m.moving.forEach(p=>p.collar.position.lerpVectors(p.from,p.to,smooth(t)))}
+ else if(m?.kind==='slide'){m.moving.forEach(p=>p.collar.position.lerpVectors(p.from,p.to,smooth(t)));if(m.link){let a=m.moving[0].collar.position,b=m.moving[1].collar.position;m.link.visible=true;setAirRod(m.link,L(a.x,a.z,benchY+.11),L(b.x,b.z,benchY+.11))}}
  else if(m?.kind==='lens'){m.object.scale.setScalar(1+eps*.85);m.shape.visible=true;m.shape.scale.x=m.shape.scale.z=1+(1/.6-1)*eps}
- else if(m?.kind==='reveal')m.object.visible=t>.35;
+ else if(m?.kind==='reveal')m.object.visible=t>.35;else if(m?.kind==='lowerHeight')setHeightProgress(st,t);
+ else if(m?.kind==='lowerPair'){m.object.visible=t>0;m.rods.forEach((r,i)=>{const u=smooth((t-i*.13)/.76),a=L(r.a[0],r.a[1],benchY+.10),b=L(r.b[0],lerp(r.a[1],r.b[1],u),benchY+.10);setAirRod(r.rod,a,b);r.rod.visible=u>0;r.tip.position.copy(b);r.tip.visible=u>0&&u<.98});m.squares.visible=t>.90;m.center.visible=t>.85}
  if(t>=1){if(st.foldCopies)st.foldCopies.visible=true;if(m?.kind==='fold')m.object.rotation.z=0;if(m?.kind==='flip')m.object.rotation.x=0;if(m?.kind==='lens')m.object.scale.setScalar(1);st.preT=-1;st.preDone=true;st.preAction.visible=false;loadFieldStep(st);journeyMsg('בחרו רכיב')}
 }
 function tickPartFlight(dt){
@@ -1807,11 +1858,11 @@ function fieldSurface(x,z){
 }
 function fieldReached(i){
  if(i===journeyIndex)return;if(pendingCrossing===journeyIndex&&i===journeyIndex+1)pendingCrossing=null;journeyIndex=i;buildMode=false;clearSelected();const st=currentStation();camYaw=Math.atan2(player.x-st.root.position.x,player.z-st.root.position.z);camPitch=.24;wide=false;camDistance=10.2;
- journeyMsg('הגעתם לענן '+(i+1)+' · מצאו את '+questNames[i]);refreshJourneyHUD();refreshExpeditionHUD();
+ journeyMsg('');refreshJourneyHUD();refreshExpeditionHUD();
 }
 function syncTabletBacking(st){
  const m=st.tablet.m,b=st.tabletBacking; if(!b)return;
- b.rotation.copy(m.rotation);b.scale.set(1,m.scale.y,1);
+ b.rotation.copy(m.rotation);b.scale.set(m.scale.x,m.scale.y,1);
  const n=vec(0,0,1).applyEuler(m.rotation);
  b.position.copy(m.position).addScaledVector(n,-.074);
  if(st.tabletMount){st.tabletMount.position.z=m.position.z+2.90;st.tabletMount.scale.y=Math.max(1,m.position.y/2.35)}
@@ -1819,22 +1870,45 @@ function syncTabletBacking(st){
 function scalePart(g,k=1){const p=g.userData.part?.baseScale||vec(1,1,1);g.scale.set(p.x*k,p.y*k,p.z*k)}
 function layoutPart(st,g,i){
  let p=st.portrait;
- const home=p?vec(i%2===0?-2.10:2.10,0,i<2?2.91:4.78):vec(-3.18+i*2.12,0,2.48);
- g.userData.part.home=home;g.userData.part.baseScale=p?vec(1.47,1,1.23):vec(1,1,1);
+ const home=vec(i%2===0?-1.61:1.61,i<2?.19:-.87,i<2?1.78:2.32);
+ g.userData.part.home=home;g.userData.part.baseScale=vec(1.48,1.06,1);
  g.position.copy(home);scalePart(g,1)
 }
-function targetLocal(st,t){return vec(t.x*st.geom.scale.x,0,t.z*st.geom.scale.z+st.geom.position.z)}
+function targetLocal(st,t){
+ const p=L(t.x,t.z,benchY+.10).multiply(st.geom.scale).applyEuler(st.geom.rotation).add(st.geom.position);p.y-=benchY+.20;return p
+}
+// The geometry remains mathematically planar while its rods, facets and animated hinges occupy 3D space.
+const AIR_VIEWS=[
+ {tilt:.40,y:3.05,scale:1.10,eye:.43,x:.055,tablet:5.82},
+ {tilt:.37,y:3.12,scale:1.13,eye:.46,x:-.08,tablet:6.00},
+ {tilt:.43,y:3.14,scale:1.12,eye:.43,x:.10,tablet:6.05},
+ {tilt:.36,y:3.10,scale:1.12,eye:.49,x:-.08,tablet:5.96},
+ {tilt:.40,y:3.12,scale:1.10,eye:.44,x:.08,tablet:5.99},
+ {tilt:.39,y:3.18,scale:1.10,eye:.43,x:-.06,tablet:6.04},
+ {tilt:.41,y:3.15,scale:1.10,eye:.45,x:.06,tablet:6.06},
+ {tilt:.43,y:3.22,scale:1.10,eye:.43,x:-.07,tablet:6.15},
+ {tilt:.39,y:3.24,scale:1.08,eye:.46,x:.07,tablet:6.16},
+ {tilt:.42,y:3.18,scale:1.12,eye:.43,x:0,tablet:6.10}
+];
 function layoutWorkshop(st,portrait){
  if(!st||st.portrait===portrait)return;st.portrait=portrait;st.fit=null;
- st.base.scale.z=portrait?1.64:1;
+ st.base.scale.set(portrait?.65:.95,.24,portrait?.49:.25);st.base.position.set(0,benchY*(1-.24),portrait?2.14:1.92);
  st.geom.scale.set(portrait?1.26:1,1,portrait?1.26:1);
  st.tablet.m.position.set(0,portrait?2.88:2.35,portrait?-3.78:-2.9);
  st.tablet.m.rotation.x=portrait?-1.04:-.86;st.tablet.m.scale.y=portrait?1.40:1;
+ {
+  const v=AIR_VIEWS[st.index],tilt=Math.PI*v.tilt,k=v.scale*(portrait?1.32:1.23);
+  st.geom.rotation.x=tilt;st.geom.position.set(0,v.y+.87-benchY*Math.cos(tilt),-.63-benchY*Math.sin(tilt));
+  st.geom.scale.set(k,1,k);
+  st.tablet.m.position.set(0,v.tablet+1.82+(portrait?.20:0),-2.03);
+  st.tablet.m.rotation.x=-.13;st.tablet.m.scale.set(portrait?.89:.92,portrait?.78:.72,1);
+  st.tabletMount.visible=false;
+ }
  syncTabletBacking(st);
- st.book.position.z=portrait?1.75:1.39;st.lever.position.z=portrait?1.75:1.39;
+ st.book.position.set(portrait?2.86:4.0,benchY+.04,.47);st.lever.position.set(0,benchY-.20,2.28);st.lever.scale.setScalar(1.55);
  if(st.preAction&&st.preHome)st.preAction.position.set(st.preHome.x*st.geom.scale.x,0,st.preHome.z*st.geom.scale.z+.02);
  for(let i=0;i<st.options.length;i++)if(st.options[i]?.parent&&st.options[i]!==selectedPart?.group)layoutPart(st,st.options[i],i);
- if(st.socket.visible){let t=st.targets[st.q.steps[st.step].target],p=targetLocal(st,t);st.socket.position.set(p.x,0,p.z)}
+ if(st.socket.visible){let t=st.targets[st.q.steps[st.step].target],p=targetLocal(st,t);st.socket.position.set(p.x,p.y,p.z)}
 }
 function onWorkshopResize(){
  if(journeyReady&&buildMode){let st=currentStation();if(st){
@@ -1848,11 +1922,16 @@ function plaqueCorners(m){
 }
 function calculateFit(st){
  const portrait=!!st.portrait,fov=aspect<.85?65:52,cam=new THREE.PerspectiveCamera(fov,aspect,.1,480);
- const root=st.root.position,depth=portrait?5.82:3.56;
+ const root=st.root.position,depth=3.54*st.base.scale.z,half=4.58*st.base.scale.x;
  const points=plaqueCorners(st.tablet.m);
- for(let x of [-4.61,4.61])for(let z of [-depth,depth])for(let y of [.12,1.42])points.push(root.clone().add(vec(x,y,z)));
- const baseTarget=root.clone().add(vec(0,1.35,portrait?.28:0)),dir=vec(0,portrait?.925:.865,portrait?.38:.50).normalize();
- const tan=Math.tan(fov*Math.PI/360),reserve=Math.min(.50,2*(height<460?94:portrait?162:122)/Math.max(1,height)),low=-.91+reserve,high=.84,center=(low+high)/2;
+ for(let x of [-3.18,3.18])for(let y of [.00,2.15])for(let z of [1.78,2.32])points.push(root.clone().add(vec(x,y,z)));
+ points.push(root.clone().add(vec(st.book.position.x,1.85,.47)));for(let x of [-.83,.83])for(let y of [.3,2.45])points.push(root.clone().add(vec(x,y,2.28)));
+ const v=AIR_VIEWS[st.index];st.geom.updateWorldMatrix(true,true);
+ for(let x of [-3.12,3.12])for(let z of [-2.01,1.87])points.push(st.geom.localToWorld(L(x,z,benchY+.20)));
+ // The hinged wings temporarily swing towards the camera. Include these extents in the framing.
+ if(st.index===1||st.index===2)for(let x of [-2.5,2.5])for(let d of [0,1.95])points.push(st.geom.localToWorld(L(x,.12,benchY+d)));
+ const baseTarget=root.clone().add(vec(0,v.y+.35,portrait?.10:0)),dir=vec(0,portrait?.205:.165,1).normalize();
+ const tan=Math.tan(fov*Math.PI/360),reserve=Math.min(.50,2*(height<460?83:portrait?126:106)/Math.max(1,height)),low=-.91+reserve,high=.84,center=(low+high)/2;
  function bounds(target,d){
   cam.position.copy(target).addScaledVector(dir,d);cam.lookAt(target);cam.updateMatrixWorld(true);let minX=99,maxX=-99,minY=99,maxY=-99;
   for(let p of points){let v=p.clone().project(cam);minX=Math.min(minX,v.x);maxX=Math.max(maxX,v.x);minY=Math.min(minY,v.y);maxY=Math.max(maxY,v.y)}
@@ -1869,10 +1948,17 @@ function calculateFit(st){
  let lo=5,hi=65;for(let i=0;i<21;i++){let mid=(lo+hi)*.5;if(test(mid).ok)hi=mid;else lo=mid}
  let fit=test(hi*1.015);fit.key=width+'x'+height+'|'+portrait;return fit
 }
+const workshopView={yaw:0,pitch:0,zoom:1,liveYaw:0,livePitch:0,liveZoom:1};
+function resetWorkshopView(immediate=false){Object.assign(workshopView,{yaw:0,pitch:0,zoom:1});if(immediate){Object.assign(workshopView,{liveYaw:0,livePitch:0,liveZoom:1});pointers.clear();pinch=0;objectTap=null;dragWorld=null;worldPress=null}}
+function orbitWorkshop(dx,dy){workshopView.yaw=clamp(workshopView.yaw-dx*.006,-.53,.53);workshopView.pitch=clamp(workshopView.pitch+dy*.005,-.24,.27)}
+function zoomWorkshop(factor){workshopView.zoom=clamp(workshopView.zoom*factor,.68,1.36)}
 function cameraWorkshop(tx,ty,tz){
  if(buildFocus<.002)return[tx,ty,tz];const st=currentStation();if(!st)return[tx,ty,tz];let f=buildFocus,key=width+'x'+height+'|'+!!st.portrait;
  if(!st.fit||st.fit.key!==key)st.fit=calculateFit(st);
- camera.position.lerp(st.fit.eye,f);
+ const w=workshopView;w.liveYaw=damp(w.liveYaw,w.yaw,12,poseDt);w.livePitch=damp(w.livePitch,w.pitch,12,poseDt);w.liveZoom=damp(w.liveZoom,w.zoom,12,poseDt);
+ const off=st.fit.eye.clone().sub(st.fit.target),d=off.length()*w.liveZoom,yaw=Math.atan2(off.x,off.z)+w.liveYaw,pitch=clamp(Math.asin(off.y/off.length())+w.livePitch,.09,.85);
+ const eye=st.fit.target.clone().add(vec(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(d));
+ camera.position.lerp(eye,f);
  return[lerp(tx,st.fit.target.x,f),lerp(ty,st.fit.target.y,f),lerp(tz,st.fit.target.z,f)]
 }
 
@@ -1903,7 +1989,7 @@ function dragPartTo(e){
 function socketAtPointer(e){
  const st=currentStation();if(!st.socket.visible)return false;fieldMouse.set(e.clientX/width*2-1,1-e.clientY/height*2);camera.updateMatrixWorld();st.socket.updateMatrixWorld(true);pointerRay.setFromCamera(fieldMouse,camera);return pointerRay.intersectObject(st.socket,true).length>0;
 }
-function returnDraggedPart(){if(selectedPart){selectedPart.group.position.copy(selectedPart.group.userData.part.home);selectedPart.group.position.y=.24}}
+function returnDraggedPart(){if(selectedPart){selectedPart.group.position.copy(selectedPart.group.userData.part.home);selectedPart.group.position.y=selectedPart.group.userData.part.home.y+.09}}
 function processWorldAction(act){
  if(!act)return;const st=currentStation();if(st.index!==act.station)return;
  if(['questTake','questUnlock','questTrigger','lockQuiz','reward','board','deposit','rain','step','open'].includes(act.kind))expeditionAction(act.kind,st);
@@ -2135,11 +2221,11 @@ function makeQuestLock(st){
 function distTo(o){return Math.hypot(player.x-o.position.x,player.z-o.position.z)}
 function questTake(st){const q=st.quest;if(q.unlocked||q.got||distTo(q.source)>3.65){journeyMsg('התקרבו אל החפץ המואר');return}
  q.got=true;carriedRelic=q;actor.add(q.relic);q.relic.position.set(0,1.18,-.49);q.relic.rotation.set(0,0,.04);q.relic.scale.setScalar(.74);
- q.sourceGlow.g.visible=false;q.lockGlow.g.visible=true;journeyMsg('מצאתם את '+questNames[st.index]+'! קחו אותו לתושבת הפתיחה.');refreshExpeditionHUD()
+ q.sourceGlow.g.visible=false;q.lockGlow.g.visible=true;journeyMsg('');refreshExpeditionHUD()
 }
 function openQuestVault(st){
  let q=st.quest;if(!q.passed||q.unlocked)return;q.unlocked=true;q.opening=0;q.lockGlow.g.visible=false;q.source.visible=false;
- st.root.visible=false;st.root.position.y=cloudY(st.index)+.20;st.root.scale.setScalar(.16);st.beacon.visible=false;
+ st.root.visible=false;st.root.position.y=cloudY(st.index)+.045;st.root.scale.set(.16,.12,.16);st.beacon.visible=false;
  stopJoy();keys.clear();player.vx=player.vz=0;camYaw=0;wide=false;journeyMsg('הסדנה מתגלה…');refreshExpeditionHUD()
 }
 function questUnlock(st){let q=st.quest;if(q.inserted||!q.got||carriedRelic!==q||distTo(q.lock)>3.65){journeyMsg('הביאו את החפץ לתושבת הפתיחה');return}
@@ -2187,8 +2273,8 @@ function manageQuestObjects(dt){
    else if(st.index===8){q.relic.position.y=.30*t;q.relic.rotation.z=-.24*Math.sin(Math.PI*t)}
    if(t>=1){q.turning=-1;openQuestVault(st)}
   }
-  if(q.opening>=0){q.opening+=dt;let f=smooth(clamp01((q.opening-.22)/2.15));st.root.scale.setScalar(.16+.84*f);st.root.position.y=cloudY(st.index)+.20*(1-f);if(q.opening>=3.0){q.opening=-1;st.root.position.y=cloudY(st.index);st.root.scale.setScalar(1);journeyMsg('');}}
-  st.root.visible=near&&q.unlocked&&!st.vanished&&(q.opening<0||q.opening>.18);st.beacon.visible=false;
+  if(q.opening>=0){q.opening+=dt;let base=smooth((q.opening-.28)/1.50),rise=smooth((q.opening-.58)/1.78);st.root.scale.set(.16+.84*base,.12+.88*rise,.16+.84*base);st.root.position.y=cloudY(st.index)+.045*(1-rise);if(q.opening>=3.0){q.opening=-1;st.root.position.y=cloudY(st.index);st.root.scale.setScalar(1);journeyMsg('');}}
+  st.root.visible=near&&q.unlocked&&!st.vanished&&(q.opening<0||q.opening>.32);st.geom.visible=active&&!intro.active&&!routeOverview&&!mapTravel;st.beacon.visible=false;
   q.rewardRoot.visible=near&&active&&q.rewardReady&&!q.awarded;if(q.rewardRoot.visible){q.reward.rotation.y=elapsed*.9;q.reward.position.y=1+.13*Math.sin(elapsed*3);gentleGlow(q.rewardGlow,true,distTo(q.rewardRoot))}
  }
  if(rewardFlight){rewardFlight.t+=dt;rewardFlight.visual.position.y=2.45+rewardFlight.t*.45;rewardFlight.visual.scale.setScalar(Math.max(.01,.72*(1-rewardFlight.t/1.15)));if(rewardFlight.t>=1.15){rewardFlight.visual.removeFromParent();rewardFlight=null}}
@@ -2397,12 +2483,12 @@ function expeditionTick(dt){
   if(b.dockArrow)gentleGlow(b.dockArrow,b.dock.visible,distTo(b.dock));
   
  }
- for(let j=0;j<fieldPaths.length;j++){let p=fieldPaths[j];p.root.visible=j===i&&st.quest.awarded&&!journeyComplete&&!expeditionRide&&!rainJourney;for(let g of p.gems){g.rotation.y=elapsed*.95;g.position.y=g.userData.y+.045*Math.sin(elapsed*3+g.position.x)}}
+ for(let j=0;j<fieldPaths.length;j++){let p=fieldPaths[j];p.root.visible=j===i&&st.quest.awarded&&!journeyComplete&&!expeditionRide&&!rainJourney;if(p.root.visible)for(let k=0;k<p.gems.length;k++){let g=p.gems[k],wave=.5+.5*Math.sin(elapsed*4-k*.50);g.position.y=g.userData.y+.11*wave;g.scale.setScalar(1.08+.23*wave)}}
  if(st.preT>=0)tickFieldPre(st,dt);if(st.leverT!==undefined){st.leverT=Math.min(1,st.leverT+dt*2.2);st.leverSwing.rotation.x=-.95*smooth(st.leverT)}
  if(st.feedbackUntil&&elapsed>st.feedbackUntil){st.feedbackUntil=0;st.socketRing.material.color.set(0x00a7c8);st.socketRing.material.emissive?.set(0x00a7c8);fieldUpdateTablet(st)}
  if(st.preGem){st.preGem.rotation.y=elapsed;st.preGem.position.y=benchY+.48+.12*Math.sin(elapsed*3)}
  if(st.socket.visible){let s=1+.10*Math.sin(elapsed*4);st.socketRing.scale.setScalar(s)}
- tickPartFlight(dt);
+ tickPartFlight(dt);tickAirWorkshop(st,dt);st.base.visible=!buildMode;
  if(buildMode&&!partFlight&&st.portrait!==(aspect<.85)){if(selectedPart)clearSelected();layoutWorkshop(st,aspect<.85)}
  if(st.releaseAt&&elapsed>st.releaseAt){st.releaseAt=0;closeWorkshop(true);startConstruction(st)}
  tickConstruction(dt);updateGoalDrop();tickReservoir(dt);tickCloudFriend(dt,st);updateLives(st);syncMapControl();tickWorkshopQuestion(st);
@@ -2412,7 +2498,7 @@ function expeditionTick(dt){
  }else {useButton('',false);setNav(null)}
 }
 
-/* V26 · theorem locks, safe cinematography and world route. */
+/* V33 · theorem locks, safe cinematography and world route. */
 const RIDDLE_BANK=[
  [
   ['האלכסונים במקבילית…','חוצים זה את זה','שווים תמיד','מאונכים תמיד','חוצים את כל הזוויות','במקבילית האלכסונים חוצים זה את זה.'],
@@ -2495,7 +2581,7 @@ function showQuizQuestion(){
  const s=lockQuiz,q=s.st.quest;
  let chosen=q.quizQuestion||theoremLock(s.st.index,q.quizRound||0);q.quizQuestion=chosen;q.usedRiddles.add(chosen.id);
  s.question=chosen;s.lastId=chosen.id;s.phase='ask';s.wait=0;s.helped=false;
- const variants=[0,1,2,3],random=rng(partSeed+chosen.id*83+(q.quizRound||0)*67+42);
+ const variants=[0,1,2,3],random=rng((answerOrderSeed+chosen.id*83+(q.quizRound||0)*67+42)>>>0);
  for(let i=3;i>0;i--){let j=Math.floor(random()*(i+1));[variants[i],variants[j]]=[variants[j],variants[i]]}s.variants=variants;
  s.selected=-1;paintHolo()
 }
@@ -2549,26 +2635,42 @@ function makeRoyalSkyRoute(){
   const c=ISLANDS[i],m=new THREE.SpriteMaterial({map:routeLabelTexture(i+1,i===9?'goal':''),transparent:true,depthWrite:false,toneMapped:false});let sp=new THREE.Sprite(m);sp.position.set(c.x,c.y+5.0,c.z);sp.scale.set(2.0,2.0,1);sp.renderOrder=8;root.add(sp);sp.visible=false;labels.push(sp)
  }
  royalRoute={root,links,labels};
- // One reusable burst marks a newly unlocked invisible workshop.
- let fx=new THREE.Group();scene.add(fx);const rings=[];
- for(let j=0;j<2;j++)rings.push(circleFlat(fx,0,0,4.3,new THREE.MeshBasicMaterial({color:j===0?0xffdb91:0x91eaff,transparent:true,opacity:.8,depthWrite:false,toneMapped:false}),.045,.12+j*.11));
- let geom=new THREE.BufferGeometry(),positions=new Float32Array(72*3);geom.setAttribute('position',new THREE.BufferAttribute(positions,3));
- let sparks=new THREE.Points(geom,new THREE.PointsMaterial({color:0xffdf9e,size:.15,transparent:true,opacity:.9,depthWrite:false,sizeAttenuation:true}));sparks.frustumCulled=false;fx.add(sparks);fx.visible=false;let vapor=[];for(let i=0;i<7;i++){let sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTexture,color:0xeaf6ff,transparent:true,depthWrite:false,opacity:0,toneMapped:false}));sp.renderOrder=7;fx.add(sp);vapor.push(sp)}rings.forEach(v=>v.visible=false);vaultBurst={fx,rings,sparks,positions,vapor};
+ // A reusable, low-cost water-light assembly effect, without any cloud sprites.
+ const fx=new THREE.Group();scene.add(fx);fx.visible=false;
+ const dropCount=48,dropMat=new THREE.MeshBasicMaterial({color:0xc3f4ff,transparent:true,opacity:0,depthWrite:false,toneMapped:false});
+ const drops=new THREE.InstancedMesh(new THREE.OctahedronGeometry(1,0),dropMat,dropCount);drops.frustumCulled=false;fx.add(drops);
+ const geom=new THREE.BufferGeometry(),positions=new Float32Array(72*3);geom.setAttribute('position',new THREE.BufferAttribute(positions,3));
+ const sparks=new THREE.Points(geom,new THREE.PointsMaterial({color:0xffe4b2,size:.17,map:softAuraTexture(),transparent:true,opacity:0,depthWrite:false,sizeAttenuation:true,blending:THREE.AdditiveBlending,toneMapped:false}));sparks.frustumCulled=false;fx.add(sparks);
+ const core=new THREE.Sprite(new THREE.SpriteMaterial({map:softAuraTexture(),color:0xb6ecff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));core.renderOrder=3;fx.add(core);
+ vaultBurst={fx,drops,dummy:new THREE.Object3D(),dropCount,sparks,positions,core};
 }
-function introOverviewBlend(){return intro.active?smooth((intro.t-14.05)/2.1)*(1-smooth((intro.t-21.0)/2.45)):0}
+function introOverviewBlend(){return intro.active?smooth((intro.t-13.75)/2.0)*(1-smooth((intro.t-21.35)/2.1)):0}
 function tickRoyalRoute(dt){
  if(!royalRoute)return;let o=Math.max(routeBlend,introOverviewBlend()),i=journeyIndex,explore=!intro.active&&!buildMode&&!lockQuiz&&!rainJourney&&!journeyComplete;
- for(let {sp} of drift)sp.material.opacity=o>.1?.40:.91;
+ for(let {sp} of drift)sp.material.opacity=o>.1?.10:.91;
  for(let j=0;j<9;j++){let link=royalRoute.links[j];link.g.visible=o>.06||(explore&&j===i);link.line.material.opacity=o>.1?.88:.19;link.dots.material.opacity=o>.1?.92:.22;link.dots.scale.setScalar(1)}
  for(let j=0;j<10;j++){let label=royalRoute.labels[j];label.visible=o>.09;label.scale.setScalar(o>.09?5:1.85);label.scale.z=1;label.position.y=cloudY(j)+(o>.09?5.5:4.6)+.12*Math.sin(elapsed*2+j)}
  if(vaultBurst){
   let st=currentStation(),t=st?.quest?.opening;
   vaultBurst.fx.visible=t>=0&&!intro.active;
-  if(vaultBurst.fx.visible){let f=clamp01(t/3.0);vaultBurst.fx.position.copy(st.root.position);vaultBurst.fx.position.y=cloudY(st.index)+.02;
-    for(let j=0;j<2;j++){vaultBurst.rings[j].scale.setScalar(.12+f*(.44+j*.08));vaultBurst.rings[j].material.opacity=(1-f)*.8}
-    for(let j=0;j<vaultBurst.vapor.length;j++){let v=vaultBurst.vapor[j],a=j*6.283/7+f*.6;v.position.set(Math.cos(a)*(3.2+f*1.4),.4+f*1.7,Math.sin(a)*(2.5+f));v.scale.set(4.6,2.1,1);v.material.opacity=Math.sin(Math.PI*f)*.65;}const a=vaultBurst.positions;for(let j=0;j<72;j++){let ang=j*2.399963+f*.7,rad=(j%9)*.42+.8+f*.65,base=(j%13)*.09;
-     a[j*3]=Math.cos(ang)*rad;a[j*3+1]=.22+f*2.75+base+Math.sin(f*Math.PI)*.7;a[j*3+2]=Math.sin(ang)*rad}
-    vaultBurst.sparks.geometry.attributes.position.needsUpdate=true;vaultBurst.sparks.material.opacity=Math.sin(Math.PI*f)*.95
+  if(vaultBurst.fx.visible){
+   const v=vaultBurst,f=clamp01(t/3),fade=smooth(t/.24)*(1-smooth((t-2.30)/.65)),g=smooth(t/2.35);
+   v.fx.position.copy(st.root.position);v.fx.position.y=cloudY(st.index)+.04;
+   v.core.position.set(0,.26+g*.85,0);v.core.scale.set(1.1+g*2.7,.75+g*.8,1);v.core.material.opacity=.17*fade;
+   // Droplets fan out from the lock's arriving light, forming the rectangular footprint and then rising beside the stand.
+   v.drops.material.opacity=.74*fade;
+   for(let j=0;j<v.dropCount;j++){
+    let k=(j%12+.5)/12,side=Math.floor(j/12),delay=(j%6)*.045,u=smooth((t-delay)/1.25);
+    let x=side===0?-4.35:side===1?4.35:(k*2-1)*4.35,z=side===2?-2.95:side===3?2.95:(k*2-1)*2.95;
+    let lift=smooth((t-.65-delay)/1.55),rise=.10+lift*(1.25+(j%4)*.31),a=j*2.399963;
+    v.dummy.position.set(x*u+.14*Math.sin(a+t*5),rise+.13*Math.sin(t*4+a),z*u+.14*Math.cos(a+t*5));
+    let size=(.055+.025*(j%3))*fade;v.dummy.scale.set(size,size*(1.8+lift),size);v.dummy.rotation.set(.22*Math.sin(a),t+a,.16*Math.cos(a));v.dummy.updateMatrix();v.drops.setMatrixAt(j,v.dummy.matrix)
+   }
+   v.drops.instanceMatrix.needsUpdate=true;
+   const a=v.positions;
+   for(let j=0;j<72;j++){let ang=j*2.399963+g*.45,rad=(.25+(j%11)*.32)*g;let fly=smooth((t-(j%9)*.045)/2.2);
+    a[j*3]=Math.cos(ang)*rad;a[j*3+1]=.15+fly*(.45+(j%15)*.16);a[j*3+2]=Math.sin(ang)*rad*.75}
+   v.sparks.geometry.attributes.position.needsUpdate=true;v.sparks.material.opacity=.88*fade
   }
  }
 }
@@ -2582,7 +2684,7 @@ function calculateRouteFit(){
  let key=width+'x'+height;if(routeFitCache?.key===key)return routeFitCache;
  const portrait=aspect<.85,cam=new THREE.PerspectiveCamera(portrait?65:52,aspect,.1,480),target=vec(43,17,-18);
  // Longitudinal route reads vertically on a phone and diagonally across a wide monitor.
- const dir=portrait?vec(.20,.97,.39).normalize():vec(.98,.86,.38).normalize(),pts=[];
+ const dir=portrait?vec(-.119,.943,.311).normalize():vec(-.133,.934,.330).normalize(),pts=[];
  for(let c of ISLANDS){for(let j=0;j<12;j++){let a=j*TAU/12;pts.push(vec(c.x+Math.cos(a)*c.r*1.16,c.y-3.0,c.z+Math.sin(a)*c.r*1.16))}pts.push(vec(c.x,c.y+9.5,c.z))}
  function trial(d){cam.position.copy(target).addScaledVector(dir,d);cam.lookAt(target);cam.updateMatrixWorld(true);let b={minX:99,maxX:-99,minY:99,maxY:-99,maxZ:-99};for(let pt of pts){let p=pt.clone().project(cam);b.minX=Math.min(b.minX,p.x);b.maxX=Math.max(b.maxX,p.x);b.minY=Math.min(b.minY,p.y);b.maxY=Math.max(b.maxY,p.y);b.maxZ=Math.max(b.maxZ,p.z)}
   return {ok:b.minX>=-.87&&b.maxX<=.87&&b.minY>=-.82&&b.maxY<=.82&&b.maxZ<1,eye:cam.position.clone(),target:target.clone(),bounds:b}}
@@ -2590,7 +2692,7 @@ function calculateRouteFit(){
  routeFitCache={...trial(hi*1.02),key};return routeFitCache
 }
 function applyOverviewToCamera(eye,target,weight){
- if(weight<.002)return;let fit=calculateRouteFit(),want=fit.eye.clone();if(intro.active){let phase=smooth((intro.t-16.1)/4.9),off=want.clone().sub(fit.target);off.applyAxisAngle(vec(0,1,0),.12*(phase-.5));want.copy(fit.target).add(off.multiplyScalar(1.06))}eye.lerp(want,weight);target.lerp(fit.target,weight)
+ if(weight<.002)return;let fit=calculateRouteFit(),want=fit.eye.clone();if(intro.active){let phase=smooth((intro.t-16.1)/4.9),off=want.clone().sub(fit.target);off.applyAxisAngle(vec(0,1,0),.065*(phase-.5));want.copy(fit.target).add(off.multiplyScalar(1.06))}eye.lerp(want,weight);target.lerp(fit.target,weight)
 }
 function fitGuardianFrame(eye,target,t){
  if(!guardianCloud.visible||t<2.0||t>14.4)return;
@@ -2617,7 +2719,7 @@ function rideCameraAdjust(eye,target){
  eye.lerp(p,.86);target.lerp(aim,.86)
 }
 
-/* V26: anchored optical lock, gentler world interaction, physical construction cinematics */
+/* V33: anchored optical lock, gentler world interaction, physical construction cinematics */
 const stationOffsets=[[-5.1,-.8],[-4.8,-2.05],[4.9,-1.5],[5.0,-.4],[-4.8,-1.9],[4.8,-2.0],[-5.0,-.5],[4.8,-1.7],[-4.8,-2.1],[5.2,-2.6]];
 let holo=null,constructionScene=null,goalDrop=null,routeGhostMat=null;
 const cloudY=i=>ISLANDS[i]?.y||0;
@@ -2651,14 +2753,14 @@ function paintHolo(){
  let caption='';
  if(portrait){
   
-  makeHoloPlane(title,5.98,1.36,0,6.55,.02,s.phase==='correct'?'right':'title');
+  makeHoloPlane(title,5.98,1.36,0,6.55,.02,s.phase==='correct'?'right':'title',s.phase==='ask'?-3:-1);
   for(let i=0;i<4;i++){let color=s.phase==='correct'&&s.variants[i]===0?'right':s.st.quest.quizRejected.has(i)?'wrong':'normal';holo.options.push(makeHoloPlane(s.question.v[s.variants[i]+1],5.76,.79,0,5.38-i*.92,.055,color,i))}
  }else{
   
-  makeHoloPlane(title,7.75,1.20,0,5.92,.02,s.phase==='correct'?'right':'title');
+  makeHoloPlane(title,7.75,1.20,0,5.92,.02,s.phase==='correct'?'right':'title',s.phase==='ask'?-3:-1);
   for(let i=0;i<4;i++){let color=s.phase==='correct'&&s.variants[i]===0?'right':s.st.quest.quizRejected.has(i)?'wrong':'normal';holo.options.push(makeHoloPlane(s.question.v[s.variants[i]+1],3.74,.99,i%2===0?1.95:-1.95,i<2?4.68:3.51,.055,color,i))}
  }
- if(s.phase==='ask'){makeHoloPlane('×',.56,.56,portrait?3.12:4.02,portrait?7.61:6.92,.06,'normal',-2);makeHoloPlane('?',.56,.56,portrait?-3.12:-4.02,portrait?7.61:6.92,.06,'normal',-3);}
+
 }
 function syncHologram(){
  if(!holo||!lockQuiz)return;
@@ -2749,7 +2851,7 @@ function updateGoalDrop(){
  goalDrop.water.rotation.y=elapsed*.25
 }
 
-/* V26 — warm daylight, tactile guidance, and luminous in-world lock projection. */
+/* V33 — warm daylight, tactile guidance, and luminous in-world lock projection. */
 let auraTexture=null,stageAura=null,guideFx=null,helperMode='guide',helperTarget=null,guideUntil=0;
 function softAuraTexture(){
  if(auraTexture)return auraTexture;
@@ -2819,7 +2921,7 @@ function clickHelper(){
 }
 function updateHelperTrail(){
  if(!guideFx)return;
- guideFx.visible=elapsed<guideUntil&&!buildMode&&!lockQuiz&&!constructionScene&&!expeditionRide&&!rainJourney&&expeditionState(currentStation())?.obj===guideFx.userData.targetObj;
+ guideFx.visible=false;
  if(!guideFx.visible)return;
  let p=guideFx.userData.target,c=ISLANDS[player.cloud],dir=p.clone().sub(vec(player.x,0,player.z));dir.y=0;
  const d=dir.length();dir.normalize();
@@ -2855,18 +2957,18 @@ function addHoloGlass(text,w,h,x,y,z,status='normal',option=-1){
  c.strokeStyle='rgba(255,255,255,.86)';c.lineWidth=3;holoRounded(c,23,23,W-46,H-46,r*.82);c.stroke();
  // Soft highlight and a small action jewel on the side of answer cards.
  let line=c.createLinearGradient(0,0,W,0);line.addColorStop(0,'rgba(255,255,255,0)');line.addColorStop(.5,'rgba(255,255,255,.78)');line.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=line;c.fillRect(W*.12,20,W*.76,4);
- const answer=option>=0,left=answer?W*.10:0,available=answer?W*.79:W*.89;
+ const answer=option>=0,hint=option===-3,left=answer?W*.10:0,available=answer?W*.79:hint?W*.80:W*.89; if(hint){c.fillStyle='#58849b';c.font='700 '+Math.round(H*.36)+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('?',W*.055,H*.5)}
  if(answer){c.fillStyle=palette[2];let j=W*.934,k=H*.5,l=Math.min(24,H*.14);c.beginPath();c.moveTo(j,k-l);c.lineTo(j+l,k);c.lineTo(j,k+l);c.lineTo(j-l,k);c.closePath();c.fill();}
  let words=String(text).split(/\s+/),font=Math.min(H*.47,title?140:126),rows=[];
  function split(size){c.font='700 '+size+'px CloudGeometry, CloudMath, Arial, sans-serif';let a=[],cur='';for(let word of words){let j=cur?cur+' '+word:word;if(cur&&c.measureText(j).width>available){a.push(cur);cur=word}else cur=j}if(cur)a.push(cur);return a}
  for(;font>=24;font-=2){rows=split(font);if(rows.length*font*1.25<=H*.83&&rows.every(t=>c.measureText(t).width<available*1.01))break}
- c.fillStyle=palette[3];c.textAlign='center';c.textBaseline='middle';rows.forEach((t,i)=>{let b=plaqueBidi(t);c.direction=b.dir;c.fillText(b.text,(W-left)*.5,H*.5+(i-(rows.length-1)/2)*font*1.25)});
+ c.fillStyle=palette[3];c.textAlign='center';c.textBaseline='middle';rows.forEach((t,i)=>{let b=plaqueBidi(t);c.direction=b.dir;c.fillText(b.text,(W-left)*.5+(hint?W*.035:0),H*.5+(i-(rows.length-1)/2)*font*1.25)});
  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
  const m=mesh(holo.frames,new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}),x,y,z);
  m.renderOrder=14+(option>=0?1:0);m.userData.holoOption=option;m.userData.homeY=y;m.userData.homeX=x;m.userData.revealIndex=holo.frames.children.length-1;return m
 }
 
-/* V26 · New data on every mistake, with matched physical labels and parts. */
+/* V33 · New data on every mistake, with matched physical labels and parts. */
 function questionVariant(i,attempt){
  const q=JSON.parse(JSON.stringify(WORLDS[i])),n=1+((attempt-1)%8),k=n+1;
  q.labels={};
@@ -2908,7 +3010,7 @@ function questionVariant(i,attempt){
  return q;
 }
 function restartFieldQuestion(st){
- clearSelected();st.q=questionVariant(st.index,st.round);st.step=0;st.solved=false;st.preDone=!st.q.pre;st.preT=-1;st.targets={};st.angleAnswerLabel=null;st.mirror=null;st.preMotion=null;st.foldCopies=null;
+ clearSelected();st.q=questionVariant(st.index,st.round);st.step=0;st.solved=false;st.preDone=!st.q.pre;st.preT=-1;st.targets={};st.angleAnswerLabel=null;st.mirror=null;st.preMotion=null;st.foldCopies=null;st.airBeams=[];st.airMirror=null;
  if(st.preAction){st.preAction.removeFromParent();st.preAction=null;st.preGem=null}
  st.geom.clear();buildSchematic(st);
  if(st.q.pre){st.preHome=st.preAction.position.clone();let m=st.preMotion;if(m?.object)m.object.userData.action={kind:'pre',station:st.index};if(m?.moving)for(let v of m.moving)v.collar.userData.action={kind:'pre',station:st.index};}
@@ -2916,7 +3018,7 @@ function restartFieldQuestion(st){
  st.socketRing.material.color.set(0x00a7c8);st.socketRing.material.emissive.set(0x00a7c8);loadFieldStep(st);layoutWorkshop(st,portrait);fieldUpdateTablet(st);
 }
 
-/* V26 · One friendly little cloud — two cached expressions, no extra render pass. */
+/* V33 · One friendly little cloud — two cached expressions, no extra render pass. */
 let cloudFriend=null,hintUntil=0,hintStamp=0,friendCelebrateUntil=0;
 function showCloudHint(text,seconds=10){
  const e=$('cloudHint');$('hintContent').textContent=text;e.hidden=false;hintUntil=elapsed+seconds;hintStamp=elapsed;const f=$('hintFace');if(!f.children.length)f.textContent='☁  ✧';
@@ -3033,29 +3135,29 @@ function tickWorkshopQuestion(st){
   if(count===n)st.dataStart=null;
  }
  const mode=st.solved?'lever':st.q.pre&&!st.preDone?'pre':'choice',step=st.q.steps[st.step];
- const key=[st.index,st.round||0,st.step,mode,!!partFlight,st.preT>=0,[...(st.rejected||[])].join(',')].join('|');
+ const key=[st.index,st.round||0,st.step,mode,st.preT>=0].join('|');
  if(key===questionUIKey){panel.hidden=false;return}
- questionUIKey=key;panel.hidden=false;panel.classList.remove('reveal');panel.classList.add('reveal');
- prompt.textContent=mode==='lever'?'הסדנה הושלמה. הפעילו את הידית.':mode==='pre'?st.q.pre:step?.prompt||'';
+ questionUIKey=key;panel.hidden=false;panel.dataset.mode=mode;panel.classList.remove('reveal');panel.classList.add('reveal');
+ prompt.textContent=mode==='lever'?'הסדנה הושלמה.':mode==='pre'?st.q.pre:step?.prompt||'';
  choices.replaceChildren();choices.classList.toggle('single',mode!=='choice');
  const button=(label,fn,disabled=false,rejected=false,chosen=false)=>{
   let b=document.createElement('button');b.type='button';b.className='questionChoice'+(rejected?' rejected':'')+(chosen?' chosen':'');b.textContent=label;b.disabled=disabled;b.onclick=fn;choices.appendChild(b);return b;
  };
- if(mode==='pre'){button(st.preT>=0?'מתבצעת המחשה…':'הפעלת ההמחשה',()=>{if(!partFlight)activatePre(st)},st.preT>=0)}
- else if(mode==='lever'){button('הפעלת הידית',()=>pullBuildLever(st))}
- else{
-  for(let i=0;i<st.options.length;i++){
-   let value=st.options[i].userData.part.value,rejected=st.rejected?.has(i),chosen=partFlight?.g===st.options[i],label=String(value)+(step.unit==='°'?'°':step.unit?' '+step.unit:'');
-   button(label,()=>{if(!partFlight&&!st.rejected?.has(i))processWorldAction({kind:'part',station:st.index,index:i})},!!partFlight||rejected,rejected,chosen)
-  }
+ if(mode==='pre'){
+  const verb={truss:'הורדת הגובה',fold:'קיפול הכנף',twins:'הפיכת לוח התאום',mid:'הזזה לאמצעי הצלעות',similar:'הפעלת העדשה',trap:'הורדת הגבהים'}[st.q.kind]||'הפעלת ההמחשה';
+  button(st.preT>=0?'מתבצעת המחשה…':verb,()=>{if(!partFlight)activatePre(st)},st.preT>=0)
  }
+ else if(mode==='lever'){button('הפעלת הידית',()=>pullBuildLever(st))}
+ // Choices are tangible parts on the workbench, with no duplicate controls here.
 }
+const CLEAR_ACTION_ICONS={key:'<circle cx="7.5" cy="7.5" r="4"/><path d="m10.5 10.5 10 10m-4-4 3-3m-6 0 3-3"/>',questTake:'<path d="M12 2 3 10l9 12 9-12-9-8ZM3 10h18m-9-8v20"/>',questUnlock:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',lockQuiz:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>',reward:'<path d="M12 2C9 7 5 12 5 15a7 7 0 1 0 14 0c0-3-4-8-7-13Z"/>',open:'<path d="M4 7h16v13H4ZM2 7l3-4h14l3 4M12 11v6"/>',walk:'<path d="M3 12h18m-7-7 7 7-7 7"/>',board:'<path d="M3 13h18l-3 5H6Zm9-10v10m0-10 7 7h-7"/>',deposit:'<path d="M12 3v16m-6-6 6 6 6-6M5 22h14"/>',rain:'<path d="M5 12a4 4 0 0 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6H5m3 3-2 4m6-4-2 4m6-4-2 4"/>',lever:'<path d="m6 19 5-10 5-5M5 21h14"/><circle cx="17" cy="4" r="3"/>',pre:'<path d="M4 19 12 4l8 15H4Zm8-15v15M12 16h3v3"/>'};
 function syncClearActions(){
  const marker=$('actionMarker');
+ if(expeditionRide?.wait&&!intro.active&&!transition){const p=vec(player.x,player.y+2.05,player.z).project(camera);marker.hidden=false;marker.style.left=clamp((p.x+1)*width/2,60,width-60)+'px';marker.style.top=clamp((1-p.y)*height/2,110,height*.77)+'px';marker.classList.add('ready','iconOnly');$('actionMarkerText').textContent='';if($('actionMarkerGlyph').dataset.kind!=='step'){$('actionMarkerGlyph').innerHTML='<svg viewBox="0 0 24 24"><path d="m5 14 7-8 7 8m-14 5 7-8 7 8"/></svg>';$('actionMarkerGlyph').dataset.kind='step'}marker.setAttribute('aria-label','קפיצה');actionState={kind:'step',st:currentStation()};return}
  if(!journeyReady||intro.active||routeOverview||lockQuiz||transition||mapTravel||expeditionRide||rainJourney||constructionScene||journeyComplete||routeBlend>.25){marker.hidden=true;actionState=null;return}
  const st=currentStation();let obj,kind,label,near=false,p;
  if(buildMode){
-  if(buildFocus<.93||partFlight||st.built||st.preT>=0){marker.hidden=true;return}
+  if(!$('workshopQuestion').hidden||buildFocus<.93||partFlight||st.built||st.preT>=0){marker.hidden=true;actionState=null;return}
   if(st.solved){obj=st.lever;kind='lever';label='ידית';near=true}
   else if(st.q.pre&&!st.preDone){obj=st.preAction;kind='pre';label='המחשה';near=true}
   else{marker.hidden=true;actionState=null;return}
@@ -3069,19 +3171,22 @@ function syncClearActions(){
  }
  camera.updateMatrixWorld(true);
  let v=p.clone().project(camera),local=p.clone().applyMatrix4(camera.matrixWorldInverse);let off=local.z>=0||Math.abs(v.x)>.92||Math.abs(v.y)>.82;
- let x=local.z>=0?(local.x<0?.13:.87)*width:(v.x+1)*width/2,y=local.z>=0?height*.50:(1-v.y)*height/2;
+ if(off||kind==='walk'){marker.hidden=true;actionState=null;return}
+ let x=(v.x+1)*width/2,y=(1-v.y)*height/2;
  x=clamp(x,70,width-70);y=clamp(y,132,height*(buildMode?.73:.79));
  marker.hidden=false;marker.style.left=x+'px';marker.style.top=y+'px';marker.classList.toggle('ready',near&&!off);
- let text=label+(near&&!off?' · לחצו':'');
- if($('actionMarkerText').textContent!==text)$('actionMarkerText').textContent=text;
- let glyph=off?(x<width*.5?'←':'→'):'⌄';if($('actionMarkerGlyph').textContent!==glyph)$('actionMarkerGlyph').textContent=glyph;
+
+ // Object glyphs replace explanatory words. Off-screen arrows indicate the direction; near icons remain actionable.
+ const glyph=$('actionMarkerGlyph'),id=kind+(kind==='questTake'?st.index:'');
+ if(glyph.dataset.kind!==id){glyph.dataset.kind=id;glyph.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(CLEAR_ACTION_ICONS[kind==='questTake'&&st.index===0?'key':kind]||CLEAR_ACTION_ICONS.open)+'</svg>'}
+ $('actionMarkerText').textContent='';marker.classList.add('iconOnly');marker.setAttribute('aria-label',label+(near&&!off?' · לחצו':''));
  actionState={st,obj,kind,near,off};
 }
 function clickClearAction(){
- const a=actionState;if(!a||a.st!==currentStation()||intro.active||mapTravel||lockQuiz||constructionScene)return;
+ const a=actionState;if(a?.kind==='step'&&expeditionRide?.wait){stepRide();return}if(!a||a.st!==currentStation()||intro.active||mapTravel||lockQuiz||constructionScene)return;
  if(buildMode){if(a.kind==='pre')activatePre(a.st);else if(a.kind==='lever')pullBuildLever(a.st);return}
  const state=expeditionState(a.st);if(!state||state.obj!==a.obj)return;
- if(a.near&&!a.off&&a.kind!=='walk')expeditionAction(a.kind,a.st);else guideTowards(state)
+ if(a.near&&!a.off&&a.kind!=='walk')expeditionAction(a.kind,a.st);
 }
 $('actionMarker').onclick=clickClearAction;
 
