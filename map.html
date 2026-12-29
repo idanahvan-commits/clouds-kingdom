@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5d58a0">
 <title>ממלכת העננים | מפת המסע</title>
-<meta name="cloud-kingdom-map-version" content="V6">
+<meta name="cloud-kingdom-map-version" content="V7">
 <style>
 :root{color-scheme:dark;--world-w:1671px;--world-h:941px}
 *{box-sizing:border-box}
@@ -16,7 +16,7 @@ button{cursor:pointer}
 .ambient-wash{position:absolute;inset:0;background:linear-gradient(170deg,#44397b48,#2820502d 40%,#49346c66);pointer-events:none;z-index:0}
 #world{position:absolute;top:0;left:0;width:var(--world-w);height:var(--world-h);transform-origin:0 0;isolation:isolate;direction:rtl}
 .map-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;z-index:0}
-.heading{position:absolute;top:95px;left:569px;width:535px;height:91px;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1;font-size:66px;color:#ffe59e;text-shadow:0 2px 0 #a35a15,0 5px 3px #4f1545,0 0 10px #ffd67980;letter-spacing:-1.3px;white-space:nowrap;margin:0;pointer-events:none;z-index:1}
+.heading{position:absolute;top:82px;left:569px;width:535px;height:91px;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1;font-size:66px;color:#ffe59e;text-shadow:0 2px 0 #a35a15,0 5px 3px #4f1545,0 0 10px #ffd67980;letter-spacing:-1.3px;white-space:nowrap;margin:0;pointer-events:none;z-index:1}
 .bsd{position:absolute;right:32px;top:15px;font-size:24px;color:white;font-weight:800;text-shadow:0 2px 4px #44224c;pointer-events:none;z-index:1}
 .signature{position:absolute;left:42px;bottom:33px;transform:rotate(-7deg);font-size:35px;color:#532269;font-weight:800;text-shadow:0 0 4px #fff3b0,0 0 9px white;pointer-events:none;z-index:1}
 .intro{position:absolute;left:89px;top:198px;height:72px;width:209px;color:#fff4bc;display:flex;flex-flow:column;justify-content:center;align-items:center;line-height:1.1;text-shadow:0 1px 3px #441c25;font-weight:800;transform:rotate(-6deg);font-size:21px;pointer-events:none;z-index:1}
@@ -28,9 +28,9 @@ button{cursor:pointer}
 .object-part img{position:absolute;max-width:none;max-height:none;width:1671px;height:941px;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .station:focus-visible .object-light,.station:active .object-light{display:block}
 @media(hover:hover) and (pointer:fine){.station:hover .object-light{display:block}}
-.launch{position:absolute;left:81.2%;top:77.7%;width:15.9%;height:11.6%;text-decoration:none;display:flex;flex-flow:column;align-items:center;justify-content:center;transform:rotate(-6deg);color:#ffe49a;font-size:31px;font-weight:900;text-shadow:0 2px 1px #432064,0 0 10px #ffcb7233;line-height:1.18;border-radius:16px;text-align:center;transition:filter .2s,background .2s;z-index:4}
+.launch{position:absolute;left:81.2%;top:77.7%;width:15.9%;height:11.6%;text-decoration:none;display:flex;flex-flow:column;align-items:center;justify-content:center;transform:rotate(-6deg);color:#ffe49a;font-size:31px;font-weight:900;text-shadow:0 2px 1px #432064,0 0 10px #ffcb7233;line-height:1.18;text-align:center;background:transparent;outline:none;z-index:4}
 .launch span{font-size:19px;margin-top:5px;color:#fff3cf}
-.launch:hover,.launch:focus-visible{background:#ffdd6722;outline:2px solid #ffde90;outline-offset:4px}
+.launch:hover,.launch:active,.launch:focus-visible{background:transparent;outline:none;color:#fff6d5;text-shadow:0 2px 1px #432064,0 0 14px #ffdf90}.launch:focus-visible{text-decoration:underline;text-decoration-color:#ffe7a5;text-underline-offset:4px}
 .hologram{position:absolute;left:var(--hx);top:var(--hy);width:var(--hw);transform:translate(-50%,-100%);transform-origin:50% 100%;z-index:7;direction:rtl;display:flex;flex-direction:column;gap:7px;padding:12px 12px 14px;border:1.5px solid #c2fdff;border-radius:12px 12px 16px 16px;background:linear-gradient(145deg,rgba(15,65,111,.96),rgba(15,28,75,.96) 55%,rgba(35,41,95,.96));box-shadow:0 0 1px 1px #c6ffff65,0 0 16px #91f5ffb0,inset 0 0 17px #8ff9ff28,0 18px 28px #16172f8c;color:#edffff;animation:project .24s ease-out both;isolation:isolate;cursor:zoom-in}
 .hologram[hidden]{display:none!important}
 .hologram::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(0deg,#b7f3ff07 0 1px,transparent 1px 5px);z-index:-1}
